@@ -12,19 +12,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=c409feef">
+<link rel="stylesheet" href="assets/site.css?v=layout2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="container">
-    <span></span>
+    <a class="brand" href="index.html">Will Edwards, PhD</a>
     <nav aria-label="Main">
       <ul class="nav">
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="work.html">Work</a></li>
         <li><a href="projects.html">Projects</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a class="nav-cta" href="ai-analyst/">Try the AI analyst</a></li>
       </ul>
     </nav>
   </div>
@@ -37,8 +38,9 @@
     </h1>
     <p class="lead">I lead analytics and data science teams, but have always remained hands on keyboard alongside them. Lately that means putting agentic AI to work on the reporting and routine tasks that slow teams down.</p>
     <p class="actions">
-      <a class="btn" href="work.html">See selected work</a>
-      <a class="btn ghost" href="projects.html">Explore a live project</a>
+      <a class="btn" href="ai-analyst/">Try the AI analyst</a>
+      <a class="btn ghost" href="projects.html">Browse projects</a>
+      <a href="work.html">Read case studies</a>
     </p>
   </div>
   <figure class="portrait"><img src="assets/headshot.jpg" width="960" height="768" alt="Will Edwards"></figure>
@@ -48,6 +50,77 @@
   <p class="eyebrow">Recent work at</p>
   <span>Spectrum</span><span>Charles Schwab</span><span>Discover</span><span>Sears</span>
 </div>
+
+<section aria-labelledby="featured-title">
+  <h2 class="section-title" id="featured-title">Start here: agentic AI</h2>
+  <article class="card feature">
+    <img class="card-img" src="assets/proj-analyst.jpg" width="1400" height="280" alt="">
+    <div class="body">
+      <span class="meta">Independent project &middot; Agentic AI, LLM tool use, SQL and Python</span>
+      <h3><a href="ai-analyst/">An AI analyst you can question</a></h3>
+      <p>Ask about US internet speeds in plain English. An AI agent writes SQL and Python, runs the code in your browser against seven years of speed tests, and explains what it found, with every step and its code on screen.</p>
+      <!-- Evals placeholder: once the Broadband Analyst evals are merged, add one line here on how answers are scored and a link to the results. -->
+      <p class="links">
+        <a class="btn" href="ai-analyst/">Try it live</a>
+        <a href="projects.html#ai-analyst">How it works</a>
+        <a href="https://github.com/edwar281/public/tree/main/ai-analyst" rel="noopener">Code</a>
+      </p>
+    </div>
+    <dl class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div><dt>$0</dt><dd>a month to host and run, on free tiers</dd></div>
+      <div><dt>187K</dt><dd>county-quarter rows the agent can query</dd></div>
+    </dl>
+  </article>
+</section>
+
+<section aria-labelledby="analytics-title">
+  <h2 class="section-title" id="analytics-title">Analytics and machine learning</h2>
+  <div class="projs">
+    <article class="proj">
+      <img class="proj-img" src="assets/proj-kkbox.jpg" width="1400" height="280" alt="">
+      <span class="meta">Survival analysis, LightGBM</span>
+      <h3><a href="kkbox-churn/dashboard/">Subscription churn at scale</a></h3>
+      <p>When do new streaming subscribers leave, and who leaves next month? 392M usage records, raw logs to published analysis.</p>
+      <p class="stat"><strong>0.869</strong> out-of-time AUC, <strong>6.0&times;</strong> top-decile lift</p>
+      <p class="links"><a href="kkbox-churn/dashboard/">Open the analysis</a><a href="https://github.com/edwar281/public/tree/main/kkbox-churn" rel="noopener">Code</a></p>
+    </article>
+    <article class="proj">
+      <img class="proj-img" src="assets/proj-lending.jpg" width="1400" height="280" alt="">
+      <span class="meta">Credit risk, cash-flow IRR, LightGBM</span>
+      <h3><a href="lending-club-credit/dashboard/">Did the rate cover the risk?</a></h3>
+      <p>Realized investor returns on 2.26M Lending Club loans, and what an application-time risk model would have added.</p>
+      <p class="stat"><strong>+$5.7M</strong> profit from declining the riskiest 5% of 2015 loans</p>
+      <p class="links"><a href="lending-club-credit/dashboard/">Open the analysis</a><a href="https://github.com/edwar281/public/tree/main/lending-club-credit" rel="noopener">Code</a></p>
+    </article>
+    <article class="proj">
+      <img class="proj-img" src="assets/proj-broadband.jpg" width="1400" height="280" alt="">
+      <span class="meta">Geospatial, regression, anomaly detection</span>
+      <h3><a href="ookla-broadband/dashboard/">Closing the broadband gap</a></h3>
+      <p>594M speed tests mapped to every US county: how far rural areas caught up, and how test surges flag outages.</p>
+      <p class="stat"><strong>21&rarr;204</strong> Mbps typical rural download, 2019 to now</p>
+      <p class="links"><a href="ookla-broadband/dashboard/">Open the analysis</a><a href="https://github.com/edwar281/public/tree/main/ookla-broadband" rel="noopener">Code</a></p>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="cases-title">
+  <h2 class="section-title" id="cases-title">Case studies from Spectrum and Charles Schwab</h2>
+  <div class="cards">
+    <a class="card" href="work.html#ai-transformation">
+      <span class="meta">Spectrum &middot; Agentic AI</span>
+      <h3>Bringing agentic AI into a product organization</h3>
+      <p>Helping bring generative and agentic AI into analytics and data science work as an AI ambassador.</p>
+      <span class="more">Read the case study</span>
+    </a>
+    <a class="card" href="work.html#journey-analytics">
+      <span class="meta">Charles Schwab &middot; ML, NLP, speech analytics</span>
+      <h3>Journey Analytics</h3>
+      <p>Connecting every call, chat and web visit to the client transaction behind it, used firm-wide as product KPIs.</p>
+      <span class="more">Read the case study</span>
+    </a>
+  </div>
+  <p class="see-all"><a href="work.html">See all five case studies</a></p>
+</section>
 
 <section aria-labelledby="what-title">
   <h2 class="section-title" id="what-title">What I do</h2>
@@ -70,76 +143,6 @@
       <p>I turn a business problem into something a data scientist can build, and the result back into a decision an executive can make.</p>
       <ul><li>Teams of analysts and data scientists</li><li>Executive reporting, including to the CEO</li><li>Merger integration and vendor selection</li></ul>
     </article>
-  </div>
-</section>
-
-<section aria-labelledby="featured-title">
-  <h2 class="section-title" id="featured-title">Featured</h2>
-  <div class="cards">
-    <a class="card feature" href="projects.html#ai-analyst">
-      <img class="card-img" src="assets/proj-analyst.jpg" width="1400" height="280" alt="">
-      <div class="body">
-        <span class="meta">Independent project &middot; Agentic AI, LLM tool use, SQL and Python</span>
-        <h3>An AI analyst you can question</h3>
-        <p>Ask about US internet speeds in plain English. An AI agent writes SQL and Python, runs the code in your browser against seven years of speed tests, and explains what it found, with every step and its code on screen.</p>
-        <span class="more">Read the project</span>
-      </div>
-      <dl class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-        <div><dt>$0</dt><dd>a month to host and run, on free tiers</dd></div>
-        <div><dt>187K</dt><dd>county-quarter rows the agent can query</dd></div>
-      </dl>
-    </a>
-    <a class="card feature" href="projects.html#kkbox-churn">
-      <img class="card-img" src="assets/proj-kkbox.jpg" width="1400" height="280" alt="">
-      <div class="body">
-        <span class="meta">Independent project &middot; Survival analysis, LightGBM</span>
-        <h3>Subscription churn at scale</h3>
-        <p>When do new music-streaming subscribers leave, and who leaves next month? An end-to-end study on 392M usage records, from raw logs to a published analysis.</p>
-        <span class="more">Read the project</span>
-      </div>
-      <dl class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-        <div><dt>0.869</dt><dd>out-of-time AUC on 971K subscribers</dd></div>
-        <div><dt>6.0&times;</dt><dd>lift in the riskiest decile</dd></div>
-      </dl>
-    </a>
-    <a class="card feature" href="projects.html#lending-club-credit">
-      <img class="card-img" src="assets/proj-lending.jpg" width="1400" height="280" alt="">
-      <div class="body">
-        <span class="meta">Independent project &middot; Credit risk, cash-flow IRR, LightGBM</span>
-        <h3>Did the rate cover the risk?</h3>
-        <p>Realized investor returns across 2.26 million Lending Club loans, and what an application-time risk model would have added by screening out the loans that lost money.</p>
-        <span class="more">Read the project</span>
-      </div>
-      <dl class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-        <div><dt>5.6%</dt><dd>realized annual return on the matured book</dd></div>
-        <div><dt>+$5.7M</dt><dd>investor profit from declining the riskiest 5% of 2015 loans</dd></div>
-      </dl>
-    </a>
-    <a class="card feature" href="projects.html#ookla-broadband">
-      <img class="card-img" src="assets/proj-broadband.jpg" width="1400" height="280" alt="">
-      <div class="body">
-        <span class="meta">Independent project &middot; Geospatial, regression, anomaly detection</span>
-        <h3>Closing the broadband gap</h3>
-        <p>Seven years of US speed tests mapped to every county: how far rural areas caught up, why a gap remains, and how test surges flag outages such as Hurricane Helene.</p>
-        <span class="more">Read the project</span>
-      </div>
-      <dl class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-        <div><dt>21&rarr;204</dt><dd>Mbps, typical rural home download, 2019 to now</dd></div>
-        <div><dt>594M</dt><dd>speed tests mapped to US counties</dd></div>
-      </dl>
-    </a>
-    <a class="card" href="work.html#ai-transformation">
-      <span class="meta">Spectrum &middot; Agentic AI</span>
-      <h3>Bringing agentic AI into a product organization</h3>
-      <p>Helping bring generative and agentic AI into analytics and data science work as an AI ambassador.</p>
-      <span class="more">Read the case study</span>
-    </a>
-    <a class="card" href="work.html#journey-analytics">
-      <span class="meta">Charles Schwab &middot; ML, NLP, speech analytics</span>
-      <h3>Journey Analytics</h3>
-      <p>Connecting every call, chat and web visit to the client transaction behind it, used firm-wide as product KPIs.</p>
-      <span class="more">Read the case study</span>
-    </a>
   </div>
 </section>
 
