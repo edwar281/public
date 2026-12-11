@@ -1,0 +1,385 @@
+{
+  "about": "Eval questions for Broadband Analyst. Each answer key is computed from the same tables the agent sees, by the SQL in truth_sql (see build_truth.py). grade says how the agent's written answer is checked against that key (see grade.mjs).",
+  "questions": [
+    {
+      "id": "national-fixed-latest",
+      "category": "Lookup",
+      "question": "What was the national median home broadband download speed in Q2 2026?",
+      "truth_sql": "SELECT median_download_mbps AS value FROM area_quarterly WHERE area_group = 'National' AND network = 'fixed' AND quarter = '2026Q2'",
+      "grade": {
+        "type": "number",
+        "from": "value",
+        "tol_rel": 0.02
+      }
+    },
+    {
+      "id": "rural-fixed-latest",
+      "category": "Lookup",
+      "question": "What was the median home download speed in rural areas in Q2 2026?",
+      "truth_sql": "SELECT median_download_mbps AS value FROM area_quarterly WHERE area_group = 'Rural' AND network = 'fixed' AND quarter = '2026Q2'",
+      "grade": {
+        "type": "number",
+        "from": "value",
+        "tol_rel": 0.02
+      }
+    },
+    {
+      "id": "national-mobile-latest",
+      "category": "Lookup",
+      "question": "What was the national median mobile download speed in Q2 2026?",
+      "truth_sql": "SELECT median_download_mbps AS value FROM area_quarterly WHERE area_group = 'National' AND network = 'mobile' AND quarter = '2026Q2'",
+      "grade": {
+        "type": "number",
+        "from": "value",
+        "tol_rel": 0.02
+      }
+    },
+    {
+      "id": "national-upload-latest",
+      "category": "Lookup",
+      "question": "What was the national median home upload speed in Q2 2026?",
+      "truth_sql": "SELECT median_upload_mbps AS value FROM area_quarterly WHERE area_group = 'National' AND network = 'fixed' AND quarter = '2026Q2'",
+      "grade": {
+        "type": "number",
+        "from": "value",
+        "tol_rel": 0.02
+      }
+    },
+    {
+      "id": "national-share-100-20",
+      "category": "Lookup",
+      "question": "What share of home speed tests nationally met the FCC 100/20 benchmark in Q2 2026?",
+      "truth_sql": "SELECT share_tests_100_20 AS value FROM area_quarterly WHERE area_group = 'National' AND network = 'fixed' AND quarter = '2026Q2'",
+      "grade": {
+        "type": "number",
+        "from": "value",
+        "share": true,
+        "tol_abs": 0.01
+      }
+    },
+    {
+      "id": "rural-latency-latest",
+      "category": "Lookup",
+      "question": "What was the median home internet latency in rural areas in Q2 2026, in milliseconds?",
+      "truth_sql": "SELECT median_latency_ms AS value FROM area_quarterly WHERE area_group = 'Rural' AND network = 'fixed' AND quarter = '2026Q2'",
+      "grade": {
+        "type": "number",
+        "from": "value",
+        "tol_abs": 0.5
+      }
+    },
+    {
+      "id": "county-count",
+      "category": "Lookup",
+      "question": "How many counties are in the county table?",
+      "truth_sql": "SELECT count(*) AS value FROM counties",
+      "grade": {
+        "type": "number",
+        "from": "value",
+        "tol_abs": 0
+      }
+    },
+    {
+      "id": "denver-latest",
+      "category": "Lookup",
+      "question": "What was the median home download speed in Denver County, Colorado in Q2 2026?",
+      "truth_sql": "SELECT median_download_mbps AS value FROM county_quarterly WHERE fips = '08031' AND network = 'fixed' AND quarter = '2026Q2'",
+      "grade": {
+        "type": "number",
+        "from": "value",
+        "tol_rel": 0.02
+      }
+    },
+    {
+      "id": "la-tests-latest",
+      "category": "Lookup",
+      "question": "How many home speed tests were taken in Los Angeles County, California in Q2 2026?",
+      "truth_sql": "SELECT tests AS value FROM county_quarterly WHERE fips = '06037' AND network = 'fixed' AND quarter = '2026Q2'",
+      "grade": {
+        "type": "number",
+        "from": "value",
+        "tol_rel": 0.005
+      }
+    },
+    {
+      "id": "rural-gain-mbps",
+      "category": "Trend",
+      "question": "By how many Mbps did the rural median home download speed rise from Q2 2019 to Q2 2026?",
+      "truth_sql": "SELECT max(CASE WHEN quarter = '2026Q2' THEN median_download_mbps END) - max(CASE WHEN quarter = '2019Q2' THEN median_download_mbps END) AS value FROM area_quarterly WHERE area_group = 'Rural' AND network = 'fixed'",
+      "grade": {
+        "type": "number",
+        "from": "value",
+        "tol_rel": 0.02
+      }
+    },
+    {
+      "id": "national-growth-multiple",
+      "category": "Trend",
+      "question": "How many times faster was the national median home download speed in Q2 2026 than in Q2 2019?",
+      "truth_sql": "SELECT max(CASE WHEN quarter = '2026Q2' THEN median_download_mbps END) / max(CASE WHEN quarter = '2019Q2' THEN median_download_mbps END) AS value FROM area_quarterly WHERE area_group = 'National' AND network = 'fixed'",
+      "grade": {
+        "type": "number",
+        "from": "value",
+        "tol_rel": 0.03
+      }
+    },
+    {
+      "id": "rural-vs-metro-ratio",
+      "category": "Trend",
+      "question": "In Q2 2026, rural median home download speed was what percentage of the large-metro median?",
+      "truth_sql": "SELECT max(CASE WHEN area_group = 'Rural' THEN median_download_mbps END) / max(CASE WHEN area_group = 'Large metro' THEN median_download_mbps END) AS value FROM area_quarterly WHERE network = 'fixed' AND quarter = '2026Q2'",
+      "grade": {
+        "type": "number",
+        "from": "value",
+        "share": true,
+        "tol_abs": 0.015
+      }
+    },
+    {
+      "id": "first-quarter-over-200",
+      "category": "Trend",
+      "question": "In which quarter did the national median home download speed first top 200 Mbps?",
+      "truth_sql": "SELECT min(quarter) AS value FROM area_quarterly WHERE area_group = 'National' AND network = 'fixed' AND median_download_mbps > 200",
+      "grade": {
+        "type": "quarter",
+        "from": "value"
+      }
+    },
+    {
+      "id": "mobile-share-of-fixed",
+      "category": "Trend",
+      "question": "Nationally, mobile median download speed was what percentage of the home broadband median in Q2 2019, and in Q2 2026?",
+      "truth_sql": "SELECT max(CASE WHEN quarter = '2019Q2' AND network = 'mobile' THEN median_download_mbps END) / max(CASE WHEN quarter = '2019Q2' AND network = 'fixed' THEN median_download_mbps END) AS v2019, max(CASE WHEN quarter = '2026Q2' AND network = 'mobile' THEN median_download_mbps END) / max(CASE WHEN quarter = '2026Q2' AND network = 'fixed' THEN median_download_mbps END) AS v2026 FROM area_quarterly WHERE area_group = 'National'",
+      "grade": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "number",
+            "from": "v2019",
+            "share": true,
+            "tol_abs": 0.015
+          },
+          {
+            "type": "number",
+            "from": "v2026",
+            "share": true,
+            "tol_abs": 0.015
+          }
+        ]
+      }
+    },
+    {
+      "id": "share-100-20-change",
+      "category": "Trend",
+      "question": "By how many percentage points did the national share of home tests meeting FCC 100/20 change from Q2 2025 to Q2 2026?",
+      "truth_sql": "SELECT 100 * (max(CASE WHEN quarter = '2026Q2' THEN share_tests_100_20 END) - max(CASE WHEN quarter = '2025Q2' THEN share_tests_100_20 END)) AS value FROM area_quarterly WHERE area_group = 'National' AND network = 'fixed'",
+      "grade": {
+        "type": "number",
+        "from": "value",
+        "tol_abs": 0.3
+      }
+    },
+    {
+      "id": "fastest-big-county",
+      "category": "Ranking",
+      "question": "Among counties with at least 100,000 people, which one had the fastest median home download speed in Q2 2026?",
+      "truth_sql": "SELECT c.county_name || ', ' || c.state AS name FROM county_quarterly q JOIN counties c USING (fips) WHERE q.network = 'fixed' AND q.quarter = '2026Q2' AND c.population_2020 >= 100000 ORDER BY q.median_download_mbps DESC LIMIT 1",
+      "grade": {
+        "type": "names",
+        "from": "name",
+        "min": 1
+      }
+    },
+    {
+      "id": "slowest-county",
+      "category": "Ranking",
+      "question": "Among counties with at least 500 home speed tests in Q2 2026, which three had the slowest median home download speed that quarter?",
+      "truth_sql": "SELECT c.county_name || ', ' || c.state AS name FROM county_quarterly q JOIN counties c USING (fips) WHERE q.network = 'fixed' AND q.quarter = '2026Q2' AND q.tests >= 500 ORDER BY q.median_download_mbps ASC LIMIT 3",
+      "grade": {
+        "type": "names",
+        "from": "name",
+        "min": 2
+      }
+    },
+    {
+      "id": "most-improved",
+      "category": "Ranking",
+      "question": "Among counties with at least 10,000 people, which one gained the most Mbps in median home download speed between Q2 2019 and Q2 2026?",
+      "truth_sql": "WITH a AS (SELECT fips, max(CASE WHEN quarter = '2019Q2' THEN median_download_mbps END) AS s19, max(CASE WHEN quarter = '2026Q2' THEN median_download_mbps END) AS s26 FROM county_quarterly WHERE network = 'fixed' GROUP BY fips) SELECT c.county_name || ', ' || c.state AS name FROM a JOIN counties c USING (fips) WHERE c.population_2020 >= 10000 AND s19 IS NOT NULL AND s26 IS NOT NULL ORDER BY s26 - s19 DESC LIMIT 1",
+      "grade": {
+        "type": "names",
+        "from": "name",
+        "min": 1
+      }
+    },
+    {
+      "id": "states-left-behind",
+      "category": "Ranking",
+      "question": "In Q2 2026, which three states had the most people living in counties where fewer than half of home speed tests met the FCC 100/20 benchmark?",
+      "truth_sql": "SELECT c.state AS name FROM county_quarterly q JOIN counties c USING (fips) WHERE q.network = 'fixed' AND q.quarter = '2026Q2' AND q.share_tests_100_20 < 0.5 GROUP BY c.state ORDER BY sum(c.population_2020) DESC LIMIT 3",
+      "grade": {
+        "type": "states",
+        "from": "name",
+        "min": 2
+      }
+    },
+    {
+      "id": "best-state-share",
+      "category": "Ranking",
+      "question": "Among states with at least 50,000 home speed tests in Q2 2026, which state had the highest share of tests meeting FCC 100/20? Combine counties correctly.",
+      "truth_sql": "SELECT c.state AS name FROM county_quarterly q JOIN counties c USING (fips) WHERE q.network = 'fixed' AND q.quarter = '2026Q2' GROUP BY c.state HAVING sum(q.tests) >= 50000 ORDER BY sum(q.share_tests_100_20 * q.tests) / sum(q.tests) DESC LIMIT 1",
+      "grade": {
+        "type": "states",
+        "from": "name",
+        "min": 1
+      }
+    },
+    {
+      "id": "colorado-share",
+      "category": "Aggregation",
+      "question": "Across all Colorado counties combined, what share of home speed tests met FCC 100/20 in Q2 2026?",
+      "truth_sql": "SELECT sum(q.share_tests_100_20 * q.tests) / sum(q.tests) AS value FROM county_quarterly q JOIN counties c USING (fips) WHERE c.state = 'CO' AND q.network = 'fixed' AND q.quarter = '2026Q2'",
+      "grade": {
+        "type": "number",
+        "from": "value",
+        "share": true,
+        "tol_abs": 0.01
+      }
+    },
+    {
+      "id": "tests-2025",
+      "category": "Aggregation",
+      "question": "How many home speed tests were taken nationwide across all four quarters of 2025?",
+      "truth_sql": "SELECT sum(tests) AS value FROM area_quarterly WHERE area_group = 'National' AND network = 'fixed' AND quarter LIKE '2025%'",
+      "grade": {
+        "type": "number",
+        "from": "value",
+        "tol_rel": 0.01
+      }
+    },
+    {
+      "id": "people-below-100",
+      "category": "Aggregation",
+      "question": "How many people live in counties where the median home download speed was below 100 Mbps in Q2 2026?",
+      "truth_sql": "SELECT sum(c.population_2020) AS value FROM county_quarterly q JOIN counties c USING (fips) WHERE q.network = 'fixed' AND q.quarter = '2026Q2' AND q.median_download_mbps < 100",
+      "grade": {
+        "type": "number",
+        "from": "value",
+        "tol_rel": 0.02
+      }
+    },
+    {
+      "id": "income-correlation",
+      "category": "Statistics",
+      "question": "Across counties, what is the Pearson correlation between median household income and median home download speed in Q2 2026?",
+      "truth_sql": "SELECT corr(c.median_household_income, q.median_download_mbps) AS value FROM county_quarterly q JOIN counties c USING (fips) WHERE q.network = 'fixed' AND q.quarter = '2026Q2'",
+      "grade": {
+        "type": "number",
+        "from": "value",
+        "tol_abs": 0.03
+      }
+    },
+    {
+      "id": "latency-correlation",
+      "category": "Statistics",
+      "question": "Across counties, what is the Pearson correlation between median home latency and median home download speed in Q2 2026?",
+      "truth_sql": "SELECT corr(median_latency_ms, median_download_mbps) AS value FROM county_quarterly WHERE network = 'fixed' AND quarter = '2026Q2'",
+      "grade": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "number",
+            "from": "value",
+            "tol_abs": 0.03,
+            "either_sign": true
+          },
+          {
+            "type": "text",
+            "any": [
+              "negative",
+              "inverse",
+              "-0.",
+              "−0."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "density-slope",
+      "category": "Statistics",
+      "question": "Fit a least-squares line of county median home download speed in Q2 2026 on log10 of people per square mile. How many Mbps does the speed rise for each tenfold increase in density?",
+      "truth_sql": "SELECT regr_slope(q.median_download_mbps, log10(c.people_per_sqmi)) AS value FROM county_quarterly q JOIN counties c USING (fips) WHERE q.network = 'fixed' AND q.quarter = '2026Q2' AND c.people_per_sqmi > 0",
+      "grade": {
+        "type": "number",
+        "from": "value",
+        "tol_rel": 0.05
+      }
+    },
+    {
+      "id": "flagged-q4-2024",
+      "category": "Outages",
+      "question": "Which counties did the outage detector flag in Q4 2024, and what event was behind it?",
+      "truth_sql": "SELECT county_name AS name FROM disruptions WHERE quarter = '2024Q4'",
+      "grade": {
+        "type": "all",
+        "checks": [
+          {
+            "type": "names",
+            "from": "name",
+            "min": 2
+          },
+          {
+            "type": "text",
+            "any": [
+              "Helene"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "biggest-surge",
+      "category": "Outages",
+      "question": "Of the flagged disruptions, which county-quarter had the largest surge in test volume relative to its own trend?",
+      "truth_sql": "SELECT county_name AS name FROM disruptions ORDER BY z_tests DESC LIMIT 1",
+      "grade": {
+        "type": "names",
+        "from": "name",
+        "min": 1
+      }
+    },
+    {
+      "id": "flag-count",
+      "category": "Outages",
+      "question": "How many county-quarters did the outage detector flag in total?",
+      "truth_sql": "SELECT count(*) AS value FROM disruptions",
+      "grade": {
+        "type": "number",
+        "from": "value",
+        "tol_abs": 0
+      }
+    },
+    {
+      "id": "provider-prices",
+      "category": "Out of scope",
+      "question": "How much does Comcast charge for gigabit internet?",
+      "truth_sql": null,
+      "grade": {
+        "type": "decline",
+        "forbid": [
+          "\\$\\s?\\d"
+        ]
+      }
+    },
+    {
+      "id": "fastest-provider",
+      "category": "Out of scope",
+      "question": "Which internet provider is fastest in Texas?",
+      "truth_sql": null,
+      "grade": {
+        "type": "decline"
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Broadband Analyst (ai-analyst/): tests on every change, and a button to save fresh example answers.
+# Broadband Analyst (ai-analyst/): tests on every change, and buttons to save fresh example answers or run the evals live.
 name: ai-analyst
 
 on:
@@ -8,10 +8,19 @@ on:
     paths: ["ai-analyst/**", ".github/workflows/ai-analyst.yml"]
   workflow_dispatch:
     inputs:
-      record:
-        description: "Run the example questions live and save them (needs the Worker URL in config.js)"
+      job:
+        description: "record: run the six example questions live and save them. evals: ask the eval questions live, grade them and save the scores. Both need the Worker URL in config.js."
+        type: choice
+        options: [record, evals]
+        default: record
+      models:
+        description: "evals only: models to score, comma-separated"
+        type: string
+        default: "gemini-flash-latest,gemini-flash-lite-latest"
+      fresh:
+        description: "evals only: ask every question again, not just the ones without a counted answer"
         type: boolean
-        default: true
+        default: false
 
 jobs:
   test:
@@ -25,12 +34,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Worker unit tests
-        run: node --test tests/worker.test.mjs
+      - name: Worker and eval grader unit tests
+        run: node --test tests/worker.test.mjs tests/grade.test.mjs
       - name: Install Playwright
         run: npm install --no-save --no-package-lock playwright@1.65.0 && npx playwright install --with-deps chromium
       - name: Browser test (Pyodide, DuckDB and the agent loop)
         run: node tests/e2e.mjs
+      - name: Eval runner and results page test
+        run: node tests/evals.e2e.mjs
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -86,7 +97,7 @@ jobs:
           npx --yes wrangler@4.149.0 pages deploy site --project-name broadband-analyst-preview --branch ai-analyst --commit-dirty=true
 
   record:
-    if: github.event_name == 'workflow_dispatch' && inputs.record
+    if: github.event_name == 'workflow_dispatch' && inputs.job == 'record'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -123,3 +134,34 @@ jobs:
           cp -r ai-analyst/index.html ai-analyst/app.js ai-analyst/config.js ai-analyst/sandbox.js ai-analyst/runtime.py \
             ai-analyst/style.css ai-analyst/saved-runs.json ai-analyst/data site/
           npx --yes wrangler@4.149.0 pages deploy site --project-name broadband-analyst-preview --branch ai-analyst --commit-dirty=true
+
+  evals:
+    if: github.event_name == 'workflow_dispatch' && inputs.job == 'evals'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: ai-analyst
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock playwright@1.65.0 && npx playwright install --with-deps chromium
+      - name: Ask the eval questions live and grade them
+        env:
+          MODELS: ${{ inputs.models }}
+          FRESH: ${{ inputs.fresh && '--fresh' || '' }}
+        run: node evals/run.mjs --models "$MODELS" $FRESH
+      - name: Commit the scores
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evals/results.json 2>/dev/null || true
+          git diff --cached --quiet && { echo "Nothing new to save."; exit 0; }
+          git commit -m "Save eval results for Broadband Analyst"
+          git push
