@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=tiles2">
+<link rel="stylesheet" href="assets/site.css?v=tiles1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,10 +33,24 @@
 <main id="main" class="container home">
   <div class="bento">
 
-    <h1 class="visually-hidden">Will Edwards, PhD: analytics, data science and agentic AI</h1>
+    <section class="tile intro" aria-labelledby="intro-title">
+      <div>
+        <div class="intro-top">
+          <img src="assets/headshot.jpg" width="960" height="768" alt="Will Edwards">
+          <p class="eyebrow">Analytics &middot; Data science &middot; Agentic AI</p>
+        </div>
+        <h1 id="intro-title">I lead data teams and stay hands on keyboard.</h1>
+        <p>Lately that means putting agentic AI to work on the reporting and routine analysis that slow teams down.</p>
+        <p class="employers-line">Spectrum &middot; Charles Schwab &middot; Discover &middot; Sears</p>
+      </div>
+      <p class="pills">
+        <a class="pill" href="#projects">See the projects</a>
+        <a class="pill" href="#cases">Read case studies</a>
+        <a class="pill" href="about.html">About me</a>
+      </p>
+    </section>
+
     <section class="tile ai" aria-labelledby="ai-title">
-      <img class="ai-img" src="assets/agentic-ai.webp" width="960" height="540" alt="A glowing AI agent at the center of a circuit board, linked to tiles for chat, data, search, code, design and security">
-      <div class="ai-body">
       <span class="label">Start here &middot; Agentic AI</span>
       <h2 id="ai-title"><a href="ai-analyst/">An AI analyst you can question</a></h2>
       <p class="sub">Ask about US internet speeds in plain English. An AI agent writes SQL and Python, runs it in your browser against seven years of speed tests, and explains what it found.</p>
@@ -53,7 +67,6 @@
         <a href="projects.html#ai-analyst">How it works</a>
         <a href="https://github.com/edwar281/public/tree/main/ai-analyst" rel="noopener">Code</a>
       </p>
-      </div>
     </section>
 
     <h2 class="visually-hidden">Career at a glance</h2>
