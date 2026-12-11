@@ -220,8 +220,6 @@ h1 { font: 500 clamp(2.2rem, 5vw, 3.4rem)/1.08 var(--f-display); letter-spacing:
 @media (max-width: 900px) { .thread-row { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
 main > .page-intro.tight { margin-bottom: 0; }
 main > .page-intro.tight + section { margin-top: 36px; }
-.family { margin: 0 0 24px; }
-.family img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); }
 
 /* Layout pass: direct links on cards, shortcut in the nav, jump lists on long pages */
 .nav a.nav-cta { color: var(--accent); border: 1px solid var(--accent); padding: 7px 11px; }
@@ -277,32 +275,38 @@ main.home { padding-block: 28px 72px; }
 .proj.tile .bd { padding: 18px 20px; display: flex; flex-direction: column; gap: 2px; }
 .proj.tile .p { color: var(--ink-soft); font-size: 0.9rem; }
 .proj.tile .stat { margin-top: auto; padding-top: 10px; font: 500 0.84rem/1.4 var(--f-mono); color: var(--accent); }
-.how { grid-column: span 2; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
-.how p { color: var(--ink-soft); font-size: 0.92rem; margin-bottom: 8px; }
+.how { grid-column: span 2; padding: 0; display: grid; grid-template-columns: 40% 1fr; }
+.how-img { display: block; width: 100%; height: 100%; min-height: 150px; object-fit: cover; }
+.how-body { padding: 18px 20px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.how p { color: var(--ink-soft); font-size: 0.9rem; margin-bottom: 8px; }
 .cases { grid-column: 1 / -1; }
-.tabs { display: flex; gap: 4px; margin: 12px 0 16px; border-bottom: 1px solid var(--rule); }
-.tabs button { border: 0; background: none; padding: 10px 14px; cursor: pointer; color: var(--ink-soft); font: 500 0.95rem var(--f-body); border-bottom: 2px solid transparent; margin-bottom: -1px; }
-.tabs button[aria-selected="true"] { color: var(--accent); border-color: var(--accent); }
-.clist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.clist[hidden] { display: none; }
-.c { border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 2px; transition: border-color .2s; }
+.orgs { display: grid; grid-template-columns: 2fr 3fr; gap: 14px 28px; margin-top: 10px; }
+.org { display: grid; gap: 6px; align-content: start; }
+.org:last-child { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.org:first-child { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.org h3 { grid-column: 1 / -1; font: 500 1.05rem/1.3 var(--f-display); margin: 0 0 2px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+.org h3 span { font: 400 0.78rem var(--f-mono); color: var(--ink-soft); margin-left: 8px; }
+.c { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 2px; transition: border-color .2s; }
 .c:hover { border-color: var(--accent); }
-.c .h { font-size: 1.1rem; }
-.c .p { color: var(--ink-soft); font-size: 0.88rem; }
-.cases .see-all { margin-top: 14px; }
+.c .h { font-size: 1rem; margin: 0; }
+.c .p { color: var(--ink-soft); font-size: 0.84rem; line-height: 1.45; }
+.cases .see-all { margin-top: 12px; }
+.cases h2 { margin-bottom: 0; }
 .contact-tile { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--accent); border: 0; }
 .contact-tile h2 { color: #fff; margin: 0; }
 .contact-tile a { color: #fff; margin-left: 18px; font-weight: 500; }
 @media (max-width: 920px) {
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .clist { grid-template-columns: 1fr 1fr; }
+  .orgs { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .bento { grid-template-columns: 1fr; }
   .intro, .ai, .proj.tile, .how { grid-column: auto; grid-row: auto; }
   .proj.tile { grid-template-columns: 1fr; }
   .proj.tile .ph { min-height: 120px; }
-  .clist { grid-template-columns: 1fr; }
+  .org:first-child, .org:last-child { grid-template-columns: 1fr; }
+  .how { grid-template-columns: 1fr; }
+  .how-img { min-height: 0; height: auto; aspect-ratio: 16 / 9; }
   .contact-tile a { margin: 0 18px 0 0; }
 }
 @media (prefers-reduced-motion: reduce) { .proj.tile, .proj.tile .ph, .c { transition: none; } .term .cur { animation: none; } }

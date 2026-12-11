@@ -6,10 +6,9 @@ Director of Analytics, Data Science & AI at Spectrum. I lead analytics and data 
 
 | Page | What's there |
 | --- | --- |
-| [Home](https://edwar281.github.io/public/) | Overview, headline results, what I do |
+| [Home](https://edwar281.github.io/public/) | Overview, the AI analyst, career numbers, projects and case studies |
 | [Work](https://edwar281.github.io/public/work.html) | Case studies from Spectrum and Charles Schwab |
 | [Projects](https://edwar281.github.io/public/projects.html) | Independent projects with live dashboards and code |
-| [About](https://edwar281.github.io/public/about.html) | Experience, toolkit and education |
 
 ## Projects in this repo
 

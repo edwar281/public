@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=tiles1">
+<link rel="stylesheet" href="assets/site.css?v=tiles3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -24,7 +24,6 @@
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="work.html">Work</a></li>
         <li><a href="projects.html">Projects</a></li>
-        <li><a href="about.html">About</a></li>
         <li><a class="nav-cta" href="ai-analyst/">Try the AI analyst</a></li>
       </ul>
     </nav>
@@ -46,7 +45,6 @@
       <p class="pills">
         <a class="pill" href="#projects">See the projects</a>
         <a class="pill" href="#cases">Read case studies</a>
-        <a class="pill" href="about.html">About me</a>
       </p>
     </section>
 
@@ -104,27 +102,30 @@
       </span>
     </a>
     <div class="tile how">
+      <img class="how-img" src="assets/agentic-ai.webp" width="960" height="540" alt="A glowing AI agent at the center of a circuit board, linked to tiles for chat, data, search, code, design and security">
+      <div class="how-body">
       <span class="label">How these are built</span>
       <span class="h">Raw public data to a finished analysis</span>
       <p>Each one starts from raw data and ends in an interactive write-up you can explore, with the code on GitHub.</p>
       <a href="projects.html">All projects, with methods</a>
+      </div>
     </div>
 
     <section class="tile cases" id="cases" aria-labelledby="cases-title">
       <span class="label">Case studies</span>
       <h2 id="cases-title">Work inside large companies</h2>
-      <div class="tabs" role="tablist" aria-label="Employer">
-        <button role="tab" id="tab-spectrum" aria-controls="panel-spectrum" aria-selected="true">Spectrum</button>
-        <button role="tab" id="tab-schwab" aria-controls="panel-schwab" aria-selected="false" tabindex="-1">Charles Schwab</button>
-      </div>
-      <div class="clist" role="tabpanel" id="panel-spectrum" aria-labelledby="tab-spectrum">
-        <a class="c" href="work.html#ai-transformation"><span class="label">2024&ndash;present &middot; Agentic AI</span><span class="h">Bringing agentic AI into a product organization</span><span class="p">AI agents take on routine reporting for about 70 product managers, and AI practices spread beyond the team.</span></a>
-        <a class="c" href="work.html#network-ml"><span class="label">2024&ndash;present &middot; ML on network data</span><span class="h">Usage profiles and competitor outage detection</span><span class="p">How households really use their internet, and when competitors' networks are down so marketing can target spend.</span></a>
-      </div>
-      <div class="clist" role="tabpanel" id="panel-schwab" aria-labelledby="tab-schwab" hidden>
-        <a class="c" href="work.html#journey-analytics"><span class="label">2020&ndash;2024 &middot; ML, NLP, speech</span><span class="h">Journey Analytics</span><span class="p">Tying every call, chat and web visit to the transaction behind it. Used firm-wide as product KPIs.</span></a>
-        <a class="c" href="work.html#schwab-models"><span class="label">2020&ndash;2024 &middot; ML and generative AI</span><span class="h">A data science portfolio worth more than $10M a year</span><span class="p">Attrition, lifetime value, fraud, call propensity and chatbot models, scoped with executives.</span></a>
-        <a class="c" href="work.html#merger"><span class="label">2020&ndash;2024 &middot; Merger integration</span><span class="h">Integrating data science through the TD Ameritrade merger</span><span class="p">Requirements for about 40 data scientists, and the shared-client view used for regulatory reporting.</span></a>
+      <div class="orgs">
+        <div class="org">
+          <h3>Spectrum <span>2024&ndash;present</span></h3>
+          <a class="c" href="work.html#ai-transformation"><span class="h">Bringing agentic AI into a product organization</span><span class="p">AI agents take on routine reporting, and AI practices spread beyond the team.</span></a>
+          <a class="c" href="work.html#network-ml"><span class="h">Usage profiles and competitor outage detection</span><span class="p">How households use their internet, and when competitors' networks are down.</span></a>
+        </div>
+        <div class="org">
+          <h3>Charles Schwab <span>2020&ndash;2024</span></h3>
+          <a class="c" href="work.html#journey-analytics"><span class="h">Journey Analytics</span><span class="p">Tying every call, chat and web visit to the transaction behind it.</span></a>
+          <a class="c" href="work.html#schwab-models"><span class="h">A data science portfolio worth more than $10M a year</span><span class="p">Attrition, lifetime value, fraud, call propensity and chatbot models.</span></a>
+          <a class="c" href="work.html#merger"><span class="h">Integrating data science through the TD Ameritrade merger</span><span class="p">The shared-client view used for internal use cases and regulatory reporting.</span></a>
+        </div>
       </div>
       <p class="see-all"><a href="work.html">See all five case studies</a></p>
     </section>
@@ -182,24 +183,6 @@
     })();
   }
   qs.children[0].classList.add("on"); qs.children[0].setAttribute("aria-pressed", "true");
-
-  // Tabs for the case studies.
-  var tabs = [].slice.call(document.querySelectorAll('.tabs [role="tab"]'));
-  function select(t) {
-    tabs.forEach(function (x) {
-      var on = x === t;
-      x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
-      document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
-    });
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { select(t); });
-    t.addEventListener("keydown", function (e) {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      var n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
-      select(n); n.focus();
-    });
-  });
 
   // Count the career numbers up once they scroll into view. Without script they show their final values.
   if (calm || !("IntersectionObserver" in window)) return;
