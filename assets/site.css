@@ -280,7 +280,7 @@ main.home { padding-block: 20px 48px; }
 .how-img { display: block; width: 100%; height: 100%; min-height: 120px; object-fit: cover; }
 .how-body { padding: 14px 18px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
 .how p { color: var(--ink-soft); font-size: 0.9rem; margin-bottom: 4px; }
-.cases { grid-column: 1 / -1; }
+.case-tile { grid-column: 1 / -1; }
 .orgs { display: grid; grid-template-columns: 2fr 3fr; gap: 12px 24px; margin-top: 8px; }
 .org { display: grid; gap: 6px; align-content: start; }
 .org:last-child { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -291,8 +291,8 @@ main.home { padding-block: 20px 48px; }
 .c:hover { border-color: var(--accent); }
 .c .h { font-size: 1rem; margin: 0; }
 .c .p { color: var(--ink-soft); font-size: 0.84rem; line-height: 1.45; }
-.cases .see-all { margin-top: 8px; }
-.cases h2 { margin-bottom: 0; }
+.case-tile .see-all { margin-top: 10px; }
+.case-tile h2 { margin-bottom: 0; }
 .contact-tile { grid-column: 1 / -1; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--accent); border: 0; }
 .contact-tile h2 { color: #fff; margin: 0; }
 .contact-tile a { color: #fff; margin-left: 18px; font-weight: 500; }
