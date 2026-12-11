@@ -42,7 +42,9 @@ function categoryTable(summaries, questions) {
   const head = el("tr");
   head.append(el("th", "", "Kind of question"), el("th", "num", "Questions"));
   summaries.forEach((s) => head.append(el("th", "num", label(s.model))));
-  t.append(el("thead")).append(head);
+  const thead = el("thead");
+  thead.append(head);
+  t.append(thead);
   const body = el("tbody");
   for (const cat of cats) {
     const tr = el("tr");
@@ -89,7 +91,9 @@ function questionTable(results, questions, models, prices) {
   const head = el("tr");
   head.append(el("th", "", "Question"), el("th", "", "Expected"));
   models.forEach((m) => head.append(el("th", "", label(m))));
-  t.append(el("thead")).append(head);
+  const thead = el("thead");
+  thead.append(head);
+  t.append(thead);
   const body = el("tbody");
   for (const q of questions) {
     const tr = el("tr");

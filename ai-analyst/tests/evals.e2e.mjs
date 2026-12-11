@@ -68,6 +68,7 @@ try {
   browser = await chromium.launch();
   const page = await browser.newPage();
   page.on("pageerror", (e) => console.log(`[page error] ${e.message}`));
+  page.on("console", (m) => console.log(`[page] ${m.text()}`));
   const body = await readFile(out, "utf8");
   await page.route("**/evals/results.json", (route) => route.fulfill({ contentType: "application/json", body }));
   await page.goto("http://127.0.0.1:8000/evals/");
