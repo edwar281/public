@@ -21,6 +21,10 @@ on:
         description: "evals only: ask every question again, not just the ones without a counted answer"
         type: boolean
         default: false
+      pause:
+        description: "evals only: seconds to wait between questions (raise it when a model keeps falling back)"
+        type: string
+        default: "20"
 
 jobs:
   test:
@@ -155,7 +159,8 @@ jobs:
         env:
           MODELS: ${{ inputs.models }}
           FRESH: ${{ inputs.fresh && '--fresh' || '' }}
-        run: node evals/run.mjs --models "$MODELS" $FRESH
+          PAUSE: ${{ inputs.pause }}
+        run: node evals/run.mjs --models "$MODELS" --pause "$PAUSE" $FRESH
       - name: Commit the scores
         if: always()
         run: |
