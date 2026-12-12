@@ -1,53 +1,53 @@
 {
- "updated": "2026-12-11T15:29:57.559Z",
+ "updated": "2026-12-12T08:57:35.276Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
-    "ran_at": "2026-12-11T14:49:23.124Z",
-    "answer": "The national median home broadband download speed in Q2 2026 was 380.94 Mbps, alongside a median upload speed of 149.29 Mbps and a latency of 12 ms across more than 15.2 million tests.\n\n- Median home download speeds reflect the performance experienced by users who ran Speedtest measurements during the quarter, rather than every subscribed household.",
+    "ran_at": "2026-12-12T08:31:29.477Z",
+    "answer": "In Q2 2026, the national median download speed for fixed home broadband was **380.94 Mbps**.\n\n* **Median upload speed:** 149.29 Mbps\n* **Median latency:** 12 ms\n* **Broadband threshold:** 89.3% of tests met or exceeded the FCC's 100/20 Mbps broadband benchmark (based on over 15.2 million tests nationwide)\n\n*Speedtest results reflect active tests initiated by users, which can lean toward times when people suspect network issues or are testing upgraded plans, rather than an even sample of all households.*",
     "pass": true,
     "expected": "380.94",
-    "fell_back": true,
+    "fell_back": false,
     "failed_steps": 0,
     "trace": {
-     "model": "gemini-flash-lite-latest",
-     "model_version": "gemini-3.5-flash-lite",
+     "model": "gemini-flash-latest",
+     "model_version": "gemini-3.8-flash",
      "steps": 1,
      "llm_calls": 2,
-     "input_tokens": 2750,
-     "output_tokens": 176,
-     "seconds": 191.9
+     "input_tokens": 2995,
+     "output_tokens": 703,
+     "seconds": 125.9
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Find national median home broadband download speed in Q2 2026",
-      "code": "SELECT quarter, network, median_download_mbps, median_upload_mbps, median_latency_ms, tests FROM area_quarterly WHERE area_group = 'National' AND network = 'fixed' AND quarter = '2026Q2'",
+      "purpose": "Look up the national fixed broadband median download speed for Q2 2026.",
+      "code": "SELECT \n    area_group,\n    network,\n    quarter,\n    median_download_mbps,\n    median_upload_mbps,\n    median_latency_ms,\n    share_tests_100_20,\n    tests\nFROM area_quarterly\nWHERE area_group = 'National' \n  AND network = 'fixed' \n  AND quarter = '2026Q2';",
       "ok": true
      }
     ]
    },
    "rural-fixed-latest": {
-    "ran_at": "2026-12-11T14:52:55.301Z",
-    "answer": "In Q2 2026, the median fixed home download speed in rural areas reached 205.73 Mbps, based on over 546,000 tests across 125,530 tiles. \n\n- This figure reflects test-weighted medians of tile averages across all rural counties nationwide.\n- Speeds are measured from tests taken by users, which can skew higher than standard subscription speeds because people often test when troubleshooting or checking performance.",
+    "ran_at": "2026-12-12T08:34:35.732Z",
+    "answer": "In Q2 2026, the median home broadband (fixed) download speed in rural areas was **205.7 Mbps** (205.73 Mbps). \n\n* **Comparison to national speeds:** Rural download speeds lagged well behind the national median of 380.9 Mbps and large metro areas at 395.7 Mbps.\n* **Upload and latency:** Rural areas recorded a median upload speed of 54.4 Mbps and a median latency of 17 ms, compared to 149.3 Mbps upload and 12 ms latency nationally.\n* **FCC benchmark coverage:** About 64.8% of tests in rural areas met or exceeded the FCC's 100/20 Mbps broadband threshold, compared to 89.3% nationwide.\n\n*Caveat:* Speeds reflect active Speedtest users rather than an exhaustive audit of all rural households, and users often test when experiencing service issues.",
     "pass": true,
     "expected": "205.73",
-    "fell_back": true,
+    "fell_back": false,
     "failed_steps": 0,
     "trace": {
-     "model": "gemini-flash-lite-latest",
-     "model_version": "gemini-3.5-flash-lite",
+     "model": "gemini-flash-latest",
+     "model_version": "gemini-3.8-flash",
      "steps": 1,
      "llm_calls": 2,
-     "input_tokens": 2736,
-     "output_tokens": 186,
-     "seconds": 184
+     "input_tokens": 3118,
+     "output_tokens": 659,
+     "seconds": 135.7
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Find median home download speed in rural areas in Q2 2026",
-      "code": "SELECT area_group, network, quarter, median_download_mbps, tests, tiles FROM area_quarterly WHERE area_group = 'Rural' AND network = 'fixed' AND quarter = '2026Q2'",
+      "purpose": "Look up the median fixed broadband download speed for rural areas in Q2 2026.",
+      "code": "SELECT \n    area_group, \n    network, \n    quarter, \n    median_download_mbps, \n    median_upload_mbps, \n    median_latency_ms,\n    share_tests_100_20,\n    tests\nFROM area_quarterly\nWHERE quarter = '2026Q2' AND network = 'fixed'\nORDER BY median_download_mbps DESC;",
       "ok": true
      }
     ]
@@ -171,39 +171,45 @@
     ]
    },
    "county-count": {
-    "ran_at": "2026-12-11T15:02:11.959Z",
-    "answer": "There are 3,233 counties (and county-equivalents across 56 states and territories) in the county table.",
+    "ran_at": "2026-12-12T08:37:51.743Z",
+    "answer": "There are **3,233** counties (and county-equivalent jurisdictions) in the `counties` table.\n\n- **Geographic coverage:** The dataset spans all 50 US states, the District of Columbia, and five US territories (Puerto Rico, Guam, the US Virgin Islands, American Samoa, and the Northern Mariana Islands).\n- **County equivalents:** This total includes independent cities (such as those in Virginia), parishes in Louisiana, boroughs and census areas in Alaska, and planning regions in Connecticut.\n\n*Note:* Connecticut counties in this dataset reflect regional planning bodies and lack USDA rural-urban continuum codes and ACS median income data.",
     "pass": true,
     "expected": "3233",
-    "fell_back": true,
+    "fell_back": false,
     "failed_steps": 0,
     "trace": {
-     "model": "gemini-flash-lite-latest",
-     "model_version": "gemini-3.5-flash-lite",
-     "steps": 2,
-     "llm_calls": 3,
-     "input_tokens": 4106,
-     "output_tokens": 209,
-     "seconds": 46.4
+     "model": "gemini-flash-latest",
+     "model_version": "gemini-3.8-flash",
+     "steps": 3,
+     "llm_calls": 4,
+     "input_tokens": 5953,
+     "output_tokens": 610,
+     "seconds": 214.8
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Count the total number of counties in the counties table.",
-      "code": "SELECT COUNT(*) AS total_counties FROM counties;",
+      "purpose": "Count the total number of counties in the counties table",
+      "code": "SELECT count(*) AS total_counties FROM counties;",
       "ok": true
      },
      {
       "lang": "sql",
-      "purpose": "Check the breakdown of counties by state or territory.",
-      "code": "SELECT COUNT(DISTINCT state) AS num_states, COUNT(DISTINCT fips) AS num_fips FROM counties;",
+      "purpose": "Check states and territory breakdown in the counties table",
+      "code": "SELECT count(DISTINCT state) AS num_states FROM counties;",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Identify non-state jurisdictions in the counties table",
+      "code": "SELECT DISTINCT state FROM counties WHERE state NOT IN (\n  'AL','AK','AZ','AR','CA','CO','CT','DE','FL','GA','HI','ID','IL','IN','IA',\n  'KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ',\n  'NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT',\n  'VA','WA','WV','WI','WY','DC'\n);",
       "ok": true
      }
     ]
    },
    "denver-latest": {
-    "ran_at": "2026-12-11T15:03:18.773Z",
-    "answer": "The median home download speed in Denver County, Colorado in Q2 2026 was 441.4 Mbps, backed by 38,188 fixed broadband Speedtest measurements.\n\n- Median home upload speed: 218.3 Mbps\n- Median latency: 9 ms\n\n*Note: Speedtest results measure speeds experienced by users who ran tests during the quarter, rather than all subscribing households.*",
+    "ran_at": "2026-12-12T08:42:26.871Z",
+    "answer": "In Q2 2026, the median home download speed in Denver County, Colorado was 441.4 Mbps, backed by an upload speed of 218.3 Mbps across 38,188 Speedtest measurements. \n\n- This reflects fixed broadband performance from over 13,000 distinct devices tested during the quarter.\n- Speedtest results measure performance experienced by users who ran a test, rather than every subscribed household.",
     "pass": true,
     "expected": "441.37",
     "fell_back": true,
@@ -213,15 +219,15 @@
      "model_version": "gemini-3.5-flash-lite",
      "steps": 1,
      "llm_calls": 2,
-     "input_tokens": 2819,
-     "output_tokens": 237,
-     "seconds": 94.8
+     "input_tokens": 2843,
+     "output_tokens": 270,
+     "seconds": 10.7
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Look up median home download speed in Denver County, Colorado in Q2 2026",
-      "code": "SELECT c.county_name, c.state, cq.quarter, cq.network, cq.median_download_mbps, cq.median_upload_mbps, cq.median_latency_ms, cq.tests\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE c.state = 'CO' AND c.county_name LIKE '%Denver%' AND cq.quarter = '2026Q2' AND cq.network = 'fixed'",
+      "purpose": "Look up Denver County, Colorado home download speed in Q2 2026",
+      "code": "SELECT \n    c.county_name, \n    c.state, \n    cq.quarter, \n    cq.network, \n    cq.median_download_mbps,\n    cq.median_upload_mbps,\n    cq.tests,\n    cq.devices\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE c.state = 'CO' \n  AND c.county_name ILIKE '%Denver%'\n  AND cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'",
       "ok": true
      }
     ]
@@ -252,70 +258,64 @@
     ]
    },
    "rural-gain-mbps": {
-    "ran_at": "2026-12-11T15:08:49.032Z",
-    "answer": "The rural median home download speed rose by 187.56 Mbps from Q2 2019 to Q2 2026, surging from 18.17 Mbps to 205.73 Mbps (an increase of over 1,000%).\n\n- In Q2 2019, rural fixed broadband speeds sat well below modern broadband benchmarks at under 20 Mbps.\n- By Q2 2026, rural speeds exceeded 200 Mbps, reflecting massive fiber and fixed wireless expansion in rural areas.\n- Speeds represent Ookla Speedtest results rather than census-verified subscriptions, meaning users taking tests may skew slightly toward active troubleshooters or speed enthusiasts.",
+    "ran_at": "2026-12-12T08:43:37.932Z",
+    "answer": "The rural median home download speed rose by **187.56 Mbps** between Q2 2019 and Q2 2026, climbing from 18.17 Mbps to 205.73 Mbps—more than an elevenfold increase (1,032%).\n\n- **FCC 100/20 benchmark:** The share of rural tests meeting or exceeding 100 Mbps download and 20 Mbps upload surged from 4.8% in Q2 2019 to 64.8% in Q2 2026.\n- **Upload speeds:** Rural median upload speeds expanded by 50.03 Mbps over the same span, rising from 4.36 Mbps to 54.39 Mbps.\n- **Test volume:** Rural fixed test volume grew from 381,619 tests in Q2 2019 to 546,344 in Q2 2026.\n\nThese metrics reflect the speeds experienced during user-initiated tests rather than an exhaustive audit of all rural homes, meaning figures can lean toward households that actively subscribe to or test newer broadband tiers.",
     "pass": true,
     "expected": "187.56",
-    "fell_back": true,
+    "fell_back": false,
     "failed_steps": 0,
     "trace": {
-     "model": "gemini-flash-lite-latest",
-     "model_version": "gemini-3.5-flash-lite",
+     "model": "gemini-flash-latest",
+     "model_version": "gemini-3.8-flash",
      "steps": 2,
      "llm_calls": 3,
-     "input_tokens": 4721,
-     "output_tokens": 790,
-     "seconds": 26.9
+     "input_tokens": 4983,
+     "output_tokens": 1067,
+     "seconds": 177.3
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Retrieve rural fixed broadband median download speeds for Q2 2019 and Q2 2026.",
-      "code": "SELECT\n    quarter,\n    area_group,\n    network,\n    median_download_mbps\nFROM area_quarterly\nWHERE area_group = 'Rural'\n  AND network = 'fixed'\n  AND quarter IN ('2019Q2', '2026Q2')\nORDER BY quarter;",
+      "purpose": "Retrieve rural fixed median download speed in Q2 2019 and Q2 2026",
+      "code": "SELECT quarter, area_group, network, median_download_mbps, median_upload_mbps, tests\nFROM area_quarterly\nWHERE area_group = 'Rural'\n  AND network = 'fixed'\n  AND quarter IN ('2019Q2', '2026Q2')\nORDER BY quarter;",
       "ok": true
      },
      {
       "lang": "sql",
-      "purpose": "Calculate the absolute and percentage increase in rural fixed broadband download speed.",
-      "code": "WITH speeds AS (\n    SELECT\n        MAX(CASE WHEN quarter = '2019Q2' THEN median_download_mbps END) AS speed_2019q2,\n        MAX(CASE WHEN quarter = '2026Q2' THEN median_download_mbps END) AS speed_2026q2\n    FROM area_quarterly\n    WHERE area_group = 'Rural' AND network = 'fixed'\n)\nSELECT\n    speed_2019q2,\n    speed_2026q2,\n    ROUND(speed_2026q2 - speed_2019q2, 2) AS diff_mbps,\n    ROUND((speed_2026q2 - speed_2019q2) / speed_2019q2 * 100, 1) AS pct_change\nFROM speeds;",
+      "purpose": "Check rural fixed broadband benchmarks and comparison across Q2 2019 and Q2 2026",
+      "code": "SELECT \n    quarter,\n    median_download_mbps,\n    median_upload_mbps,\n    share_tests_100_20,\n    tests\nFROM area_quarterly\nWHERE area_group = 'Rural'\n  AND network = 'fixed'\n  AND quarter IN ('2019Q2', '2026Q2')\nORDER BY quarter;",
       "ok": true
      }
     ]
    },
    "national-growth-multiple": {
-    "ran_at": "2026-12-11T15:09:36.183Z",
-    "answer": "The national median home download speed in Q2 2026 reached 380.9 Mbps, which is 3.65 times faster than the Q2 2019 median of 104.5 Mbps. \n\n* Fixed home download speeds grew from an average test median of 104.48 Mbps in the second quarter of 2019 to 380.94 Mbps by the second quarter of 2026.\n* Over the same period, home upload speeds increased even faster, from 16.66 Mbps to 149.29 Mbps (a nearly 9-fold increase).\n* Median latency on fixed broadband fell from 16 ms to 12 ms.\n\nThese figures reflect Speedtest results from users running tests rather than every wired household in the country.",
+    "ran_at": "2026-12-12T08:47:35.553Z",
+    "answer": "The national median home broadband download speed was **3.65 times as fast** in Q2 2026 as in Q2 2019 (a 265% increase), climbing from 104.48 Mbps to 380.94 Mbps.\n\n* **Q2 2019**: 104.48 Mbps download (16.66 Mbps upload, 16 ms latency)\n* **Q2 2026**: 380.94 Mbps download (149.29 Mbps upload, 12 ms latency)\n* **Net change**: An increase of 276.46 Mbps download, alongside an even sharper nearly 9-fold increase in upload speeds\n\nThese figures represent the test-weighted medians across user-initiated Speedtest results rather than a random sample of all US households.",
     "pass": true,
     "expected": "3.646",
-    "fell_back": true,
+    "fell_back": false,
     "failed_steps": 0,
     "trace": {
-     "model": "gemini-flash-lite-latest",
-     "model_version": "gemini-3.5-flash-lite",
-     "steps": 2,
-     "llm_calls": 3,
-     "input_tokens": 4487,
-     "output_tokens": 532,
-     "seconds": 13
+     "model": "gemini-flash-latest",
+     "model_version": "gemini-3.8-flash",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2950,
+     "output_tokens": 1152,
+     "seconds": 101.5
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Look up national median fixed download speeds in Q2 2019 and Q2 2026.",
-      "code": "SELECT \n    quarter, \n    network, \n    median_download_mbps,\n    median_upload_mbps,\n    median_latency_ms\nFROM area_quarterly\nWHERE area_group = 'National' \n  AND network = 'fixed' \n  AND quarter IN ('2019Q2', '2026Q2')\nORDER BY quarter;",
-      "ok": true
-     },
-     {
-      "lang": "python",
-      "purpose": "Calculate the exact multiple between Q2 2019 and Q2 2026 national median fixed download speeds.",
-      "code": "q2_2019 = 104.48\nq2_2026 = 380.94\nratio = q2_2026 / q2_2019\nprint(f\"Ratio: {ratio:.2f}\")\n",
+      "purpose": "Check national fixed median download speeds in Q2 2019 and Q2 2026",
+      "code": "SELECT quarter, network, median_download_mbps, median_upload_mbps, median_latency_ms\nFROM area_quarterly\nWHERE area_group = 'National'\n  AND network = 'fixed'\n  AND quarter IN ('2019Q2', '2026Q2')\nORDER BY quarter;",
       "ok": true
      }
     ]
    },
    "rural-vs-metro-ratio": {
-    "ran_at": "2026-12-11T15:10:09.385Z",
-    "answer": "In Q2 2026, the rural median home download speed of 205.7 Mbps was 52.0% of the large-metro median speed of 395.7 Mbps.",
+    "ran_at": "2026-12-12T08:50:17.335Z",
+    "answer": "In Q2 2026, the rural median home fixed download speed reached 205.7 Mbps, which is 52.0% of the large-metro median of 395.7 Mbps.\n\n- Rural speeds lagged large metros by 190.0 Mbps for median downloads.\n- Rural upload speeds stood at 54.4 Mbps, or 33.2% of the large-metro upload median of 164.0 Mbps.\n\n*Note: These figures reflect network measurements from Speedtest tests rather than all households.*",
     "pass": true,
     "expected": "52.0%",
     "fell_back": true,
@@ -325,21 +325,133 @@
      "model_version": "gemini-3.5-flash-lite",
      "steps": 2,
      "llm_calls": 3,
-     "input_tokens": 4255,
-     "output_tokens": 204,
-     "seconds": 27.6
+     "input_tokens": 4678,
+     "output_tokens": 639,
+     "seconds": 98.7
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Get Q2 2026 median home download speed for Rural and Large metro from area_quarterly",
-      "code": "SELECT area_group, median_download_mbps FROM area_quarterly WHERE network = 'fixed' AND quarter = '2026Q2' AND area_group IN ('Rural', 'Large metro')",
+      "purpose": "Retrieve rural and large metro median download speeds for fixed broadband in Q2 2026",
+      "code": "SELECT \n    area_group, \n    network, \n    quarter, \n    median_download_mbps,\n    median_upload_mbps\nFROM area_quarterly\nWHERE quarter = '2026Q2' \n  AND network = 'fixed'\n  AND area_group IN ('Rural', 'Large metro')\nORDER BY area_group;",
       "ok": true
      },
      {
       "lang": "python",
-      "purpose": "Calculate the percentage ratio",
-      "code": "rural = 205.73\nmetro = 395.74\npct = (rural / metro) * 100\nprint(f\"Percentage: {pct:.1f}%\")\n",
+      "purpose": "Calculate the exact percentage and difference",
+      "code": "rural = 205.73\nmetro = 395.74\npct = (rural / metro) * 100\nprint(f\"Rural: {rural} Mbps\")\nprint(f\"Large metro: {metro} Mbps\")\nprint(f\"Percentage: {pct:.2f}%\")\nprint(f\"Difference: {metro - rural:.2f} Mbps\")\n",
+      "ok": true
+     }
+    ]
+   },
+   "first-quarter-over-200": {
+    "ran_at": "2026-12-12T08:52:56.327Z",
+    "answer": "The national median home (fixed) download speed first topped 200 Mbps in **Q1 2022**, reaching **207.76 Mbps**.\n\n- In the preceding quarter (Q4 2021), the national median was just shy of the milestone at 198.93 Mbps.\n- National median speeds had doubled in three years, rising from 100.43 Mbps when tracking began in Q1 2019 to 207.76 Mbps in Q1 2022.\n\n*Caveat:* Speeds reflect test-weighted medians from active Speedtest users, which can lean toward higher tiers or moments of suspected issues rather than a census of all subscribed household broadband plans.",
+    "pass": true,
+    "expected": "2022Q1",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "gemini-flash-latest",
+     "model_version": "gemini-3.8-flash",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 3561,
+     "output_tokens": 745,
+     "seconds": 61.2
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find the quarter when national fixed median download speed first exceeded 200 Mbps",
+      "code": "SELECT quarter, median_download_mbps, median_upload_mbps, median_latency_ms\nFROM area_quarterly\nWHERE area_group = 'National' AND network = 'fixed'\nORDER BY quarter;",
+      "ok": true
+     }
+    ]
+   },
+   "mobile-share-of-fixed": {
+    "ran_at": "2026-12-12T08:54:57.815Z",
+    "answer": ".Nationally, mobile median download speeds reached 28.0% of home broadband speeds in Q2 2019 (29.22 Mbps vs. 104.48 Mbps) and rose significantly to 66.9% by Q2 2026 (254.92 Mbps vs. 380.94 Mbps).\n\n- Home broadband speeds grew from 104.48 Mbps to 380.94 Mbps (a 3.6x increase).\n- Mobile speeds grew much faster, from 29.22 Mbps to 254.92 Mbps (an 8.7x increase), driven by cellular network upgrades like 5G expansion.\n\nSpeeds reflect user Speedtest measurements rather than provisioned ISP plans.",
+    "pass": true,
+    "expected": "28.0% and 66.9%",
+    "fell_back": true,
+    "failed_steps": 0,
+    "trace": {
+     "model": "gemini-flash-lite-latest",
+     "model_version": "gemini-3.5-flash-lite",
+     "steps": 2,
+     "llm_calls": 3,
+     "input_tokens": 4746,
+     "output_tokens": 637,
+     "seconds": 12.4
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Get national mobile and fixed median download speeds for Q2 2019 and Q2 2026",
+      "code": "SELECT quarter, network, median_download_mbps FROM area_quarterly WHERE area_group = 'National' AND quarter IN ('2019Q2', '2026Q2') ORDER BY quarter, network",
+      "ok": true
+     },
+     {
+      "lang": "python",
+      "purpose": "Calculate percentages of mobile download speed relative to fixed download speed",
+      "code": "df = sql(\"SELECT quarter, network, median_download_mbps FROM area_quarterly WHERE area_group = 'National' AND quarter IN ('2019Q2', '2026Q2')\")\nfixed_19 = df[(df['quarter']=='2019Q2') & (df['network']=='fixed')]['median_download_mbps'].values[0]\nmobile_19 = df[(df['quarter']=='2019Q2') & (df['network']=='mobile')]['median_download_mbps'].values[0]\nfixed_26 = df[(df['quarter']=='2026Q2') & (df['network']=='fixed')]['median_download_mbps'].values[0]\nmobile_26 = df[(df['quarter']=='2026Q2') & (df['network']=='mobile')]['median_download_mbps'].values[0]\n\npct_19 = (mobile_19 / fixed_19) * 100\npct_26 = (mobile_26 / fixed_26) * 100\n\nprint(f\"2019Q2: mobile is {pct_19:.1f}% of fixed (mobile {mobile_19}, fixed {fixed_19})\")\nprint(f\"2026Q2: mobile is {pct_26:.1f}% of fixed (mobile {mobile_26}, fixed {fixed_26})\")\n",
+      "ok": true
+     }
+    ]
+   },
+   "share-100-20-change": {
+    "ran_at": "2026-12-12T08:56:10.546Z",
+    "answer": "The national share of home broadband tests meeting the FCC 100/20 benchmark increased by 3.95 percentage points, rising from 85.35% in Q2 2025 to 89.30% in Q2 2026.\n\n- National median download speeds over home connections grew from 340.66 Mbps to 380.94 Mbps over the same period.\n- Median upload speeds increased from 128.68 Mbps to 149.29 Mbps.\n\nThese figures reflect Ookla Speedtest results and represent tests taken by users rather than every subscribing household.",
+    "pass": true,
+    "expected": "3.95",
+    "fell_back": true,
+    "failed_steps": 0,
+    "trace": {
+     "model": "gemini-flash-lite-latest",
+     "model_version": "gemini-3.5-flash-lite",
+     "steps": 2,
+     "llm_calls": 3,
+     "input_tokens": 4600,
+     "output_tokens": 412,
+     "seconds": 12.8
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Look up national fixed share of tests meeting 100/20 in Q2 2025 and Q2 2026",
+      "code": "SELECT quarter, network, median_download_mbps, median_upload_mbps, share_tests_100_20 \nFROM area_quarterly \nWHERE area_group = 'National' AND network = 'fixed' AND quarter IN ('2025Q2', '2026Q2')\nORDER BY quarter;",
+      "ok": true
+     },
+     {
+      "lang": "python",
+      "purpose": "Calculate percentage point change",
+      "code": "val_2025 = 0.8535 * 100\nval_2026 = 0.8930 * 100\ndiff = val_2026 - val_2025\nprint(f\"2025Q2: {val_2025:.2f}%\")\nprint(f\"2026Q2: {val_2026:.2f}%\")\nprint(f\"Difference: {diff:.2f} percentage points\")\n",
+      "ok": true
+     }
+    ]
+   },
+   "fastest-big-county": {
+    "ran_at": "2026-12-12T08:57:23.714Z",
+    "answer": "Columbia County, Georgia, had the fastest median home download speed among counties with at least 100,000 residents in Q2 2026, reaching 526.05 Mbps.\n\n- Adams County, Colorado, followed closely in second place with 518.78 Mbps.\n- Pueblo County, Colorado, ranked third at 505.17 Mbps.\n- These figures reflect test-weighted medians of Speedtest results from fixed broadband connections in each county during that quarter.",
+    "pass": true,
+    "expected": "Columbia County",
+    "fell_back": true,
+    "failed_steps": 0,
+    "trace": {
+     "model": "gemini-flash-lite-latest",
+     "model_version": "gemini-3.5-flash-lite",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 3215,
+     "output_tokens": 311,
+     "seconds": 11.6
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find the county with at least 100,000 population that had the fastest median home download speed in Q2 2026.",
+      "code": "\nSELECT \n    c.county_name,\n    c.state,\n    c.population_2020,\n    cq.median_download_mbps,\n    cq.median_upload_mbps,\n    cq.median_latency_ms,\n    cq.tests\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND c.population_2020 >= 100000\nORDER BY cq.median_download_mbps DESC\nLIMIT 10;\n",
       "ok": true
      }
     ]
