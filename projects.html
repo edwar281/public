@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=layout2">
+<link rel="stylesheet" href="assets/site.css?v=layout3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -58,15 +58,20 @@
       <div><dt>8 steps</dt><dd>at most per question, and 30 seconds at most per step</dd></div>
       <div><dt>6</dt><dd>example questions saved from live runs, so they replay instantly</dd></div>
     </dl>
-    <dl class="pao">
+    <dl class="pao pao-2">
       <div><dt>Data</dt><dd>The county and quarter tables from the broadband project: 3,233 counties, 187,713 county-quarter rows of speed, latency and FCC 100/20 coverage, plus national and rural summaries and flagged outages.</dd></div>
       <div><dt>Approach</dt><dd>A tool-calling loop in the browser. The model asks for a query or a script, the code runs in a WebAssembly sandbox in the visitor's tab, and the results go back to the model until it can answer. Errors go back too, so the agent fixes its own code.</dd></div>
       <div><dt>Design</dt><dd>No server runs AI-written code, and the API key sits in a small Cloudflare Worker that adds the instructions, checks each request and limits calls per visitor. When the main model is busy, it falls back to a lighter one.</dd></div>
+      <div data-evals><dt>Evals</dt><dd>Graded automatically on <span data-evals-total>31</span> questions whose answers are computed from the same tables, with no second model judging the first.
+        <ul class="eval-list">
+          <li>Gemini Flash-Lite <b>31 of 31</b> right</li>
+          <li>Gemini Flash <b>12 of 12</b> right, 19 not scored yet</li>
+        </ul></dd></div>
     </dl>
     <p class="actions">
       <a class="btn" href="ai-analyst/">Try the analyst</a>
       <a class="btn ghost" href="https://github.com/edwar281/public/tree/main/ai-analyst" rel="noopener">Code on GitHub</a>
-      <!-- Evals placeholder: once the Broadband Analyst evals are merged, add a KPI or a link to the eval results here. -->
+      <a class="btn ghost" href="ai-analyst/evals/">See the evals</a>
     </p>
   </article>
 </div>
@@ -179,5 +184,6 @@
     </ul>
   </div>
 </footer>
+<script type="module" src="assets/evals.js"></script>
 </body>
 </html>
