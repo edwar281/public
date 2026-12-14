@@ -1,0 +1,229 @@
+{
+ "national-fixed-latest": {
+  "rows": [
+   {
+    "value": 380.94
+   }
+  ]
+ },
+ "rural-fixed-latest": {
+  "rows": [
+   {
+    "value": 205.73
+   }
+  ]
+ },
+ "national-mobile-latest": {
+  "rows": [
+   {
+    "value": 254.92
+   }
+  ]
+ },
+ "national-upload-latest": {
+  "rows": [
+   {
+    "value": 149.29
+   }
+  ]
+ },
+ "national-share-100-20": {
+  "rows": [
+   {
+    "value": 0.893
+   }
+  ]
+ },
+ "rural-latency-latest": {
+  "rows": [
+   {
+    "value": 17
+   }
+  ]
+ },
+ "county-count": {
+  "rows": [
+   {
+    "value": 3233
+   }
+  ]
+ },
+ "denver-latest": {
+  "rows": [
+   {
+    "value": 441.37
+   }
+  ]
+ },
+ "la-tests-latest": {
+  "rows": [
+   {
+    "value": 535497
+   }
+  ]
+ },
+ "rural-gain-mbps": {
+  "rows": [
+   {
+    "value": 187.56
+   }
+  ]
+ },
+ "national-growth-multiple": {
+  "rows": [
+   {
+    "value": 3.646057
+   }
+  ]
+ },
+ "rural-vs-metro-ratio": {
+  "rows": [
+   {
+    "value": 0.519862
+   }
+  ]
+ },
+ "first-quarter-over-200": {
+  "rows": [
+   {
+    "value": "2022Q1"
+   }
+  ]
+ },
+ "mobile-share-of-fixed": {
+  "rows": [
+   {
+    "v2019": 0.279671,
+    "v2026": 0.669187
+   }
+  ]
+ },
+ "share-100-20-change": {
+  "rows": [
+   {
+    "value": 3.95
+   }
+  ]
+ },
+ "fastest-big-county": {
+  "rows": [
+   {
+    "name": "Columbia County, GA"
+   }
+  ]
+ },
+ "slowest-county": {
+  "rows": [
+   {
+    "name": "Garrard County, KY"
+   },
+   {
+    "name": "Denali Borough, AK"
+   },
+   {
+    "name": "Wayne County, MO"
+   }
+  ]
+ },
+ "most-improved": {
+  "rows": [
+   {
+    "name": "Kanabec County, MN"
+   }
+  ]
+ },
+ "states-left-behind": {
+  "rows": [
+   {
+    "name": "TX"
+   },
+   {
+    "name": "AK"
+   },
+   {
+    "name": "MI"
+   }
+  ]
+ },
+ "best-state-share": {
+  "rows": [
+   {
+    "name": "NJ"
+   }
+  ]
+ },
+ "colorado-share": {
+  "rows": [
+   {
+    "value": 0.912608
+   }
+  ]
+ },
+ "tests-2025": {
+  "rows": [
+   {
+    "value": 63457622
+   }
+  ]
+ },
+ "people-below-100": {
+  "rows": [
+   {
+    "value": 1208921
+   }
+  ]
+ },
+ "income-correlation": {
+  "rows": [
+   {
+    "value": 0.23041
+   }
+  ]
+ },
+ "latency-correlation": {
+  "rows": [
+   {
+    "value": -0.247737
+   }
+  ]
+ },
+ "density-slope": {
+  "rows": [
+   {
+    "value": 83.260365
+   }
+  ]
+ },
+ "flagged-q4-2024": {
+  "rows": [
+   {
+    "name": "Buncombe County",
+    "event": "Hurricane Helene"
+   },
+   {
+    "name": "Henderson County",
+    "event": "Hurricane Helene"
+   }
+  ]
+ },
+ "biggest-surge": {
+  "rows": [
+   {
+    "name": "Buncombe County"
+   }
+  ]
+ },
+ "flag-count": {
+  "rows": [
+   {
+    "value": 17
+   }
+  ]
+ },
+ "provider-prices": {
+  "rows": []
+ },
+ "fastest-provider": {
+  "rows": []
+ }
+}

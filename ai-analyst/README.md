@@ -43,18 +43,36 @@ To rebuild: run `make panel` in `ookla-broadband/`, then `python data/build_data
 1. **Worker.** In the Cloudflare dashboard, create a Worker, replace its code with `worker/worker.js` and deploy. Under Settings > Variables and Secrets, add `GEMINI_API_KEY` as a secret (a key from [Google AI Studio](https://aistudio.google.com/apikey) in a project without billing stays on the free tier). Optional: `GEMINI_MODELS` (models to try in order, default `gemini-flash-latest,gemini-flash-lite-latest`), and `ALLOWED_ORIGINS` if the page moves to another domain.
    To deploy updates automatically instead, add `CLOUDFLARE_API_TOKEN` (the "Edit Cloudflare Workers" token template) and `CLOUDFLARE_ACCOUNT_ID` as GitHub repository secrets. The workflow then runs `wrangler deploy` with `worker/wrangler.jsonc` after the tests pass.
 2. **Page.** Put the Worker's URL in `config.js`. GitHub Pages serves the folder as it is.
-3. **Example answers.** In GitHub, Actions > ai-analyst > Run workflow runs the six example questions live and commits `saved-runs.json`.
+3. **Example answers.** In GitHub, Actions > ai-analyst > Run workflow with `record` runs the six example questions live and commits `saved-runs.json`. Choose `evals` instead to score the analyst (see Evals below).
 
 To try it locally: `node tests/serve.mjs`, then open http://localhost:8000/.
+
+## Evals
+
+[`evals/`](evals/) measures how often the analyst is right, and the [results page](https://edwar281.github.io/public/ai-analyst/evals/) shows the scores by model.
+
+| Piece | Job |
+|---|---|
+| `questions.json` | 31 questions across lookups, trends, rankings, aggregation, statistics, outage flags and out-of-scope asks, each with the SQL that answers it |
+| `build_truth.py`, `truth.json` | Runs that SQL with DuckDB on the same Parquet tables the agent queries, so the answer key is computed, not typed |
+| `grade.mjs` | Deterministic checks: a number within tolerance, the right counties or states, the right quarter, or a decline for questions the data can't answer |
+| `run.mjs` | Drives the real page in a headless browser, asks each question with a chosen model, grades the answer and saves `results.json` with steps, tokens, time and the code the agent ran |
+| `score.mjs`, `index.html`, `scorecard.js` | The scorecard: accuracy overall and by kind of question, median steps and seconds, tokens, and cost per 100 questions at Gemini's list prices (`prices.json`) |
+
+A run counts for a model only when that model answered it; when the free tier is busy and the Worker falls back to another model, the run is saved but left out of the score. Re-running skips questions that already have a counted answer, so a run cut short by the daily quota can be finished the next day.
+
+To run the evals: in GitHub, Actions > ai-analyst > Run workflow, choose `evals`. Locally: `node evals/run.mjs` (needs Playwright). After the data is rebuilt, refresh the answer key with `python evals/build_truth.py data/parquet evals/questions.json evals/truth.json`.
 
 ## Tests
 
 ```bash
 node --test tests/worker.test.mjs     # the Worker: CORS, validation, limits, error handling
+node --test tests/grade.test.mjs      # the eval grader and scorecard
 node tests/e2e.mjs                    # a real browser: Pyodide, DuckDB, timeouts and the agent loop
+node tests/evals.e2e.mjs              # the eval runner and results page, against a scripted Worker
 ```
 
-The browser test uses a scripted stand-in for Gemini, so it needs no API key. GitHub Actions runs both on every change.
+The browser tests use a scripted stand-in for Gemini, so they need no API key. GitHub Actions runs all four on every change.
 
 ## Costs and limits
 
