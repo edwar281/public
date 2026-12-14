@@ -150,7 +150,7 @@ async function nextTurn(contents, model) {
   return body;
 }
 
-async function* liveRun(question) {
+async function* liveRun(question, model) {
   const started = performance.now();
   const contents = [{ role: "user", parts: [{ text: question }] }];
   const trace = { llm_calls: 0, input_tokens: 0, output_tokens: 0, llm_ms: 0, run_ms: 0, model: "", steps: 0 };
@@ -163,7 +163,7 @@ async function* liveRun(question) {
   for (;;) {
     if (steps >= MAX_STEPS) contents.push({ role: "user", parts: [{ text: "You're out of steps. Answer now with what you have." }] });
     yield { type: "thinking" };
-    const turn = await nextTurn(contents, trace.model || undefined);
+    const turn = await nextTurn(contents, trace.model || model || undefined);
     contents.push(turn.content);
     trace.llm_calls += 1;
     trace.input_tokens += turn.input_tokens;
@@ -338,7 +338,7 @@ function renderTrace(trace, saved, presetId) {
 
 // ---------------------------------------------------------------- asking
 
-async function ask({ question, presetId, live: forceLive = false }) {
+async function ask({ question, presetId, live: forceLive = false, model }) {
   if (busy) return;
   const preset = BY_ID[presetId];
   const saved = preset && !forceLive ? savedRuns[preset.id] : null;
@@ -392,6 +392,7 @@ async function ask({ question, presetId, live: forceLive = false }) {
       body.innerHTML = renderMarkdown(e.answer);
       box.append(body, renderTrace(e.trace, e.saved, preset && preset.id));
       runEl.append(box);
+      if (!e.saved) window.analyst.last = { question: q, answer: e.answer, trace: e.trace, transcript: e.transcript };
       if (preset && !e.saved) {
         recorded[preset.id] = { question: q, transcript: e.transcript, answer: e.answer, trace: e.trace,
                                 recorded_at: new Date().toISOString().slice(0, 10) };
@@ -400,10 +401,11 @@ async function ask({ question, presetId, live: forceLive = false }) {
   };
 
   try {
-    for await (const e of saved ? replay(saved) : liveRun(q)) handle(e);
+    for await (const e of saved ? replay(saved) : liveRun(q, model)) handle(e);
   } catch (err) {
     showWaiting(null);
     runEl.append(el("div", "problem", err.message));
+    window.analyst.last = { question: q, error: err.message };
   } finally {
     showWaiting(null);
     setBusy(false);
@@ -451,10 +453,12 @@ $("#ask-form").addEventListener("submit", (ev) => {
   }
 });
 
-// Hooks for the automated tests and for saving fresh example runs (see tests/record.mjs).
+// Hooks for the automated tests, for saving fresh example runs (tests/record.mjs) and for the evals (evals/run.mjs).
+// ask({ question, model }) asks for a particular model first; window.analyst.last holds the latest live answer.
 window.analyst = {
   presets: PRESETS,
   recorded,
+  last: null,
   ask,
   sandbox,
   ready: init(),
