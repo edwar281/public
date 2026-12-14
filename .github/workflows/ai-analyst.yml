@@ -25,6 +25,10 @@ on:
         description: "evals only: seconds to wait between questions (raise it when a model keeps falling back)"
         type: string
         default: "20"
+      limit:
+        description: "evals only: most questions to ask per model (0 asks every unanswered one; 1 for the hourly Flash try)"
+        type: string
+        default: "0"
 
 jobs:
   test:
@@ -160,7 +164,8 @@ jobs:
           MODELS: ${{ inputs.models }}
           FRESH: ${{ inputs.fresh && '--fresh' || '' }}
           PAUSE: ${{ inputs.pause }}
-        run: node evals/run.mjs --models "$MODELS" --pause "$PAUSE" $FRESH
+          LIMIT: ${{ inputs.limit }}
+        run: node evals/run.mjs --models "$MODELS" --pause "$PAUSE" --limit "$LIMIT" $FRESH
       - name: Commit the scores
         if: always()
         run: |

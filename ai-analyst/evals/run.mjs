@@ -6,6 +6,7 @@
 //   node evals/run.mjs                          both default models, questions not yet answered
 //   node evals/run.mjs --models gemini-flash-lite-latest --only county-count,flag-count
 //   node evals/run.mjs --fresh                  ask everything again
+//   node evals/run.mjs --models gemini-flash-latest --limit 1   just the next unanswered question
 //   node evals/run.mjs --worker http://127.0.0.1:8787 --pause 0 --out /tmp/results.json   (tests)
 //
 // The Worker only answers its allowed origins, which include http://127.0.0.1:8000, the address this
@@ -27,6 +28,7 @@ const DIR = new URL("./", import.meta.url);
 const OUT = arg("out") ? new URL(arg("out"), `file://${process.cwd()}/`) : new URL("results.json", DIR);
 const MODELS = arg("models", "gemini-flash-latest,gemini-flash-lite-latest").split(",").map((s) => s.trim()).filter(Boolean);
 const ONLY = arg("only", "").split(",").map((s) => s.trim()).filter(Boolean);
+const LIMIT = Number(arg("limit", "0")); // most questions to ask per model in this run; 0 means no limit
 const PAUSE_MS = Number(arg("pause", "20")) * 1000; // stays well inside the Worker's 12 calls a minute
 const GIVE_UP_AFTER = 3; // a model that fails this many questions in a row is out of quota for today
 const QUESTION_TIMEOUT_MS = 6 * 60_000;
@@ -52,8 +54,10 @@ try {
   for (const model of MODELS) {
     const runs = (saved.runs[model] ||= {});
     let failuresInARow = 0;
+    let askedForModel = 0;
     for (const q of questions) {
       if (!flag("fresh") && runs[q.id] && !runs[q.id].error && !runs[q.id].fell_back) continue;
+      if (LIMIT && askedForModel >= LIMIT) break;
       if (failuresInARow >= GIVE_UP_AFTER) {
         console.log(`${model}: stopping after ${GIVE_UP_AFTER} failures in a row; the rest can run another day.`);
         break;
@@ -104,6 +108,7 @@ try {
       }
       runs[q.id] = record;
       asked += 1;
+      askedForModel += 1;
       await save();
       if (record.error) {
         failuresInARow += 1;
@@ -116,7 +121,7 @@ try {
         console.log(`${model} ${q.id}: ${record.pass ? "PASS" : "FAIL"} in ${record.trace.steps} steps, ${record.trace.seconds}s` +
           `${record.pass ? "" : ` (expected ${record.expected})`}`);
       }
-      if (PAUSE_MS) await sleep(PAUSE_MS);
+      if (PAUSE_MS && !(LIMIT && askedForModel >= LIMIT)) await sleep(PAUSE_MS);
     }
   }
 } finally {
