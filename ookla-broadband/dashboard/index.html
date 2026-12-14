@@ -94,8 +94,16 @@ footer{display:grid;gap:6px;border-top:1px solid var(--rule);padding-top:16px;co
 #tip{position:fixed;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--rule);box-shadow:0 4px 16px rgba(0,0,0,.12);border-radius:4px;padding:7px 9px;font-size:12.5px;line-height:1.45;z-index:10;max-width:300px}
 #tip b{font-weight:600}
 #tip .sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+/* Portfolio bar: a way back to the rest of the site */
+.sitebar{border-bottom:1px solid var(--rule);background:#f6f7f9;font-size:14px}
+.sitebar .sb-in{max-width:920px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 18px}
+.sitebar a{text-decoration:none;font-weight:500}
+.sitebar .sb-brand{color:var(--ink);font-weight:600}
+.sitebar .sb-links{display:flex;flex-wrap:wrap;gap:4px 18px}
+.sitebar a:hover{text-decoration:underline}
 </style>
 
+<nav class="sitebar" aria-label="Portfolio"><div class="sb-in"><a class="sb-brand" href="../../index.html">Will Edwards, PhD</a><span class="sb-links"><a href="../../projects.html">All projects</a><a href="../../work.html">Case studies</a><a href="../../ai-analyst/">Try the AI analyst</a></span></div></nav>
 <div class="wrap">
 <header>
   <h1>Closing the Broadband Gap</h1>
