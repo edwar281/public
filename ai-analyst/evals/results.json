@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T14:55:03.352Z",
+ "updated": "2026-12-14T17:00:47.588Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -314,8 +314,8 @@
     ]
    },
    "rural-vs-metro-ratio": {
-    "ran_at": "2026-12-14T14:47:39.859Z",
-    "answer": "In Q2 2026, the rural median home download speed of 205.7 Mbps was 52.0% of the large-metro median speed of 395.7 Mbps.\n\n- Large metro home download speeds reached 395.7 Mbps, while rural speeds stood at 205.7 Mbps.\n- Both figures reflect test-weighted median download speeds across all Speedtest measurements in those area groups.",
+    "ran_at": "2026-12-14T16:51:51.406Z",
+    "answer": "In Q2 2026, the rural median home download speed was 205.7 Mbps, which is 52.0% of the large-metro median speed of 395.7 Mbps.\n\n- Large metro upload speeds (164.0 Mbps) were roughly triple rural upload speeds (54.4 Mbps).\n- Rural latency averaged 17 ms compared to 11 ms in large metros.\n- These figures reflect Ookla speed test results rather than all subscribed broadband plans.",
     "pass": true,
     "expected": "52.0%",
     "fell_back": true,
@@ -325,21 +325,21 @@
      "model_version": "gemini-3.5-flash-lite",
      "steps": 2,
      "llm_calls": 3,
-     "input_tokens": 4387,
-     "output_tokens": 368,
-     "seconds": 25.3
+     "input_tokens": 4496,
+     "output_tokens": 510,
+     "seconds": 177.4
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Get Q2 2026 fixed median download speeds for Rural and Large metro area groups",
-      "code": "SELECT area_group, median_download_mbps FROM area_quarterly WHERE quarter = '2026Q2' AND network = 'fixed' AND area_group IN ('Rural', 'Large metro')",
+      "purpose": "Compare fixed broadband median download speeds between rural and large-metro areas in Q2 2026.",
+      "code": "SELECT\n  area_group,\n  quarter,\n  network,\n  median_download_mbps,\n  median_upload_mbps,\n  median_latency_ms\nFROM area_quarterly\nWHERE quarter = '2026Q2'\n  AND network = 'fixed'\n  AND area_group IN ('Rural', 'Large metro');",
       "ok": true
      },
      {
       "lang": "python",
-      "purpose": "Calculate the percentage of large-metro speed that rural speed represents in Q2 2026",
-      "code": "df = sql(\"SELECT area_group, median_download_mbps FROM area_quarterly WHERE quarter = '2026Q2' AND network = 'fixed' AND area_group IN ('Rural', 'Large metro')\")\nrural = df.loc[df['area_group'] == 'Rural', 'median_download_mbps'].values[0]\nmetro = df.loc[df['area_group'] == 'Large metro', 'median_download_mbps'].values[0]\npct = (rural / metro) * 100\nprint(f\"Rural: {rural}, Metro: {metro}, Pct: {pct:.1f}%\")\n",
+      "purpose": "Calculate percentage of large-metro median download speed for rural areas in Q2 2026.",
+      "code": "rural_speed = 205.73\nmetro_speed = 395.74\npct = (rural_speed / metro_speed) * 100\nprint(f\"Rural speed: {rural_speed}, Metro speed: {metro_speed}, Percentage: {pct:.1f}%\")\n",
       "ok": true
      }
     ]
@@ -370,8 +370,8 @@
     ]
    },
    "mobile-share-of-fixed": {
-    "ran_at": "2026-12-14T14:49:05.408Z",
-    "answer": "Nationally, the mobile median download speed was 28.0% of the home broadband median in Q2 2019 (29.22 Mbps versus 104.48 Mbps), and rose to 66.9% in Q2 2026 (254.92 Mbps versus 380.94 Mbps). \n\n* Home broadband median download speeds grew by 3.6x from 2019 to 2026.\n* Mobile median download speeds surged by 8.7x over the same period, narrowing the gap significantly.\n\nThese figures reflect Ookla Speedtest results and describe speeds experienced during user-initiated tests rather than all active subscriptions.",
+    "ran_at": "2026-12-14T16:55:49.258Z",
+    "answer": "Nationally, mobile median download speed was 28.0% of the home broadband median in Q2 2019 (29.22 Mbps vs 104.48 Mbps), rising to 66.9% in Q2 2026 (254.92 Mbps vs 380.94 Mbps).\n\n- Home broadband speeds grew by about 3.6x over the seven years.\n- Mobile speeds grew much faster, increasing by about 8.7x due to the rollout and adoption of 5G networks.\n\n*Note: These figures reflect medians of Ookla Speedtest results nationwide and represent tested connections rather than every household's actual plan.*",
     "pass": true,
     "expected": "28.0% and 66.9%",
     "fell_back": true,
@@ -381,28 +381,28 @@
      "model_version": "gemini-3.5-flash-lite",
      "steps": 2,
      "llm_calls": 3,
-     "input_tokens": 4568,
-     "output_tokens": 470,
-     "seconds": 198.9
+     "input_tokens": 4585,
+     "output_tokens": 608,
+     "seconds": 216.5
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Get national median download speeds for mobile and fixed broadband in Q2 2019 and Q2 2026",
-      "code": "SELECT quarter, network, median_download_mbps FROM area_quarterly WHERE area_group = 'National' AND quarter IN ('2019Q2', '2026Q2') ORDER BY quarter, network",
+      "purpose": "Compare national mobile and fixed median download speeds in Q2 2019 and Q2 2026",
+      "code": "SELECT\n    quarter,\n    network,\n    median_download_mbps\nFROM area_quarterly\nWHERE area_group = 'National'\n  AND quarter IN ('2019Q2', '2026Q2')\nORDER BY quarter, network;",
       "ok": true
      },
      {
       "lang": "python",
-      "purpose": "Calculate mobile speeds as a percentage of fixed broadband speeds for Q2 2019 and Q2 2026",
-      "code": "q2_19_fixed = 104.48\nq2_19_mobile = 29.22\npct_19 = (q2_19_mobile / q2_19_fixed) * 100\n\nq2_26_fixed = 380.94\nq2_26_mobile = 254.92\npct_26 = (q2_26_mobile / q2_26_fixed) * 100\n\nprint(f\"Q2 2019 mobile as % of fixed: {pct_19:.1f}%\")\nprint(f\"Q2 2026 mobile as % of fixed: {pct_26:.1f}%\")\n",
+      "purpose": "Calculate the mobile percentage of fixed download speeds for Q2 2019 and Q2 2026",
+      "code": "df = sql(\"\"\"\nSELECT\n    quarter,\n    MAX(CASE WHEN network = 'fixed' THEN median_download_mbps END) AS fixed_down,\n    MAX(CASE WHEN network = 'mobile' THEN median_download_mbps END) AS mobile_down\nFROM area_quarterly\nWHERE area_group = 'National'\n  AND quarter IN ('2019Q2', '2026Q2')\nGROUP BY quarter\nORDER BY quarter;\n\"\"\")\ndf['pct'] = df['mobile_down'] / df['fixed_down'] * 100\nprint(df)\n",
       "ok": true
      }
     ]
    },
    "share-100-20-change": {
-    "ran_at": "2026-12-14T14:53:24.577Z",
-    "answer": "The national share of home broadband tests meeting the FCC 100/20 Mbps benchmark increased by 3.95 percentage points, rising from 85.35% in Q2 2025 to 89.30% in Q2 2026.\n\n- Home download speeds grew from a median of 340.66 Mbps to 380.94 Mbps over the same period.\n- Upload speeds similarly advanced from 128.68 Mbps to 149.29 Mbps.\n\nThese figures reflect Speedtest results from users running tests, rather than all subscribing households.",
+    "ran_at": "2026-12-14T17:00:26.041Z",
+    "answer": "The national share of home broadband tests meeting the FCC 100/20 benchmark increased by 3.95 percentage points, rising from 85.35% in Q2 2025 to 89.30% in Q2 2026.\n\n- National median download speeds for fixed broadband grew from 340.66 Mbps to 380.94 Mbps over the same period.\n- Total test volume remained stable at around 15.2 to 15.6 million tests per quarter.\n\n*Note: These figures reflect Speedtest results taken by users and measure speeds in tested locations rather than every subscription.*",
     "pass": true,
     "expected": "3.95",
     "fell_back": true,
@@ -412,21 +412,21 @@
      "model_version": "gemini-3.5-flash-lite",
      "steps": 2,
      "llm_calls": 3,
-     "input_tokens": 4587,
-     "output_tokens": 396,
-     "seconds": 98.8
+     "input_tokens": 4554,
+     "output_tokens": 393,
+     "seconds": 21.5
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Check national fixed share of tests meeting 100/20 in Q2 2025 and Q2 2026",
-      "code": "SELECT quarter, network, median_download_mbps, median_upload_mbps, share_tests_100_20 \nFROM area_quarterly \nWHERE area_group = 'National' AND network = 'fixed' AND quarter IN ('2025Q2', '2026Q2')\nORDER BY quarter;",
+      "purpose": "Check the national share of fixed tests meeting 100/20 in Q2 2025 and Q2 2026",
+      "code": "SELECT quarter, share_tests_100_20, median_download_mbps, tests FROM area_quarterly WHERE area_group = 'National' AND network = 'fixed' AND quarter IN ('2025Q2', '2026Q2') ORDER BY quarter;",
       "ok": true
      },
      {
       "lang": "python",
-      "purpose": "Calculate the percentage point change",
-      "code": "s1 = 0.8535\ns2 = 0.893\nchange_pp = (s2 - s1) * 100\nprint(f\"Q2 2025: {s1*100:.2f}%\")\nprint(f\"Q2 2026: {s2*100:.2f}%\")\nprint(f\"Change: {change_pp:.2f} percentage points\")\n",
+      "purpose": "Calculate the exact percentage point change and format the answer",
+      "code": "s25 = 0.8535 * 100\ns26 = 0.8930 * 100\ndiff = s26 - s25\nprint(f\"Q2 2025: {s25:.2f}%\")\nprint(f\"Q2 2026: {s26:.2f}%\")\nprint(f\"Difference: {diff:.2f} percentage points\")\n",
       "ok": true
      }
     ]
