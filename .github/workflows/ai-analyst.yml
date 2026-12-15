@@ -29,6 +29,10 @@ on:
         description: "evals only: most questions to ask per model (0 asks every unanswered one; 1 for the hourly Flash try)"
         type: string
         default: "0"
+      give_up:
+        description: "evals only: stop a model after this many failed questions in a row (0 keeps trying every question)"
+        type: string
+        default: "3"
 
 jobs:
   test:
@@ -147,6 +151,10 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.job == 'evals'
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    # One evals run at a time on a branch, so an hourly try waits for the last one instead of overlapping it.
+    concurrency:
+      group: evals-${{ github.ref }}
+      cancel-in-progress: false
     permissions:
       contents: write
     defaults:
@@ -165,7 +173,8 @@ jobs:
           FRESH: ${{ inputs.fresh && '--fresh' || '' }}
           PAUSE: ${{ inputs.pause }}
           LIMIT: ${{ inputs.limit }}
-        run: node evals/run.mjs --models "$MODELS" --pause "$PAUSE" --limit "$LIMIT" $FRESH
+          GIVE_UP: ${{ inputs.give_up }}
+        run: node evals/run.mjs --models "$MODELS" --pause "$PAUSE" --limit "$LIMIT" --give-up "$GIVE_UP" $FRESH
       - name: Commit the scores
         if: always()
         run: |
