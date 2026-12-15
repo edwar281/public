@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T19:51:58.207Z",
+ "updated": "2026-12-15T21:51:49.416Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -370,8 +370,8 @@
     ]
    },
    "mobile-share-of-fixed": {
-    "ran_at": "2026-12-15T19:51:44.014Z",
-    "answer": "Nationally, the mobile median download speed was 28.0% of the home broadband median in Q2 2019 (29.2 Mbps mobile vs. 104.5 Mbps fixed), and rose to 66.9% in Q2 2026 (254.9 Mbps mobile vs. 380.9 Mbps fixed).\n\n* Mobile speeds grew substantially over the period, closing much of the gap with fixed broadband.\n* Fixed broadband remains faster, but the mobile-to-fixed speed ratio more than doubled.\n\nThese speeds reflect Ookla test results rather than every household's actual subscription plan.",
+    "ran_at": "2026-12-15T21:51:34.184Z",
+    "answer": "Nationally, the mobile median download speed was 28.0% of the home broadband median in Q2 2019 (29.2 Mbps mobile vs. 104.5 Mbps fixed), which rose substantially to 66.9% by Q2 2026 (254.9 Mbps mobile vs. 381.0 Mbps fixed). \n\n* In Q2 2019, home broadband was more than three and a half times faster than mobile data.\n* By Q2 2026, mobile speeds closed much of the gap due to the rapid rollout of 5G networks, reaching over two-thirds of home broadband speeds.\n* These figures reflect national test-weighted medians across all Ookla Speedtest results rather than a simple average of individual counties.",
     "pass": true,
     "expected": "28.0% and 66.9%",
     "fell_back": true,
@@ -381,21 +381,21 @@
      "model_version": "gemini-3.5-flash-lite",
      "steps": 2,
      "llm_calls": 3,
-     "input_tokens": 4649,
-     "output_tokens": 539,
-     "seconds": 14.2
+     "input_tokens": 4701,
+     "output_tokens": 624,
+     "seconds": 15.2
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Get national mobile and fixed median download speeds for Q2 2019 and Q2 2026",
-      "code": "select quarter, network, median_download_mbps from area_quarterly where area_group = 'National' and quarter in ('2019Q2', '2026Q2') order by quarter, network",
+      "purpose": "Get national median download speeds for fixed and mobile in Q2 2019 and Q2 2026",
+      "code": "SELECT \n    quarter,\n    network,\n    median_download_mbps\nFROM area_quarterly\nWHERE area_group = 'National' \n  AND quarter IN ('2019Q2', '2026Q2')\nORDER BY quarter, network",
       "ok": true
      },
      {
       "lang": "python",
-      "purpose": "Calculate the mobile percentage of fixed broadband download speed for Q2 2019 and Q2 2026",
-      "code": "df = sql(\"select quarter, network, median_download_mbps from area_quarterly where area_group = 'National' and quarter in ('2019Q2', '2026Q2')\")\np19 = df[(df['quarter']=='2019Q2') & (df['network']=='mobile')]['median_download_mbps'].values[0] / df[(df['quarter']=='2019Q2') & (df['network']=='fixed')]['median_download_mbps'].values[0] * 100\np26 = df[(df['quarter']=='2026Q2') & (df['network']=='mobile')]['median_download_mbps'].values[0] / df[(df['quarter']=='2026Q2') & (df['network']=='fixed')]['median_download_mbps'].values[0] * 100\nprint(f\"Q2 2019 mobile % of fixed: {p19:.1f}%\")\nprint(f\"Q2 2026 mobile % of fixed: {p26:.1f}%\")\n",
+      "purpose": "Calculate mobile speed as a percentage of fixed broadband speed for both quarters",
+      "code": "df = sql(\"SELECT quarter, network, median_download_mbps FROM area_quarterly WHERE area_group = 'National' AND quarter IN ('2019Q2', '2026Q2')\")\nq19_mob = df[(df['quarter']=='2019Q2') & (df['network']=='mobile')]['median_download_mbps'].values[0]\nq19_fix = df[(df['quarter']=='2019Q2') & (df['network']=='fixed')]['median_download_mbps'].values[0]\nq26_mob = df[(df['quarter']=='2026Q2') & (df['network']=='mobile')]['median_download_mbps'].values[0]\nq26_fix = df[(df['quarter']=='2026Q2') & (df['network']=='fixed')]['median_download_mbps'].values[0]\n\npct_19 = (q19_mob / q19_fix) * 100\npct_26 = (q26_mob / q26_fix) * 100\nprint(f\"2019Q2: {pct_19:.1f}%\")\nprint(f\"2026Q2: {pct_26:.1f}%\")\n",
       "ok": true
      }
     ]
