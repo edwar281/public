@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T23:53:20.103Z",
+ "updated": "2026-12-15T00:52:53.299Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -314,44 +314,32 @@
     ]
    },
    "rural-vs-metro-ratio": {
-    "ran_at": "2026-12-14T23:51:22.549Z",
-    "answer": "In Q2 2026, the rural median home download speed of 205.73 Mbps was 52.0% of the large-metro median of 395.74 Mbps. \n\n- Rural fixed broadband speeds have caught up significantly over time, rising from just 15.7% of large-metro speeds in Q2 2019 (18.17 Mbps vs 115.55 Mbps).\n- In absolute terms, the rural-metro gap has grown from 97 Mbps in 2019 to 190 Mbps in 2026, even as relative parity improved.\n\nSpeeds reflect Ookla Speedtest results rather than every household, meaning users testing their connections skew toward active, higher-bandwidth connections.",
+    "ran_at": "2026-12-15T00:51:20.663Z",
+    "answer": "In Q2 2026, the rural median home fixed download speed was **51.99%** (about 52%) of the large-metro median.\n\n* **Rural median download:** 205.73 Mbps (with a 54.39 Mbps upload median across 546,344 tests)\n* **Large metro median download:** 395.74 Mbps (with a 163.98 Mbps upload median across 8,630,257 tests)\n* **Absolute gap:** 190.01 Mbps slower in rural areas\n\nSpeedtest data reflects tests initiated by users rather than an exhaustive audit of all households, which can introduce self-selection bias toward faster tiers or users experiencing network issues.",
     "pass": true,
     "expected": "52.0%",
-    "fell_back": true,
-    "failed_steps": 1,
+    "fell_back": false,
+    "failed_steps": 0,
     "trace": {
-     "model": "gemini-flash-lite-latest",
-     "model_version": "gemini-3.5-flash-lite",
-     "steps": 4,
-     "llm_calls": 5,
-     "input_tokens": 10068,
-     "output_tokens": 1410,
-     "seconds": 117.5
+     "model": "gemini-flash-latest",
+     "model_version": "gemini-3.8-flash",
+     "steps": 2,
+     "llm_calls": 3,
+     "input_tokens": 5237,
+     "output_tokens": 1217,
+     "seconds": 92.6
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Compare rural and large metro fixed download speeds in Q2 2026",
-      "code": "SELECT \n    area_group,\n    network,\n    quarter,\n    median_download_mbps,\n    median_upload_mbps\nFROM area_quarterly\nWHERE quarter = '2026Q2' \n  AND network = 'fixed'\n  AND area_group IN ('Rural', 'Large metro')\nORDER BY area_group;",
+      "purpose": "Compare rural and large-metro median fixed download speeds in Q2 2026.",
+      "code": "SELECT \n    area_group,\n    network,\n    quarter,\n    median_download_mbps,\n    median_upload_mbps,\n    tests\nFROM area_quarterly\nWHERE quarter = '2026Q2' \n  AND network = 'fixed'\n  AND area_group IN ('Rural', 'Large metro');",
       "ok": true
      },
      {
       "lang": "sql",
-      "purpose": "Calculate rural fixed download speed as a percentage of large-metro speed in Q2 2026",
-      "code": "WITH speeds AS (\n    SELECT \n        area_group,\n        median_download_mbps\n    FROM area_quarterly\n    WHERE quarter = '2026Q2' \n      AND network = 'fixed'\n      AND area_group IN ('Rural', 'Large metro')\n)\nSELECT \n    MAX(CASE WHEN area_group = 'Rural' THEN median_download_mbps END) AS rural_down,\n    MAX(CASE WHEN area_group = 'Large metro' THEN median_download_mbps END) AS large_metro_down,\n    ROUND(100.0 * MAX(CASE WHEN area_group = 'Rural' THEN median_download_mbps END) / \n          MAX(CASE WHEN area_group = 'Large metro' THEN median_download_mbps END), 2) AS rural_pct_of_large_metro\nFROM speeds;",
-      "ok": true
-     },
-     {
-      "lang": "sql",
-      "purpose": "Check the historical trend of rural vs large-metro download speed ratio",
-      "code": "WITH pivot AS (\n    SELECT \n        quarter,\n        MAX(CASE WHEN area_group = 'Rural' THEN median_download_mbps END) AS rural_down,\n        MAX(CASE WHEN area_group = 'Large metro' THEN median_download_mbps END) AS large_metro_down\n    FROM area_quarterly\n    WHERE network = 'fixed'\n      AND area_group IN ('Rural', 'Large metro')\n      AND quarter IN ('2019Q2', '2022Q2', '2025Q2', '2026Q2')\n    GROUP BY quarter\n)\nSELECT \n    quarter,\n    rural_down,\n    large_metro_down,\n    ROUND(100.0 * rural_down / large_metro_down, 2) AS pct_of_metro\nFROM pivot\nORDER BY quarter;",
-      "ok": false
-     },
-     {
-      "lang": "sql",
-      "purpose": "Check historical trend of rural versus large metro fixed download speeds",
-      "code": "WITH q_data AS (\n    SELECT \n        quarter,\n        MAX(CASE WHEN area_group = 'Rural' THEN median_download_mbps END) AS rural_down,\n        MAX(CASE WHEN area_group = 'Large metro' THEN median_download_mbps END) AS large_metro_down\n    FROM area_quarterly\n    WHERE network = 'fixed'\n      AND area_group IN ('Rural', 'Large metro')\n      AND quarter IN ('2019Q2', '2022Q2', '2025Q2', '2026Q2')\n    GROUP BY quarter\n)\nSELECT \n    quarter,\n    rural_down,\n    large_metro_down,\n    ROUND(100.0 * rural_down / large_metro_down, 2) AS pct_of_metro\nFROM q_data\nORDER BY quarter;",
+      "purpose": "Calculate the exact percentage of rural to large-metro median download speed in Q2 2026.",
+      "code": "SELECT \n    rural.median_download_mbps AS rural_mbps,\n    metro.median_download_mbps AS metro_mbps,\n    ROUND((rural.median_download_mbps / metro.median_download_mbps) * 100, 2) AS pct_of_metro\nFROM (\n    SELECT median_download_mbps \n    FROM area_quarterly \n    WHERE quarter = '2026Q2' AND network = 'fixed' AND area_group = 'Rural'\n) rural,\n(\n    SELECT median_download_mbps \n    FROM area_quarterly \n    WHERE quarter = '2026Q2' AND network = 'fixed' AND area_group = 'Large metro'\n) metro;",
       "ok": true
      }
     ]
