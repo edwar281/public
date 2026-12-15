@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T02:51:45.464Z",
+ "updated": "2026-12-15T11:50:05.727Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -370,8 +370,8 @@
     ]
    },
    "mobile-share-of-fixed": {
-    "ran_at": "2026-12-15T02:51:26.906Z",
-    "answer": "Nationally, the mobile median download speed was 28.0% of the home broadband median in Q2 2019 (29.2 Mbps versus 104.5 Mbps), and rose to 66.9% by Q2 2026 (254.9 Mbps versus 380.9 Mbps).\n\n* Mobile download speeds grew nearly nine-fold over the period, driven by 5G expansion, while fixed broadband speeds increased about 3.6-fold.\n* By Q2 2026, median mobile download speeds were closing in on two-thirds of home broadband speeds.\n\nThese figures reflect speed test measurements from users rather than the full subscriber population, and users often run tests when troubleshooting network performance.",
+    "ran_at": "2026-12-15T11:48:28.621Z",
+    "answer": "Nationally, the mobile median download speed was 28.0% of the home broadband median in Q2 2019 (29.22 Mbps versus 104.48 Mbps), and rose to 66.9% by Q2 2026 (254.92 Mbps versus 380.94 Mbps).\n\n- Home broadband median download speeds grew by roughly 3.6x over this seven-year period.\n- Mobile median download speeds grew much faster, increasing by about 8.7x due to network upgrades and 5G deployment.\n\nThese figures represent national test-weighted medians across all Ookla Speedtest measurements rather than every individual subscriber line.",
     "pass": true,
     "expected": "28.0% and 66.9%",
     "fell_back": true,
@@ -381,21 +381,21 @@
      "model_version": "gemini-3.5-flash-lite",
      "steps": 2,
      "llm_calls": 3,
-     "input_tokens": 4598,
-     "output_tokens": 513,
-     "seconds": 18.5
+     "input_tokens": 4759,
+     "output_tokens": 621,
+     "seconds": 97.1
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Get national median download speeds for mobile and fixed in Q2 2019 and Q2 2026",
-      "code": "SELECT \n    quarter,\n    MAX(CASE WHEN network = 'mobile' THEN median_download_mbps END) AS mobile_down,\n    MAX(CASE WHEN network = 'fixed' THEN median_download_mbps END) AS fixed_down\nFROM area_quarterly\nWHERE area_group = 'National' AND quarter IN ('2019Q2', '2026Q2')\nGROUP BY quarter\nORDER BY quarter;",
+      "purpose": "Get national mobile and fixed median download speeds for Q2 2019 and Q2 2026",
+      "code": "SELECT quarter, network, median_download_mbps \nFROM area_quarterly \nWHERE area_group = 'National' \n  AND quarter IN ('2019Q2', '2026Q2')\nORDER BY quarter, network",
       "ok": true
      },
      {
       "lang": "python",
-      "purpose": "Calculate mobile download speed as a percentage of home broadband download speed for Q2 2019 and Q2 2026",
-      "code": "q19_mob = 29.22\nq19_fix = 104.48\nq26_mob = 254.92\nq26_fix = 380.94\n\npct_2019 = (q19_mob / q19_fix) * 100\npct_2026 = (q26_mob / q26_fix) * 100\n\nprint(f\"Q2 2019 percentage: {pct_2019:.1f}%\")\nprint(f\"Q2 2026 percentage: {pct_2026:.1f}%\")\n",
+      "purpose": "Calculate the percentages for mobile relative to fixed broadband",
+      "code": "df = sql(\"\"\"\nSELECT quarter, network, median_download_mbps \nFROM area_quarterly \nWHERE area_group = 'National' \n  AND quarter IN ('2019Q2', '2026Q2')\n\"\"\")\nq19_fixed = df[(df['quarter']=='2019Q2') & (df['network']=='fixed')]['median_download_mbps'].values[0]\nq19_mob = df[(df['quarter']=='2019Q2') & (df['network']=='mobile')]['median_download_mbps'].values[0]\nq26_fixed = df[(df['quarter']=='2026Q2') & (df['network']=='fixed')]['median_download_mbps'].values[0]\nq26_mob = df[(df['quarter']=='2026Q2') & (df['network']=='mobile')]['median_download_mbps'].values[0]\n\nprint(f\"2019Q2 mobile % of fixed: {q19_mob / q19_fixed * 100:.1f}% (mobile {q19_mob} vs fixed {q19_fixed})\")\nprint(f\"2026Q2 mobile % of fixed: {q26_mob / q26_fixed * 100:.1f}% (mobile {q26_mob} vs fixed {q26_fixed})\")\n",
       "ok": true
      }
     ]
