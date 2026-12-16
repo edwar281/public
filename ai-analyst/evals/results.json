@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T13:53:04.522Z",
+ "updated": "2026-12-16T14:51:58.005Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -519,35 +519,8 @@
     ]
    },
    "states-left-behind": {
-    "ran_at": "2026-12-16T13:51:23.537Z",
-    "answer": "In Q2 2026, Texas, Alaska, and Michigan had the largest populations living in counties where fewer than half of home speed tests met the FCC 100/20 Mbps benchmark.\n\n- Texas led with approximately 307,100 residents in 36 underperforming counties.\n- Alaska followed closely with about 278,400 residents across 18 counties.\n- Michigan ranked third with roughly 240,000 residents across 13 counties.\n\nThese figures reflect home broadband performance based on Ookla speed tests in counties reporting data for Q2 2026.",
-    "pass": true,
-    "expected": "Texas; Alaska; Michigan",
-    "fell_back": true,
-    "failed_steps": 0,
-    "trace": {
-     "model": "gemini-flash-lite-latest",
-     "model_version": "gemini-3.5-flash-lite",
-     "steps": 2,
-     "llm_calls": 3,
-     "input_tokens": 4863,
-     "output_tokens": 513,
-     "seconds": 101
-    },
-    "steps": [
-     {
-      "lang": "sql",
-      "purpose": "Find states with the most population living in counties where fixed speed test share meeting the 100/20 benchmark is below 50% in Q2 2026.",
-      "code": "\nSELECT \n    c.state,\n    SUM(c.population_2020) AS affected_population,\n    COUNT(DISTINCT c.fips) AS affected_counties,\n    SUM(c.population_2020) * 100.0 / SUM(SUM(c.population_2020)) OVER () AS pct_of_us_pop\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\n  AND c.population_2020 IS NOT NULL\nGROUP BY c.state\nORDER BY affected_population DESC\nLIMIT 5;\n",
-      "ok": true
-     },
-     {
-      "lang": "sql",
-      "purpose": "Check the total population in counties with Q2 2026 fixed data to ensure state populations and coverage are correctly accounted for.",
-      "code": "\nSELECT \n    COUNT(DISTINCT c.fips) as total_counties_reported,\n    SUM(c.population_2020) as total_pop_reported\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2' AND cq.network = 'fixed';\n",
-      "ok": true
-     }
-    ]
+    "ran_at": "2026-12-16T14:51:41.823Z",
+    "error": "The AI model is very busy right now. Please try again in a minute."
    },
    "best-state-share": {
     "ran_at": "2026-12-15T18:56:57.599Z",
