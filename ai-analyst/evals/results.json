@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T12:54:22.107Z",
+ "updated": "2026-12-16T13:53:04.522Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -519,8 +519,8 @@
     ]
    },
    "states-left-behind": {
-    "ran_at": "2026-12-16T12:53:59.499Z",
-    "answer": "In Q2 2026, the three states with the most residents living in counties where fewer than half of home speed tests met the FCC 100/20 benchmark were Texas (307,126 people across 36 counties), Alaska (278,435 people across 18 boroughs/census areas), and Michigan (239,967 people across 13 counties). \n\n* Washington and Mississippi followed closely behind with roughly 231,000 and 230,000 affected residents, respectively.\n* Counts are based on 2020 county populations matched against fixed broadband test results in Q2 2026.\n* Connecticut counties lack rural-urban classifications and are excluded from the county quarterly table.",
+    "ran_at": "2026-12-16T13:51:23.537Z",
+    "answer": "In Q2 2026, Texas, Alaska, and Michigan had the largest populations living in counties where fewer than half of home speed tests met the FCC 100/20 Mbps benchmark.\n\n- Texas led with approximately 307,100 residents in 36 underperforming counties.\n- Alaska followed closely with about 278,400 residents across 18 counties.\n- Michigan ranked third with roughly 240,000 residents across 13 counties.\n\nThese figures reflect home broadband performance based on Ookla speed tests in counties reporting data for Q2 2026.",
     "pass": true,
     "expected": "Texas; Alaska; Michigan",
     "fell_back": true,
@@ -530,21 +530,21 @@
      "model_version": "gemini-3.5-flash-lite",
      "steps": 2,
      "llm_calls": 3,
-     "input_tokens": 8143,
-     "output_tokens": 962,
-     "seconds": 22.6
+     "input_tokens": 4863,
+     "output_tokens": 513,
+     "seconds": 101
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Find the top states by population in counties where under 50% of fixed tests met 100/20 in Q2 2026.",
-      "code": "SELECT \n    c.state,\n    COUNT(*) AS qualifying_counties,\n    SUM(c.population_2020) AS affected_population,\n    STRING_AGG(c.county_name || ' (' || CAST(ROUND(cq.share_tests_100_20 * 100, 1) AS VARCHAR) || '%)', ', ') AS example_counties\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\nGROUP BY c.state\nORDER BY affected_population DESC\nLIMIT 10;",
+      "purpose": "Find states with the most population living in counties where fixed speed test share meeting the 100/20 benchmark is below 50% in Q2 2026.",
+      "code": "\nSELECT \n    c.state,\n    SUM(c.population_2020) AS affected_population,\n    COUNT(DISTINCT c.fips) AS affected_counties,\n    SUM(c.population_2020) * 100.0 / SUM(SUM(c.population_2020)) OVER () AS pct_of_us_pop\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\n  AND c.population_2020 IS NOT NULL\nGROUP BY c.state\nORDER BY affected_population DESC\nLIMIT 5;\n",
       "ok": true
      },
      {
       "lang": "sql",
-      "purpose": "Check details for Texas, Alaska, and Michigan to confirm calculations.",
-      "code": "SELECT \n    c.state,\n    COUNT(DISTINCT c.fips) AS num_counties,\n    SUM(c.population_2020) AS total_pop,\n    ROUND(AVG(cq.share_tests_100_20) * 100, 1) AS avg_county_share_pct\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\nGROUP BY c.state\nORDER BY total_pop DESC\nLIMIT 5;",
+      "purpose": "Check the total population in counties with Q2 2026 fixed data to ensure state populations and coverage are correctly accounted for.",
+      "code": "\nSELECT \n    COUNT(DISTINCT c.fips) as total_counties_reported,\n    SUM(c.population_2020) as total_pop_reported\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2' AND cq.network = 'fixed';\n",
       "ok": true
      }
     ]
