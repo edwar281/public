@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T16:55:04.545Z",
+ "updated": "2026-12-16T17:52:11.864Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -519,8 +519,8 @@
     ]
    },
    "states-left-behind": {
-    "ran_at": "2026-12-16T16:51:28.511Z",
-    "answer": "In Q2 2026, the three states with the most residents living in counties where fewer than half of home speed tests met the FCC 100/20 Mbps benchmark were **Texas** (307,126 people across 36 counties), **Alaska** (278,435 people across 18 counties), and **Michigan** (239,967 people across 13 counties).\n\n- **Texas**: Affected counties included Washington (35,805 pop., 48.3% meeting benchmark) and Fannin (35,662 pop., 31.5% meeting benchmark).\n- **Alaska**: Large shares of the population resided in underperforming areas like Matanuska-Susitna Borough (107,081 pop., 49.3% meeting benchmark) and Kenai Peninsula Borough (58,799 pop., 37.8% meeting benchmark).\n- **Michigan**: Primarily affected smaller counties such as Clare (30,856 pop., 48.2% meeting benchmark).\n\n*Note: Population figures are based on the 2020 Decennial Census, and test shares reflect fixed home broadband speed tests from Q2 2026.*",
+    "ran_at": "2026-12-16T17:51:26.401Z",
+    "answer": "In Q2 2026, the three states with the largest population living in counties where fewer than half of home speed tests met the FCC 100/20 Mbps benchmark were Texas (307,126 residents across 36 counties), Alaska (278,435 residents across 18 boroughs/census areas), and Michigan (239,967 residents across 13 counties).\n\n- Washington, Mississippi, and Missouri followed closely, each with over 200,000 residents in sub-benchmark counties.\n- Calculations are based on 2020 county population totals and exclude a small number of counties with insufficient test volume in Q2 2026.",
     "pass": true,
     "expected": "Texas; Alaska; Michigan",
     "fell_back": true,
@@ -528,29 +528,41 @@
     "trace": {
      "model": "gemini-flash-lite-latest",
      "model_version": "gemini-3.5-flash-lite",
-     "steps": 3,
-     "llm_calls": 4,
-     "input_tokens": 9017,
-     "output_tokens": 1419,
-     "seconds": 216
+     "steps": 5,
+     "llm_calls": 6,
+     "input_tokens": 14215,
+     "output_tokens": 968,
+     "seconds": 45.4
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Find the three states with the highest population in counties where fewer than 50% of fixed broadband tests met the 100/20 Mbps benchmark in Q2 2026.",
-      "code": "SELECT \n    c.state,\n    COUNT(cq.fips) AS num_counties,\n    SUM(c.population_2020) AS affected_population,\n    ROUND(AVG(cq.share_tests_100_20), 3) AS avg_share_tests_100_20\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\nGROUP BY c.state\nORDER BY affected_population DESC\nLIMIT 10;\n",
+      "purpose": "Check counties below 50% FCC 100/20 benchmark in Q2 2026 fixed broadband",
+      "code": "SELECT \n    c.state,\n    c.county_name,\n    c.fips,\n    c.population_2020,\n    cq.share_tests_100_20\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2' \n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\nORDER BY c.population_2020 DESC\nLIMIT 15",
       "ok": true
      },
      {
       "lang": "sql",
-      "purpose": "Inspect the specific counties contributing to the top three states (Texas, Alaska, and Michigan).",
-      "code": "SELECT \n    c.state,\n    c.county_name,\n    c.population_2020,\n    cq.share_tests_100_20,\n    cq.tests\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\n  AND c.state IN ('TX', 'AK', 'MI')\nORDER BY c.state, c.population_2020 DESC\nLIMIT 20;",
+      "purpose": "Aggregate 2020 population by state for counties where share_tests_100_20 < 0.5 in Q2 2026 fixed network",
+      "code": "SELECT \n    c.state,\n    SUM(c.population_2020) AS affected_population,\n    COUNT(c.fips) AS county_count\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2' \n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\nGROUP BY c.state\nORDER BY affected_population DESC\nLIMIT 10",
       "ok": true
      },
      {
       "lang": "sql",
-      "purpose": "Check the top affected counties in Texas.",
-      "code": "SELECT \n    c.county_name,\n    c.population_2020,\n    cq.share_tests_100_20,\n    cq.tests\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\n  AND c.state = 'TX'\nORDER BY c.population_2020 DESC\nLIMIT 10;",
+      "purpose": "Check top 15 states with affected population to verify calculations",
+      "code": "SELECT \n    c.state,\n    SUM(c.population_2020) AS affected_population,\n    COUNT(c.fips) AS county_count\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2' \n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\nGROUP BY c.state\nORDER BY affected_population DESC\nLIMIT 15",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Check if there are any counties with missing/null share_tests_100_20 or missing population in Q2 2026 fixed network",
+      "code": "SELECT \n    COUNT(*) AS total_counties,\n    SUM(CASE WHEN cq.share_tests_100_20 IS NULL THEN 1 ELSE 0 END) AS null_share,\n    SUM(CASE WHEN c.population_2020 IS NULL THEN 1 ELSE 0 END) AS null_pop\nFROM counties c\nLEFT JOIN county_quarterly cq ON c.fips = cq.fips AND cq.quarter = '2026Q2' AND cq.network = 'fixed'",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "List counties with null share in 2026Q2 fixed network",
+      "code": "SELECT c.state, c.county_name, c.fips, c.population_2020\nFROM counties c\nLEFT JOIN county_quarterly cq ON c.fips = cq.fips AND cq.quarter = '2026Q2' AND cq.network = 'fixed'\nWHERE cq.share_tests_100_20 IS NULL AND c.state IS NOT NULL\nLIMIT 20",
       "ok": true
      }
     ]
