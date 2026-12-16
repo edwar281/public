@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T15:53:36.436Z",
+ "updated": "2026-12-16T16:55:04.545Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -519,8 +519,8 @@
     ]
    },
    "states-left-behind": {
-    "ran_at": "2026-12-16T15:51:26.132Z",
-    "answer": "Texas, Alaska, and Michigan had the largest populations living in counties where fewer than half of home speed tests met the FCC 100/20 Mbps benchmark in Q2 2026. \n\n- Texas led with approximately 307,100 residents living in 36 underperforming counties.\n- Alaska followed with about 278,400 residents across 18 counties.\n- Michigan ranked third with around 240,000 residents across 13 counties.\n\nThese figures reflect population counts from the 2020 Census for counties reporting home broadband test data in Q2 2026.",
+    "ran_at": "2026-12-16T16:51:28.511Z",
+    "answer": "In Q2 2026, the three states with the most residents living in counties where fewer than half of home speed tests met the FCC 100/20 Mbps benchmark were **Texas** (307,126 people across 36 counties), **Alaska** (278,435 people across 18 counties), and **Michigan** (239,967 people across 13 counties).\n\n- **Texas**: Affected counties included Washington (35,805 pop., 48.3% meeting benchmark) and Fannin (35,662 pop., 31.5% meeting benchmark).\n- **Alaska**: Large shares of the population resided in underperforming areas like Matanuska-Susitna Borough (107,081 pop., 49.3% meeting benchmark) and Kenai Peninsula Borough (58,799 pop., 37.8% meeting benchmark).\n- **Michigan**: Primarily affected smaller counties such as Clare (30,856 pop., 48.2% meeting benchmark).\n\n*Note: Population figures are based on the 2020 Decennial Census, and test shares reflect fixed home broadband speed tests from Q2 2026.*",
     "pass": true,
     "expected": "Texas; Alaska; Michigan",
     "fell_back": true,
@@ -528,23 +528,29 @@
     "trace": {
      "model": "gemini-flash-lite-latest",
      "model_version": "gemini-3.5-flash-lite",
-     "steps": 2,
-     "llm_calls": 3,
-     "input_tokens": 4834,
-     "output_tokens": 502,
-     "seconds": 130.3
+     "steps": 3,
+     "llm_calls": 4,
+     "input_tokens": 9017,
+     "output_tokens": 1419,
+     "seconds": 216
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Find states with most population in counties where Q2 2026 fixed speed test share_tests_100_20 is below 0.5",
-      "code": "\nSELECT \n    c.state,\n    SUM(c.population_2020) AS affected_population,\n    COUNT(DISTINCT c.fips) AS affected_counties,\n    SUM(c.population_2020) * 100.0 / SUM(SUM(c.population_2020)) OVER () AS pct_of_us\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2' \n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\n  AND c.population_2020 IS NOT NULL\nGROUP BY c.state\nORDER BY affected_population DESC\nLIMIT 5;\n",
+      "purpose": "Find the three states with the highest population in counties where fewer than 50% of fixed broadband tests met the 100/20 Mbps benchmark in Q2 2026.",
+      "code": "SELECT \n    c.state,\n    COUNT(cq.fips) AS num_counties,\n    SUM(c.population_2020) AS affected_population,\n    ROUND(AVG(cq.share_tests_100_20), 3) AS avg_share_tests_100_20\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\nGROUP BY c.state\nORDER BY affected_population DESC\nLIMIT 10;\n",
       "ok": true
      },
      {
       "lang": "sql",
-      "purpose": "Double check total US population in the counties table for context and verify Q2 2026 data completeness",
-      "code": "\nSELECT \n    COUNT(DISTINCT cq.fips) as reporting_counties,\n    SUM(c.population_2020) as total_pop\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2' AND cq.network = 'fixed';\n",
+      "purpose": "Inspect the specific counties contributing to the top three states (Texas, Alaska, and Michigan).",
+      "code": "SELECT \n    c.state,\n    c.county_name,\n    c.population_2020,\n    cq.share_tests_100_20,\n    cq.tests\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\n  AND c.state IN ('TX', 'AK', 'MI')\nORDER BY c.state, c.population_2020 DESC\nLIMIT 20;",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Check the top affected counties in Texas.",
+      "code": "SELECT \n    c.county_name,\n    c.population_2020,\n    cq.share_tests_100_20,\n    cq.tests\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\n  AND c.state = 'TX'\nORDER BY c.population_2020 DESC\nLIMIT 10;",
       "ok": true
      }
     ]
