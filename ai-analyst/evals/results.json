@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T06:52:57.913Z",
+ "updated": "2026-12-16T07:51:52.464Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -451,8 +451,8 @@
     ]
    },
    "slowest-county": {
-    "ran_at": "2026-12-16T06:51:16.511Z",
-    "answer": "Garrard County, Kentucky, had the slowest median home download speed in Q2 2026 among counties with at least 500 fixed speed tests, at just 6.97 Mbps. \n\n- Denali Borough, Alaska, ranked second slowest at 49.49 Mbps.\n- Wayne County, Missouri, ranked third slowest at 60.45 Mbps.\n\nNote: Speedtest results reflect tests initiated by users, meaning tested locations may not represent every household in the county.",
+    "ran_at": "2026-12-16T07:51:33.261Z",
+    "answer": "Garrard County, Kentucky, had the slowest median home download speed in Q2 2026 among counties with at least 500 fixed tests at just 6.97 Mbps. \n\n* Denali Borough, Alaska, ranked second slowest at 49.49 Mbps.\n* Wayne County, Missouri, ranked third slowest at 60.45 Mbps.\n\nSpeeds reflect tests taken rather than all households, and test volumes and network conditions vary by county.",
     "pass": true,
     "expected": "Garrard County; Denali Borough; Wayne County",
     "fell_back": true,
@@ -462,15 +462,15 @@
      "model_version": "gemini-3.5-flash-lite",
      "steps": 1,
      "llm_calls": 2,
-     "input_tokens": 2910,
-     "output_tokens": 287,
-     "seconds": 101.4
+     "input_tokens": 2909,
+     "output_tokens": 281,
+     "seconds": 19.2
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Find the three counties with the slowest median fixed download speed in Q2 2026 among those with at least 500 tests.",
-      "code": "\nSELECT \n    c.county_name,\n    c.state,\n    cq.tests,\n    cq.median_download_mbps,\n    cq.median_upload_mbps,\n    cq.median_latency_ms\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2' \n  AND cq.network = 'fixed'\n  AND cq.tests >= 500\nORDER BY cq.median_download_mbps ASC\nLIMIT 3;\n",
+      "purpose": "Find the three counties with the slowest median home download speed in Q2 2026 with at least 500 tests.",
+      "code": "\nSELECT \n    c.county_name,\n    c.state,\n    cq.tests,\n    cq.median_download_mbps,\n    cq.median_upload_mbps,\n    cq.median_latency_ms\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2' \n  AND cq.network = 'fixed' \n  AND cq.tests >= 500\nORDER BY cq.median_download_mbps ASC\nLIMIT 3;\n",
       "ok": true
      }
     ]
