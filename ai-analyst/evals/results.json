@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T08:54:34.133Z",
+ "updated": "2026-12-16T09:51:37.343Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -451,8 +451,8 @@
     ]
    },
    "slowest-county": {
-    "ran_at": "2026-12-16T08:51:16.821Z",
-    "answer": "Garrard County in Kentucky had the slowest home broadband speed in Q2 2026 among counties with at least 500 tests, with a median download speed of just 7 Mbps. Denali Borough, Alaska, and Wayne County, Missouri, rounded out the bottom three at 49.5 Mbps and 60.5 Mbps, respectively.\n\n* Garrard County, KY: 7.0 Mbps down, 0.5 Mbps up, 3,121 tests\n* Denali Borough, AK: 49.5 Mbps down, 12.2 Mbps up, 536 tests\n* Wayne County, MO: 60.5 Mbps down, 15.2 Mbps up, 1,678 tests\n\nSpeeds reflect tests initiated by users rather than random sampling, so counties with poor performance may see heavier testing when service degrades.",
+    "ran_at": "2026-12-16T09:51:06.876Z",
+    "answer": "Among counties with at least 500 home speed tests in Q2 2026, the three with the slowest median home download speeds were Garrard County, Kentucky (6.97 Mbps, 3,121 tests), Denali Borough, Alaska (49.49 Mbps, 536 tests), and Wayne County, Missouri (60.45 Mbps, 1,678 tests). \n\n- Garrard County experienced exceptionally slow speeds relative to the rest of the country, sitting well below the 25 Mbps threshold.\n- Denali Borough and Wayne County followed as the second and third slowest among counties meeting the test volume threshold.\n\nNote that speed test data reflects tests initiated by users rather than a random sample of all households, so areas with poor service or active local testing campaigns may be overrepresented.",
     "pass": true,
     "expected": "Garrard County; Denali Borough; Wayne County",
     "fell_back": true,
@@ -460,17 +460,23 @@
     "trace": {
      "model": "gemini-flash-lite-latest",
      "model_version": "gemini-3.5-flash-lite",
-     "steps": 1,
-     "llm_calls": 2,
-     "input_tokens": 2952,
-     "output_tokens": 546,
-     "seconds": 197.3
+     "steps": 2,
+     "llm_calls": 3,
+     "input_tokens": 4859,
+     "output_tokens": 511,
+     "seconds": 30.5
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Find the three counties with the slowest median fixed download speed in Q2 2026 having at least 500 tests",
-      "code": "SELECT \n    c.county_name,\n    c.state,\n    cq.tests,\n    cq.median_download_mbps,\n    cq.median_upload_mbps,\n    cq.median_latency_ms\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.tests >= 500\nORDER BY cq.median_download_mbps ASC\nLIMIT 5;",
+      "purpose": "Find the three counties with the slowest median fixed download speed in Q2 2026 with at least 500 tests.",
+      "code": "\nSELECT \n    c.county_name,\n    c.state,\n    q.median_download_mbps,\n    q.tests,\n    q.median_upload_mbps,\n    q.median_latency_ms\nFROM county_quarterly q\nJOIN counties c ON q.fips = c.fips\nWHERE q.quarter = '2026Q2'\n  AND q.network = 'fixed'\n  AND q.tests >= 500\nORDER BY q.median_download_mbps ASC\nLIMIT 3;\n",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Double-check the query and filter out any potential anomalies or check bottom 10 for Q2 2026 fixed tests.",
+      "code": "\nSELECT \n    c.county_name,\n    c.state,\n    q.median_download_mbps,\n    q.tests\nFROM county_quarterly q\nJOIN counties c ON q.fips = c.fips\nWHERE q.quarter = '2026Q2'\n  AND q.network = 'fixed'\n  AND q.tests >= 500\nORDER BY q.median_download_mbps ASC\nLIMIT 10;\n",
       "ok": true
      }
     ]
