@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T11:54:52.908Z",
+ "updated": "2026-12-16T12:54:22.107Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -488,39 +488,39 @@
     ]
    },
    "most-improved": {
-    "ran_at": "2026-12-16T11:51:34.812Z",
-    "answer": "Among counties with at least 10,000 residents, Kanabec County, Minnesota, gained the most home download speed, jumping 652 Mbps from 11.07 Mbps in Q2 2019 to 663.24 Mbps in Q2 2026.\n\n* Crockett County, Tennessee, followed closely with a gain of 614 Mbps (rising from 25.50 Mbps to 639.86 Mbps).\n* Pike County, Indiana, ranked third with a gain of 586 Mbps (rising from 16.06 Mbps to 602.07 Mbps).\n* These massive gains reflect major local fiber and broadband deployments in previously rural or underserved areas over the seven-year period.",
+    "ran_at": "2026-12-16T12:51:48.278Z",
+    "answer": "**Kanabec County, Minnesota** gained the most in median fixed broadband download speed between Q2 2019 and Q2 2026 among counties with at least 10,000 residents, surging by **652.17 Mbps** (from 11.07 Mbps to 663.24 Mbps).\n\n* **Top gainers:** Kanabec County was followed closely by Crockett County, Tennessee (+614.36 Mbps, reaching 639.86 Mbps) and Pike County, Indiana (+586.01 Mbps, reaching 602.07 Mbps).\n* **Upload and adoption shift:** In Kanabec County, median upload speeds jumped from 1.25 Mbps to 547.49 Mbps over the same span, and the share of tests meeting the FCC 100/20 Mbps threshold grew from 0.4% to 83.6%, reflecting substantial fiber-to-the-home expansion.\n\n*Speedtest results reflect active tests taken by consumers on home broadband networks rather than a universal census of all households, and test-taking rates can vary as new high-speed tiers become available.*",
     "pass": true,
     "expected": "Kanabec County",
-    "fell_back": true,
+    "fell_back": false,
     "failed_steps": 0,
     "trace": {
-     "model": "gemini-flash-lite-latest",
-     "model_version": "gemini-3.5-flash-lite",
+     "model": "gemini-flash-latest",
+     "model_version": "gemini-3.8-flash",
      "steps": 2,
      "llm_calls": 3,
-     "input_tokens": 6029,
-     "output_tokens": 962,
-     "seconds": 198.1
+     "input_tokens": 6390,
+     "output_tokens": 1250,
+     "seconds": 71
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Find the county with >=10k population that gained the most median download speed between Q2 2019 and Q2 2026",
-      "code": "WITH q19 AS (\n    SELECT fips, median_download_mbps AS dl_2019\n    FROM county_quarterly\n    WHERE quarter = '2019Q2' AND network = 'fixed'\n),\nq26 AS (\n    SELECT fips, median_download_mbps AS dl_2026\n    FROM county_quarterly\n    WHERE quarter = '2026Q2' AND network = 'fixed'\n)\nSELECT \n    c.county_name,\n    c.state,\n    c.population_2020,\n    q19.dl_2019,\n    q26.dl_2026,\n    (q26.dl_2026 - q19.dl_2019) AS dl_gain_mbps\nFROM counties c\nJOIN q19 ON c.fips = q19.fips\nJOIN q26 ON c.fips = q26.fips\nWHERE c.population_2020 >= 10000\nORDER BY dl_gain_mbps DESC\nLIMIT 10;\n",
+      "purpose": "Find counties with population >= 10,000 having the largest gain in median fixed download speed between Q2 2019 and Q2 2026",
+      "code": "WITH q19 AS (\n    SELECT fips, median_download_mbps AS dl_2019\n    FROM county_quarterly\n    WHERE quarter = '2019Q2' AND network = 'fixed'\n),\nq26 AS (\n    SELECT fips, median_download_mbps AS dl_2026\n    FROM county_quarterly\n    WHERE quarter = '2026Q2' AND network = 'fixed'\n)\nSELECT \n    c.fips,\n    c.county_name,\n    c.state,\n    c.population_2020,\n    q19.dl_2019,\n    q26.dl_2026,\n    (q26.dl_2026 - q19.dl_2019) AS mbps_gain\nFROM counties c\nJOIN q19 ON c.fips = q19.fips\nJOIN q26 ON c.fips = q26.fips\nWHERE c.population_2020 >= 10000\nORDER BY mbps_gain DESC\nLIMIT 10;",
       "ok": true
      },
      {
       "lang": "sql",
-      "purpose": "Check quarterly trend and test volume for Kanabec County, MN",
-      "code": "SELECT \n    quarter,\n    tests,\n    devices,\n    median_download_mbps,\n    median_upload_mbps,\n    median_latency_ms\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE c.county_name = 'Kanabec County' AND c.state = 'MN' AND cq.network = 'fixed'\n  AND quarter IN ('2019Q2', '2020Q2', '2021Q2', '2022Q2', '2023Q2', '2024Q2', '2025Q2', '2026Q2')\nORDER BY quarter;\n",
+      "purpose": "Check test counts and quarterly trajectory for Kanabec County, MN",
+      "code": "SELECT \n    quarter,\n    tests,\n    devices,\n    median_download_mbps,\n    median_upload_mbps,\n    share_tests_100_20\nFROM county_quarterly\nWHERE fips = '27065' AND network = 'fixed' AND quarter IN ('2019Q2', '2020Q2', '2021Q2', '2022Q2', '2023Q2', '2024Q2', '2025Q2', '2026Q2')\nORDER BY quarter;",
       "ok": true
      }
     ]
    },
    "states-left-behind": {
-    "ran_at": "2026-12-15T18:55:31.160Z",
-    "answer": "In Q2 2026, Texas, Alaska, and Michigan had the largest populations living in counties where fewer than half of home broadband speed tests met the FCC 100/20 Mbps benchmark, with approximately 307,000 residents in Texas, 278,000 in Alaska, and 240,000 in Michigan. \n\n* Alaska had by far the highest share of its overall population in this category at 38.4% across 18 counties.\n* Texas and Michigan had larger absolute numbers of affected residents due to their sheer size, despite representing a tiny fraction of their total state populations (1.1% and 2.4%, respectively).\n* Washington and Mississippi followed closely behind with roughly 231,000 and 230,000 residents living in below-benchmark counties.\n\nThese figures reflect Speedtest results from users in those specific counties rather than a complete census of every household.",
+    "ran_at": "2026-12-16T12:53:59.499Z",
+    "answer": "In Q2 2026, the three states with the most residents living in counties where fewer than half of home speed tests met the FCC 100/20 benchmark were Texas (307,126 people across 36 counties), Alaska (278,435 people across 18 boroughs/census areas), and Michigan (239,967 people across 13 counties). \n\n* Washington and Mississippi followed closely behind with roughly 231,000 and 230,000 affected residents, respectively.\n* Counts are based on 2020 county populations matched against fixed broadband test results in Q2 2026.\n* Connecticut counties lack rural-urban classifications and are excluded from the county quarterly table.",
     "pass": true,
     "expected": "Texas; Alaska; Michigan",
     "fell_back": true,
@@ -530,21 +530,21 @@
      "model_version": "gemini-3.5-flash-lite",
      "steps": 2,
      "llm_calls": 3,
-     "input_tokens": 4885,
-     "output_tokens": 651,
-     "seconds": 26.2
+     "input_tokens": 8143,
+     "output_tokens": 962,
+     "seconds": 22.6
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Find states with the most population in counties where share_tests_100_20 < 0.5 in fixed broadband for Q2 2026",
-      "code": "\nSELECT \n    c.state,\n    SUM(c.population_2020) AS unserved_population,\n    COUNT(c.fips) AS counties_count\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2' \n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\n  AND c.state IS NOT NULL\nGROUP BY c.state\nORDER BY unserved_population DESC\nLIMIT 5;\n",
+      "purpose": "Find the top states by population in counties where under 50% of fixed tests met 100/20 in Q2 2026.",
+      "code": "SELECT \n    c.state,\n    COUNT(*) AS qualifying_counties,\n    SUM(c.population_2020) AS affected_population,\n    STRING_AGG(c.county_name || ' (' || CAST(ROUND(cq.share_tests_100_20 * 100, 1) AS VARCHAR) || '%)', ', ') AS example_counties\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\nGROUP BY c.state\nORDER BY affected_population DESC\nLIMIT 10;",
       "ok": true
      },
      {
       "lang": "sql",
-      "purpose": "Double-check state population totals and verify the calculation in Q2 2026",
-      "code": "\nSELECT \n    c.state,\n    SUM(c.population_2020) AS total_pop,\n    SUM(CASE WHEN cq.share_tests_100_20 < 0.5 THEN c.population_2020 ELSE 0 END) AS below_half_pop,\n    ROUND(100.0 * SUM(CASE WHEN cq.share_tests_100_20 < 0.5 THEN c.population_2020 ELSE 0 END) / SUM(c.population_2020), 1) AS pct_below_half\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2' \n  AND cq.network = 'fixed'\n  AND c.state IS NOT NULL\nGROUP BY c.state\nORDER BY below_half_pop DESC\nLIMIT 5;\n",
+      "purpose": "Check details for Texas, Alaska, and Michigan to confirm calculations.",
+      "code": "SELECT \n    c.state,\n    COUNT(DISTINCT c.fips) AS num_counties,\n    SUM(c.population_2020) AS total_pop,\n    ROUND(AVG(cq.share_tests_100_20) * 100, 1) AS avg_county_share_pct\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\nGROUP BY c.state\nORDER BY total_pop DESC\nLIMIT 5;",
       "ok": true
      }
     ]
