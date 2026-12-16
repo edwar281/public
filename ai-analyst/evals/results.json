@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T03:14:32.014Z",
+ "updated": "2026-12-16T03:53:14.052Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -370,32 +370,26 @@
     ]
    },
    "mobile-share-of-fixed": {
-    "ran_at": "2026-12-16T03:14:17.010Z",
-    "answer": "Nationally, mobile median download speed was 28.0% of the home broadband median in Q2 2019 (29.22 Mbps versus 104.48 Mbps for fixed), and rose to 66.9% by Q2 2026 (254.92 Mbps versus 380.94 Mbps).\n\n* Fixed broadband median download speed grew from 104.5 Mbps in Q2 2019 to 380.9 Mbps in Q2 2026 (a 3.6x increase).\n* Mobile median download speed grew much faster, surging from 29.2 Mbps in Q2 2019 to 254.9 Mbps in Q2 2026 (an 8.7x increase, largely driven by 5G rollout).\n\nSpeeds reflect tests taken by users via Speedtest rather than all active connections.",
+    "ran_at": "2026-12-16T03:51:29.306Z",
+    "answer": "Nationally, mobile median download speed was **28.0%** of home broadband speed in Q2 2019, rising to **66.9%** by Q2 2026 as mobile speeds grew much faster than fixed connections.\n\n* **Q2 2019**: Mobile download speed was 29.22 Mbps compared to 104.48 Mbps for fixed broadband (27.97%).\n* **Q2 2026**: Mobile download speed reached 254.92 Mbps compared to 380.94 Mbps for fixed broadband (66.92%), reflecting widespread 5G buildouts and network upgrades.\n\nThese figures reflect test-weighted medians of tile averages taken by active Speedtest users rather than universal household or device measurements.",
     "pass": true,
     "expected": "28.0% and 66.9%",
-    "fell_back": true,
+    "fell_back": false,
     "failed_steps": 0,
     "trace": {
-     "model": "gemini-flash-lite-latest",
-     "model_version": "gemini-3.5-flash-lite",
-     "steps": 2,
-     "llm_calls": 3,
-     "input_tokens": 4524,
-     "output_tokens": 446,
-     "seconds": 15
+     "model": "gemini-flash-latest",
+     "model_version": "gemini-3.8-flash",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2967,
+     "output_tokens": 789,
+     "seconds": 30.3
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Find national median download speeds for mobile and fixed broadband in Q2 2019 and Q2 2026",
-      "code": "select quarter, network, median_download_mbps from area_quarterly where area_group = 'National' and quarter in ('2019Q2', '2026Q2') order by quarter, network",
-      "ok": true
-     },
-     {
-      "lang": "python",
-      "purpose": "Compute the mobile-to-fixed percentage for Q2 2019 and Q2 2026",
-      "code": "df = sql(\"select quarter, network, median_download_mbps from area_quarterly where area_group = 'National' and quarter in ('2019Q2', '2026Q2')\")\npiv = df.pivot(index='quarter', columns='network', values='median_download_mbps')\npiv['pct'] = piv['mobile'] / piv['fixed'] * 100\nprint(piv)\n",
+      "purpose": "Retrieve national median download speeds for mobile and fixed networks in Q2 2019 and Q2 2026.",
+      "code": "SELECT \n    quarter,\n    network,\n    median_download_mbps\nFROM area_quarterly\nWHERE area_group = 'National'\n  AND quarter IN ('2019Q2', '2026Q2')\nORDER BY quarter, network;",
       "ok": true
      }
     ]
@@ -457,8 +451,8 @@
     ]
    },
    "slowest-county": {
-    "ran_at": "2026-12-15T18:52:51.227Z",
-    "answer": "Among counties with at least 500 home speed tests in Q2 2026, the three with the slowest median home download speeds were Garrard County, Kentucky (6.97 Mbps), Denali Borough, Alaska (49.49 Mbps), and Wayne County, Missouri (60.45 Mbps).\n\n* Garrard County, KY saw 3,121 tests with a median download speed of just under 7 Mbps.\n* Denali Borough, AK recorded 536 tests with a median download of 49.49 Mbps.\n* Wayne County, MO had 1,678 tests and a median download of 60.45 Mbps.\n\nSpeeds reflect tests taken rather than all households, and users often test when experiencing connectivity issues.",
+    "ran_at": "2026-12-16T03:52:59.764Z",
+    "answer": "Among counties with at least 500 home speed tests in Q2 2026, the three with the slowest median download speeds were Garrard County, KY (6.97 Mbps), Denali Borough, AK (49.49 Mbps), and Wayne County, MO (60.45 Mbps).\n\n* Garrard County, KY saw heavy test volume (3,121 tests) alongside severely restricted median upload speeds of 0.54 Mbps.\n* Denali Borough, AK recorded 536 tests with a median download of 49.49 Mbps and 12.22 Mbps upload.\n* Wayne County, MO recorded 1,678 tests with a median download of 60.45 Mbps and 15.21 Mbps upload.\n\nSpeeds reflect tests taken by users rather than a random sample of all households, which can skew toward areas experiencing performance issues.",
     "pass": true,
     "expected": "Garrard County; Denali Borough; Wayne County",
     "fell_back": true,
@@ -466,17 +460,23 @@
     "trace": {
      "model": "gemini-flash-lite-latest",
      "model_version": "gemini-3.5-flash-lite",
-     "steps": 1,
-     "llm_calls": 2,
-     "input_tokens": 2845,
-     "output_tokens": 322,
-     "seconds": 19.2
+     "steps": 2,
+     "llm_calls": 3,
+     "input_tokens": 4859,
+     "output_tokens": 526,
+     "seconds": 14.3
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Find the three slowest counties by median fixed download speed in Q2 2026 with at least 500 tests",
-      "code": "\nSELECT \n    c.county_name,\n    c.state,\n    cq.median_download_mbps,\n    cq.tests\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.tests >= 500\nORDER BY cq.median_download_mbps ASC\nLIMIT 3;\n",
+      "purpose": "Find the three counties with the slowest median fixed download speed in Q2 2026 among those with at least 500 tests.",
+      "code": "\nSELECT \n    c.county_name, \n    c.state, \n    cq.median_download_mbps, \n    cq.tests,\n    cq.median_upload_mbps,\n    cq.median_latency_ms\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.tests >= 500\nORDER BY cq.median_download_mbps ASC\nLIMIT 3;\n",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Verify Q2 2026 data and check more counties if needed",
+      "code": "\nSELECT \n    c.county_name, \n    c.state, \n    cq.median_download_mbps, \n    cq.tests\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.tests >= 500\nORDER BY cq.median_download_mbps ASC\nLIMIT 10;\n",
       "ok": true
      }
     ]
