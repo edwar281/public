@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T22:51:59.343Z",
+ "updated": "2026-12-16T23:52:25.968Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -519,8 +519,8 @@
     ]
    },
    "states-left-behind": {
-    "ran_at": "2026-12-16T22:51:44.375Z",
-    "answer": "In Q2 2026, the three states with the most residents living in counties where fewer than half of home speed tests met the FCC 100/20 benchmark were Texas (307,126 residents across 36 counties), Alaska (278,435 residents across 18 boroughs/censuses), and Michigan (239,967 residents across 13 counties).\n\n- Washington and Mississippi followed closely in 4th and 5th place with roughly 231,000 and 230,000 affected residents respectively.\n- These totals reflect 2020 Census populations for counties where fixed broadband test performance fell below the 50% threshold for the 100/20 Mbps benchmark.\n- Population figures are based on the 2020 Decennial Census and may not capture exact population shifts since then.",
+    "ran_at": "2026-12-16T23:51:11.300Z",
+    "answer": "In Q2 2026, Texas (307,126 people), Alaska (278,435 people), and Michigan (239,967 people) had the largest populations living in counties where fewer than half of home speed tests met the FCC 100/20 Mbps benchmark. \n\n- Texas had 36 counties falling below the 50% threshold, led by counties such as Washington and Fannin.\n- Alaska had 18 counties and Alaska's unorganized borough / county equivalents affected.\n- Michigan had 13 counties below the threshold.\n\nThis metric counts residents in counties where sample tests lagged behind the benchmark, though populations in these specific counties may represent only a fraction of each state's total population.",
     "pass": true,
     "expected": "Texas; Alaska; Michigan",
     "fell_back": true,
@@ -528,23 +528,29 @@
     "trace": {
      "model": "gemini-flash-lite-latest",
      "model_version": "gemini-3.5-flash-lite",
-     "steps": 2,
-     "llm_calls": 3,
-     "input_tokens": 5660,
-     "output_tokens": 648,
-     "seconds": 15
+     "steps": 3,
+     "llm_calls": 4,
+     "input_tokens": 7885,
+     "output_tokens": 892,
+     "seconds": 74.7
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Find counties in Q2 2026 where fixed broadband share_tests_100_20 is below 0.5, and aggregate population by state.",
-      "code": "\nSELECT \n    c.state,\n    SUM(c.population_2020) AS total_pop_below_benchmark,\n    COUNT(c.fips) AS county_count,\n    STRING_AGG(c.county_name, ', ' ORDER BY c.population_2020 DESC) AS sample_counties\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\nGROUP BY c.state\nORDER BY total_pop_below_benchmark DESC\nLIMIT 5;\n",
+      "purpose": "Find states with the largest population in counties where under 50% of fixed tests met the 100/20 benchmark in Q2 2026",
+      "code": "SELECT \n    c.state,\n    COUNT(*) AS qualifying_counties,\n    SUM(c.population_2020) AS total_population_affected\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\nGROUP BY c.state\nORDER BY total_population_affected DESC\nLIMIT 10;",
       "ok": true
      },
      {
-      "lang": "python",
-      "purpose": "Double check the calculation and population sums using pandas.",
-      "code": "df = sql(\"\"\"\nSELECT \n    c.fips,\n    c.state,\n    c.county_name,\n    c.population_2020,\n    cq.share_tests_100_20\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n\"\"\")\nprint(f\"Total rows: {len(df)}\")\nbelow = df[df['share_tests_100_20'] < 0.5]\nstate_pop = below.groupby('state')['population_2020'].sum().sort_values(ascending=False)\nprint(\"Top 5 states by population in counties < 0.5 share 100/20:\")\nprint(state_pop.head(5))\n",
+      "lang": "sql",
+      "purpose": "Double check Texas counties in Q2 2026 below 100/20 benchmark and their populations",
+      "code": "SELECT \n    c.county_name,\n    c.population_2020,\n    cq.share_tests_100_20\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND c.state = 'TX'\n  AND cq.share_tests_100_20 < 0.5\nORDER BY c.population_2020 DESC;",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Check total population of states with qualifying counties in Q2 2026",
+      "code": "SELECT \n    c.state,\n    SUM(c.population_2020) AS total_pop_below_threshold,\n    COUNT(DISTINCT c.fips) as counties_below\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\nGROUP BY c.state\nORDER BY total_pop_below_threshold DESC\nLIMIT 5;",
       "ok": true
      }
     ]
