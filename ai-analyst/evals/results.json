@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T10:57:44.238Z",
+ "updated": "2026-12-16T11:54:52.908Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -488,8 +488,8 @@
     ]
    },
    "most-improved": {
-    "ran_at": "2026-12-16T10:54:57.867Z",
-    "answer": "Kanabec County, Minnesota, gained the most Mbps in median home download speed among counties with at least 10,000 people between Q2 2019 and Q2 2026, surging by 652.17 Mbps from 11.07 Mbps to 663.24 Mbps.\n\n- Crockett County, Tennessee, came in second with a gain of 614.36 Mbps (from 25.50 to 639.86 Mbps).\n- Pike County, Indiana, ranked third with a gain of 586.01 Mbps (from 16.06 to 602.07 Mbps).\n\nSpeeds reflect tests taken by Ookla users rather than every household, and test volumes can vary by quarter.",
+    "ran_at": "2026-12-16T11:51:34.812Z",
+    "answer": "Among counties with at least 10,000 residents, Kanabec County, Minnesota, gained the most home download speed, jumping 652 Mbps from 11.07 Mbps in Q2 2019 to 663.24 Mbps in Q2 2026.\n\n* Crockett County, Tennessee, followed closely with a gain of 614 Mbps (rising from 25.50 Mbps to 639.86 Mbps).\n* Pike County, Indiana, ranked third with a gain of 586 Mbps (rising from 16.06 Mbps to 602.07 Mbps).\n* These massive gains reflect major local fiber and broadband deployments in previously rural or underserved areas over the seven-year period.",
     "pass": true,
     "expected": "Kanabec County",
     "fell_back": true,
@@ -497,17 +497,23 @@
     "trace": {
      "model": "gemini-flash-lite-latest",
      "model_version": "gemini-3.5-flash-lite",
-     "steps": 1,
-     "llm_calls": 2,
-     "input_tokens": 3406,
-     "output_tokens": 739,
-     "seconds": 166.4
+     "steps": 2,
+     "llm_calls": 3,
+     "input_tokens": 6029,
+     "output_tokens": 962,
+     "seconds": 198.1
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Find the county with >=10k population that gained the most Mbps in fixed broadband median download speed between Q2 2019 and Q2 2026",
-      "code": "WITH q19 AS (\n  SELECT fips, median_download_mbps AS download_2019q2\n  FROM county_quarterly\n  WHERE quarter = '2019Q2' AND network = 'fixed'\n),\nq26 AS (\n  SELECT fips, median_download_mbps AS download_2026q2\n  FROM county_quarterly\n  WHERE quarter = '2026Q2' AND network = 'fixed'\n)\nSELECT \n  c.fips,\n  c.county_name,\n  c.state,\n  c.population_2020,\n  q19.download_2019q2,\n  q26.download_2026q2,\n  ROUND(q26.download_2026q2 - q19.download_2019q2, 2) AS download_gain_mbps\nFROM counties c\nJOIN q19 ON c.fips = q19.fips\nJOIN q26 ON c.fips = q26.fips\nWHERE c.population_2020 >= 10000\nORDER BY download_gain_mbps DESC\nLIMIT 10;\n",
+      "purpose": "Find the county with >=10k population that gained the most median download speed between Q2 2019 and Q2 2026",
+      "code": "WITH q19 AS (\n    SELECT fips, median_download_mbps AS dl_2019\n    FROM county_quarterly\n    WHERE quarter = '2019Q2' AND network = 'fixed'\n),\nq26 AS (\n    SELECT fips, median_download_mbps AS dl_2026\n    FROM county_quarterly\n    WHERE quarter = '2026Q2' AND network = 'fixed'\n)\nSELECT \n    c.county_name,\n    c.state,\n    c.population_2020,\n    q19.dl_2019,\n    q26.dl_2026,\n    (q26.dl_2026 - q19.dl_2019) AS dl_gain_mbps\nFROM counties c\nJOIN q19 ON c.fips = q19.fips\nJOIN q26 ON c.fips = q26.fips\nWHERE c.population_2020 >= 10000\nORDER BY dl_gain_mbps DESC\nLIMIT 10;\n",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Check quarterly trend and test volume for Kanabec County, MN",
+      "code": "SELECT \n    quarter,\n    tests,\n    devices,\n    median_download_mbps,\n    median_upload_mbps,\n    median_latency_ms\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE c.county_name = 'Kanabec County' AND c.state = 'MN' AND cq.network = 'fixed'\n  AND quarter IN ('2019Q2', '2020Q2', '2021Q2', '2022Q2', '2023Q2', '2024Q2', '2025Q2', '2026Q2')\nORDER BY quarter;\n",
       "ok": true
      }
     ]
