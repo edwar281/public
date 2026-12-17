@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T00:55:46.088Z",
+ "updated": "2026-12-17T01:51:39.212Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -519,38 +519,32 @@
     ]
    },
    "states-left-behind": {
-    "ran_at": "2026-12-17T00:51:21.935Z",
-    "answer": "I wasn't able to reach an answer. Try rephrasing the question.",
-    "pass": false,
+    "ran_at": "2026-12-17T01:51:21.554Z",
+    "answer": "In Q2 2026, Texas, Alaska, and Michigan had the largest populations living in counties where fewer than half of home speed tests met the FCC 100/20 benchmark.\n\n- Texas had approximately 307,100 residents in 36 such counties.\n- Alaska had about 278,400 residents across 18 counties (representing nearly 38% of its total population).\n- Michigan had around 240,000 residents across 13 counties.\n\nThese figures reflect test-taking devices and may be influenced by lower test volumes in sparsely populated rural areas.",
+    "pass": true,
     "expected": "Texas; Alaska; Michigan",
     "fell_back": true,
     "failed_steps": 0,
     "trace": {
      "model": "gemini-flash-lite-latest",
      "model_version": "gemini-3.5-flash-lite",
-     "steps": 3,
-     "llm_calls": 4,
-     "input_tokens": 8894,
-     "output_tokens": 1030,
-     "seconds": 264.1
+     "steps": 2,
+     "llm_calls": 3,
+     "input_tokens": 4992,
+     "output_tokens": 575,
+     "seconds": 17.6
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Find the top states by population in counties where under 50% of fixed tests met 100/20 Mbps in Q2 2026",
-      "code": "SELECT \n    c.state,\n    COUNT(*) AS qualifying_counties,\n    SUM(c.population_2020) AS affected_population,\n    ROUND(SUM(c.population_2020) * 100.0 / (SELECT SUM(c2.population_2020) FROM counties c2 WHERE c2.state = c.state), 1) AS pct_of_state_pop\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\nGROUP BY c.state\nORDER BY affected_population DESC\nLIMIT 10;",
+      "purpose": "Find states with the most population in counties where share_tests_100_20 is less than 0.5 for fixed broadband in Q2 2026",
+      "code": "\nSELECT \n    c.state,\n    SUM(c.population_2020) as unserved_population,\n    COUNT(DISTINCT c.fips) as county_count,\n    SUM(c.population_2020) * 100.0 / SUM(SUM(c.population_2020)) OVER () as pct_of_us\nFROM counties c\nJOIN county_quarterly cq ON c.fips = cq.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\n  AND c.population_2020 IS NOT NULL\nGROUP BY c.state\nORDER BY unserved_population DESC\nLIMIT 5;\n",
       "ok": true
      },
      {
       "lang": "sql",
-      "purpose": "Inspect top qualifying counties in TX, AK, and MI",
-      "code": "SELECT \n    c.state,\n    c.county_name,\n    c.population_2020,\n    cq.tests,\n    cq.median_download_mbps,\n    cq.median_upload_mbps,\n    cq.share_tests_100_20\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\n  AND c.state IN ('TX', 'AK', 'MI')\nORDER BY c.population_2020 DESC\nLIMIT 15;",
-      "ok": true
-     },
-     {
-      "lang": "sql",
-      "purpose": "Check if any counties are missing from county_quarterly for fixed in 2026Q2",
-      "code": "SELECT \n    COUNT(*) AS total_counties,\n    COUNT(cq.fips) AS reported_counties\nFROM counties c\nLEFT JOIN county_quarterly cq \n    ON c.fips = cq.fips \n   AND cq.quarter = '2026Q2' \n   AND cq.network = 'fixed';",
+      "purpose": "Double check the population sums and total population of counties with Q2 2026 fixed speedtest data",
+      "code": "\nSELECT \n    c.state,\n    SUM(c.population_2020) as pop_under_50pct,\n    (SELECT SUM(pop2.population_2020) FROM counties pop2 WHERE pop2.state = c.state) as state_total_pop\nFROM counties c\nJOIN county_quarterly cq ON c.fips = cq.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\nGROUP BY c.state\nORDER BY pop_under_50pct DESC\nLIMIT 5;\n",
       "ok": true
      }
     ]
