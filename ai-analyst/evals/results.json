@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T14:53:12.046Z",
+ "updated": "2026-12-17T15:55:17.113Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -519,8 +519,35 @@
     ]
    },
    "states-left-behind": {
-    "ran_at": "2026-12-17T14:51:31.601Z",
-    "error": "The AI model is very busy right now. Please try again in a minute."
+    "ran_at": "2026-12-17T15:52:02.959Z",
+    "answer": "In Q2 2026, Texas (307,126 people), Alaska (278,435 people), and Michigan (239,967 people) had the most residents living in counties where fewer than half of home speed tests met the FCC 100/20 Mbps benchmark.\n\n- Alaska had the highest proportional impact among the top states, with 38% of its population living in sub-benchmark counties.\n- Washington (231,358 people) and Mississippi (230,282 people) rounded out the top five.\n- Population figures are based on the 2020 Decennial Census, and results reflect tests taken rather than all households.",
+    "pass": true,
+    "expected": "Texas; Alaska; Michigan",
+    "fell_back": true,
+    "failed_steps": 0,
+    "trace": {
+     "model": "gemini-flash-lite-latest",
+     "model_version": "gemini-3.5-flash-lite",
+     "steps": 2,
+     "llm_calls": 3,
+     "input_tokens": 5309,
+     "output_tokens": 835,
+     "seconds": 194.1
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find the top states by population in counties where under 50% of fixed tests met the FCC 100/20 benchmark in Q2 2026",
+      "code": "SELECT \n    c.state,\n    COUNT(*) AS qualifying_counties,\n    SUM(c.population_2020) AS affected_population,\n    ROUND(SUM(c.population_2020) * 100.0 / (SELECT SUM(c2.population_2020) FROM counties c2 WHERE c2.state = c.state), 1) AS pct_of_state_pop\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\nGROUP BY c.state\nORDER BY affected_population DESC\nLIMIT 10;",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Check if there are any other states or details we need to verify, such as total population per state or missing counties",
+      "code": "SELECT \n    c.state,\n    SUM(c.population_2020) AS total_pop,\n    SUM(CASE WHEN cq.share_tests_100_20 < 0.5 THEN c.population_2020 ELSE 0 END) AS affected_pop,\n    COUNT(c.fips) AS total_counties,\n    COUNT(cq.fips) AS reported_counties\nFROM counties c\nLEFT JOIN county_quarterly cq ON c.fips = cq.fips AND cq.quarter = '2026Q2' AND cq.network = 'fixed'\nWHERE c.state IN ('TX', 'AK', 'MI', 'WA', 'MS', 'MO', 'MT', 'WI', 'NM', 'IL')\nGROUP BY c.state\nORDER BY affected_pop DESC;",
+      "ok": true
+     }
+    ]
    },
    "best-state-share": {
     "ran_at": "2026-12-15T18:56:57.599Z",
