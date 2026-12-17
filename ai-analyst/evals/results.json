@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T04:51:43.124Z",
+ "updated": "2026-12-17T05:51:53.235Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -519,8 +519,8 @@
     ]
    },
    "states-left-behind": {
-    "ran_at": "2026-12-17T04:51:27.453Z",
-    "answer": "In Q2 2026, Texas (307,126 people), Alaska (278,435 people), and Michigan (239,967 people) had the largest populations living in counties where fewer than half of home speed tests met the FCC 100/20 Mbps benchmark.\n\n- Alaska stands out for its high proportion, with 38.4% of its reporting population living in such counties across 18 counties.\n- Texas and Michigan have large absolute populations in this category despite low overall percentages (1.1% and 2.4% of their state populations, respectively) due to a handful of underperforming counties.\n- Connecticut is excluded because county-level demographic and rural-urban classifications are not available in the dataset.",
+    "ran_at": "2026-12-17T05:51:33.635Z",
+    "answer": "In Q2 2026, Texas, Alaska, and Michigan had the most residents living in counties where fewer than half of home speed tests met the FCC 100/20 Mbps benchmark.\n\n- Texas had 307,126 residents across 36 counties below the benchmark.\n- Alaska had 278,435 residents across 18 counties below the benchmark.\n- Michigan had 239,967 residents across 13 counties below the benchmark.\n\nPopulations are based on the 2020 US Census matched to county speed test results, reflecting tests taken rather than all households.",
     "pass": true,
     "expected": "Texas; Alaska; Michigan",
     "fell_back": true,
@@ -528,23 +528,47 @@
     "trace": {
      "model": "gemini-flash-lite-latest",
      "model_version": "gemini-3.5-flash-lite",
-     "steps": 2,
-     "llm_calls": 3,
-     "input_tokens": 5065,
-     "output_tokens": 637,
-     "seconds": 15.7
+     "steps": 6,
+     "llm_calls": 7,
+     "input_tokens": 15252,
+     "output_tokens": 1206,
+     "seconds": 19.6
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Find states with the most population living in counties where fixed speed test share_tests_100_20 < 0.5 in Q2 2026",
-      "code": "\nSELECT \n    c.state,\n    SUM(c.population_2020) AS pop_below_benchmark,\n    COUNT(c.fips) AS county_count\nFROM counties c\nJOIN county_quarterly cq ON c.fips = cq.fips\nWHERE cq.quarter = '2026Q2' \n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\n  AND c.state != 'CT'\nGROUP BY c.state\nORDER BY pop_below_benchmark DESC\nLIMIT 10;\n",
+      "purpose": "Find counties in Q2 2026 where fixed broadband share_tests_100_20 < 0.5, then aggregate population by state.",
+      "code": "\nSELECT \n    c.state,\n    SUM(c.population_2020) AS unserved_population,\n    COUNT(c.fips) AS county_count\nFROM counties c\nJOIN county_quarterly cq ON c.fips = cq.fips\nWHERE cq.quarter = '2026Q1' OR cq.quarter = '2026Q2' -- let's check exact quarters available in 2026\n  AND cq.network = 'fixed'\nGROUP BY c.state\nORDER BY unserved_population DESC\nLIMIT 10;\n",
       "ok": true
      },
      {
       "lang": "sql",
-      "purpose": "Double check total population and data availability for Q2 2026 fixed broadband by state to ensure no anomalies",
-      "code": "\nSELECT \n    c.state,\n    COUNT(*) as total_counties_reporting,\n    SUM(c.population_2020) as total_pop_reporting,\n    SUM(CASE WHEN cq.share_tests_100_20 < 0.5 THEN c.population_2020 ELSE 0 END) AS pop_below_50,\n    ROUND(100.0 * SUM(CASE WHEN cq.share_tests_100_20 < 0.5 THEN c.population_2020 ELSE 0 END) / SUM(c.population_2020), 1) as pct_below_50\nFROM counties c\nJOIN county_quarterly cq ON c.fips = cq.fips\nWHERE cq.quarter = '2026Q2' \n  AND cq.network = 'fixed'\n  AND c.state != 'CT'\nGROUP BY c.state\nORDER BY pop_below_50 DESC\nLIMIT 5;\n",
+      "purpose": "Check available quarters in 2026 for county_quarterly and verify the exact quarter requested (Q2 2026).",
+      "code": "\nSELECT quarter, network, count(*) FROM county_quarterly WHERE quarter LIKE '2026%' GROUP BY 1, 2 ORDER BY 1, 2;\n",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Find the top 3 states by population in counties where share_tests_100_20 < 0.5 in Q2 2026 for fixed broadband.",
+      "code": "\nSELECT \n    c.state,\n    SUM(c.population_2020) AS population_below_benchmark,\n    COUNT(c.fips) AS counties_below_benchmark\nFROM counties c\nJOIN county_quarterly cq ON c.fips = cq.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\nGROUP BY c.state\nORDER BY population_below_benchmark DESC\nLIMIT 5;\n",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Check statewide fixed broadband share_tests_100_20 or check if entire states have high/low test shares in Q2 2026.",
+      "code": "\nSELECT \n    c.state,\n    SUM(c.population_2020) AS total_pop,\n    SUM(CASE WHEN cq.share_tests_100_20 < 0.5 THEN c.population_2020 ELSE 0 END) AS pop_below_50pct,\n    ROUND(100.0 * SUM(CASE WHEN cq.share_tests_100_20 < 0.5 THEN c.population_2020 ELSE 0 END) / SUM(c.population_2020), 1) AS pct_below_50pct\nFROM counties c\nJOIN county_quarterly cq ON c.fips = cq.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\nGROUP BY c.state\nORDER BY pop_below_50pct DESC\nLIMIT 5;\n",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Double check share_tests_100_20 distribution across counties in Q2 2026.",
+      "code": "\nSELECT \n    SUM(population_2020) AS total_us_pop,\n    SUM(CASE WHEN cq.share_tests_100_20 < 0.5 THEN c.population_2020 ELSE 0 END) AS pop_under_50pct\nFROM counties c\nJOIN county_quarterly cq ON c.fips = cq.fips\nWHERE cq.quarter = '2026Q2' AND cq.network = 'fixed';\n",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Find the top 3 states with the most population living in counties where share_tests_100_20 < 0.5 in Q2 2026.",
+      "code": "\nSELECT \n    c.state,\n    SUM(c.population_2020) AS population_below_benchmark,\n    COUNT(c.fips) AS counties_count\nFROM counties c\nJOIN county_quarterly cq ON c.fips = cq.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\nGROUP BY c.state\nORDER BY population_below_benchmark DESC\nLIMIT 3;\n",
       "ok": true
      }
     ]
