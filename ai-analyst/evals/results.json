@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T23:52:25.968Z",
+ "updated": "2026-12-17T00:55:46.088Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -519,9 +519,9 @@
     ]
    },
    "states-left-behind": {
-    "ran_at": "2026-12-16T23:51:11.300Z",
-    "answer": "In Q2 2026, Texas (307,126 people), Alaska (278,435 people), and Michigan (239,967 people) had the largest populations living in counties where fewer than half of home speed tests met the FCC 100/20 Mbps benchmark. \n\n- Texas had 36 counties falling below the 50% threshold, led by counties such as Washington and Fannin.\n- Alaska had 18 counties and Alaska's unorganized borough / county equivalents affected.\n- Michigan had 13 counties below the threshold.\n\nThis metric counts residents in counties where sample tests lagged behind the benchmark, though populations in these specific counties may represent only a fraction of each state's total population.",
-    "pass": true,
+    "ran_at": "2026-12-17T00:51:21.935Z",
+    "answer": "I wasn't able to reach an answer. Try rephrasing the question.",
+    "pass": false,
     "expected": "Texas; Alaska; Michigan",
     "fell_back": true,
     "failed_steps": 0,
@@ -530,27 +530,27 @@
      "model_version": "gemini-3.5-flash-lite",
      "steps": 3,
      "llm_calls": 4,
-     "input_tokens": 7885,
-     "output_tokens": 892,
-     "seconds": 74.7
+     "input_tokens": 8894,
+     "output_tokens": 1030,
+     "seconds": 264.1
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Find states with the largest population in counties where under 50% of fixed tests met the 100/20 benchmark in Q2 2026",
-      "code": "SELECT \n    c.state,\n    COUNT(*) AS qualifying_counties,\n    SUM(c.population_2020) AS total_population_affected\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\nGROUP BY c.state\nORDER BY total_population_affected DESC\nLIMIT 10;",
+      "purpose": "Find the top states by population in counties where under 50% of fixed tests met 100/20 Mbps in Q2 2026",
+      "code": "SELECT \n    c.state,\n    COUNT(*) AS qualifying_counties,\n    SUM(c.population_2020) AS affected_population,\n    ROUND(SUM(c.population_2020) * 100.0 / (SELECT SUM(c2.population_2020) FROM counties c2 WHERE c2.state = c.state), 1) AS pct_of_state_pop\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\nGROUP BY c.state\nORDER BY affected_population DESC\nLIMIT 10;",
       "ok": true
      },
      {
       "lang": "sql",
-      "purpose": "Double check Texas counties in Q2 2026 below 100/20 benchmark and their populations",
-      "code": "SELECT \n    c.county_name,\n    c.population_2020,\n    cq.share_tests_100_20\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND c.state = 'TX'\n  AND cq.share_tests_100_20 < 0.5\nORDER BY c.population_2020 DESC;",
+      "purpose": "Inspect top qualifying counties in TX, AK, and MI",
+      "code": "SELECT \n    c.state,\n    c.county_name,\n    c.population_2020,\n    cq.tests,\n    cq.median_download_mbps,\n    cq.median_upload_mbps,\n    cq.share_tests_100_20\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\n  AND c.state IN ('TX', 'AK', 'MI')\nORDER BY c.population_2020 DESC\nLIMIT 15;",
       "ok": true
      },
      {
       "lang": "sql",
-      "purpose": "Check total population of states with qualifying counties in Q2 2026",
-      "code": "SELECT \n    c.state,\n    SUM(c.population_2020) AS total_pop_below_threshold,\n    COUNT(DISTINCT c.fips) as counties_below\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\nGROUP BY c.state\nORDER BY total_pop_below_threshold DESC\nLIMIT 5;",
+      "purpose": "Check if any counties are missing from county_quarterly for fixed in 2026Q2",
+      "code": "SELECT \n    COUNT(*) AS total_counties,\n    COUNT(cq.fips) AS reported_counties\nFROM counties c\nLEFT JOIN county_quarterly cq \n    ON c.fips = cq.fips \n   AND cq.quarter = '2026Q2' \n   AND cq.network = 'fixed';",
       "ok": true
      }
     ]
