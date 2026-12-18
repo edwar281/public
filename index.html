@@ -56,7 +56,8 @@
         <span class="q">&gt; Is mobile catching up with home broadband since 2019?</span><br>
         &nbsp;&nbsp;writing SQL over the speed-test tables ...<br>
         &nbsp;&nbsp;running Python in your browser ...<br>
-        &nbsp;&nbsp;charting mobile against home download speed ...
+        &nbsp;&nbsp;charting mobile against home download speed ...<br>
+        &nbsp;&nbsp;<a class="ok" href="ai-analyst/?example=mobile-vs-fixed">See the answer and its code &rarr;</a>
       </div>
       <div class="qs" id="qs" role="group" aria-label="Sample questions"></div>
       <div class="evals" data-evals>
@@ -158,17 +159,18 @@
 </footer>
 <script>
 (function () {
-  // Sample questions come from the AI analyst's own example list. The box shows the steps the agent takes, not an answer.
+  // Sample questions come from the AI analyst's own example list. The box shows the steps the agent takes,
+  // then links to the analyst page, which replays that example's saved run with its answer and code.
   var QS = [
-    ["Is mobile catching up with home broadband since 2019?", ["writing SQL over the speed-test tables ...", "running Python in your browser ...", "charting mobile against home download speed ..."]],
-    ["Is county income related to home broadband speed?", ["joining speeds to county household income ...", "fitting a trend line ...", "drawing a scatter plot and measuring the relationship ..."]],
-    ["What happened to home internet around Hurricane Helene?", ["filtering to Buncombe County, NC ...", "lining up quarters around late 2024 ...", "charting the change ..."]]
+    ["mobile-vs-fixed", "Is mobile catching up with home broadband since 2019?", ["writing SQL over the speed-test tables ...", "running Python in your browser ...", "charting mobile against home download speed ..."]],
+    ["income", "Is county income related to home broadband speed?", ["joining speeds to county household income ...", "fitting a trend line ...", "drawing a scatter plot and measuring the relationship ..."]],
+    ["helene", "What happened to home internet around Hurricane Helene?", ["filtering to Buncombe County, NC ...", "lining up quarters around late 2024 ...", "charting the change ..."]]
   ];
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var term = document.getElementById("term"), qs = document.getElementById("qs"), timer;
   QS.forEach(function (q, i) {
     var b = document.createElement("button");
-    b.type = "button"; b.textContent = q[0];
+    b.type = "button"; b.textContent = q[1];
     b.addEventListener("click", function () { run(i); });
     qs.appendChild(b);
   });
@@ -176,8 +178,8 @@
   function run(i) {
     clearTimeout(timer);
     [].forEach.call(qs.children, function (b, j) { b.classList.toggle("on", i === j); b.setAttribute("aria-pressed", i === j); });
-    var lines = ['<span class="q">&gt; ' + esc(QS[i][0]) + "</span>"], k = 0, steps = QS[i][1];
-    var done = '&nbsp;&nbsp;<span class="ok">Open the live analyst to see the answer and its code.</span>';
+    var lines = ['<span class="q">&gt; ' + esc(QS[i][1]) + "</span>"], k = 0, steps = QS[i][2];
+    var done = '&nbsp;&nbsp;<a class="ok" href="ai-analyst/?example=' + QS[i][0] + '">See the answer and its code &rarr;</a>';
     if (calm) { term.innerHTML = lines.concat(steps.map(function (s) { return "&nbsp;&nbsp;" + esc(s); }), done).join("<br>"); return; }
     (function tick() {
       if (k < steps.length) {
