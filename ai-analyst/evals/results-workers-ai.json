@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T15:58:44.681Z",
+ "updated": "2026-12-18T16:03:57.113Z",
  "runs": {
   "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
    "national-fixed-latest": {
@@ -798,6 +798,20 @@
       "ok": true
      }
     ]
+   }
+  },
+  "@cf/nvidia/nemotron-3-120b-a12b": {
+   "national-fixed-latest": {
+    "ran_at": "2026-12-18T16:03:40.176Z",
+    "error": "Workers AI returned an error."
+   },
+   "rural-fixed-latest": {
+    "ran_at": "2026-12-18T16:03:48.038Z",
+    "error": "Workers AI returned an error."
+   },
+   "national-mobile-latest": {
+    "ran_at": "2026-12-18T16:03:56.506Z",
+    "error": "Workers AI returned an error."
    }
   }
  }
