@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T08:57:31.192Z",
+ "updated": "2026-12-18T09:56:34.888Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -519,43 +519,88 @@
     ]
    },
    "states-left-behind": {
-    "ran_at": "2026-12-18T08:51:31.182Z",
-    "error": "Timed out."
-   },
-   "best-state-share": {
-    "ran_at": "2026-12-15T18:56:57.599Z",
-    "answer": "New Jersey led all states with at least 50,000 home broadband speed tests in Q2 2026, with 96.65% of its tests meeting or exceeding the FCC 100/20 Mbps benchmark across 436,662 total tests.\n\n* Connecticut followed closely in second place at 95.29% (167,530 tests).\n* Florida ranked third at 95.03% (1,269,558 tests).\n\nSpeed test shares reflect tests initiated by users rather than a random sample of all households.",
+    "ran_at": "2026-12-18T09:51:19.460Z",
+    "answer": "In Q2 2026, the three states with the largest populations living in counties where fewer than 50% of home broadband tests met the FCC 100/20 Mbps benchmark were **Texas** (307,126 people), **Alaska** (278,435 people), and **Michigan** (239,967 people).\n\n* **Texas**: 36 counties fell below the 50% threshold, led by rural and exurban counties including Washington County (35,805 residents, 48.3% meeting benchmark) and Fannin County (35,662 residents, 31.5%).\n* **Alaska**: 18 boroughs and census areas fell below the threshold, heavily driven by Matanuska-Susitna Borough (107,081 residents, 49.3%) and Kenai Peninsula Borough (58,799 residents, 37.8%), representing over a third of the state's total population.\n* **Michigan**: 13 counties fell below the threshold, primarily in northern Lower Michigan, led by Clare County (30,856 residents, 48.2%) and Charlevoix County (26,054 residents, 48.2%).\n\n*Caveat:* Speed test results reflect tests initiated by users on their existing service tiers rather than complete provider availability, and people are more likely to run tests when experiencing connectivity issues.",
     "pass": true,
-    "expected": "New Jersey",
-    "fell_back": true,
+    "expected": "Texas; Alaska; Michigan",
+    "fell_back": false,
     "failed_steps": 0,
     "trace": {
-     "model": "gemini-flash-lite-latest",
-     "model_version": "gemini-3.5-flash-lite",
-     "steps": 2,
-     "llm_calls": 3,
-     "input_tokens": 5187,
-     "output_tokens": 539,
-     "seconds": 16.2
+     "model": "gemini-flash-latest",
+     "model_version": "gemini-3.8-flash",
+     "steps": 4,
+     "llm_calls": 5,
+     "input_tokens": 12745,
+     "output_tokens": 2113,
+     "seconds": 92.1
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Find the state with the highest share of fixed tests meeting FCC 100/20 in Q2 2026 among states with >= 50k tests",
-      "code": "\nSELECT \n    c.state,\n    SUM(cq.tests) AS total_tests,\n    SUM(cq.tests * cq.share_tests_100_20) / SUM(cq.tests) AS weighted_share_100_20,\n    MEDIAN(cq.median_download_mbps) AS median_download\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2' \n  AND cq.network = 'fixed'\n  AND c.state IS NOT NULL\nGROUP BY c.state\nHAVING SUM(cq.tests) >= 50000\nORDER BY weighted_share_100_20 DESC\nLIMIT 10;\n",
+      "purpose": "Find the states with the highest total population in counties where fewer than 50% of fixed tests met the FCC 100/20 benchmark in Q2 2026.",
+      "code": "SELECT \n    c.state,\n    COUNT(*) AS qualifying_counties,\n    SUM(c.population_2020) AS affected_population,\n    ROUND(SUM(cq.tests), 0) AS total_tests\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\nGROUP BY c.state\nORDER BY affected_population DESC\nLIMIT 10;\n",
       "ok": true
      },
      {
       "lang": "sql",
-      "purpose": "Double check total fixed tests and share for NJ in Q2 2026",
-      "code": "\nSELECT \n    c.state,\n    SUM(cq.tests) AS total_tests,\n    ROUND(SUM(cq.tests * cq.share_tests_100_20) / SUM(cq.tests) * 100, 2) AS pct_100_20\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2' \n  AND cq.network = 'fixed'\n  AND c.state = 'NJ'\nGROUP BY c.state;\n",
+      "purpose": "Inspect the top counties by population in the leading three states.",
+      "code": "SELECT \n    c.state,\n    c.county_name,\n    c.population_2020,\n    cq.share_tests_100_20,\n    cq.median_download_mbps,\n    cq.median_upload_mbps,\n    cq.tests\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\n  AND c.state IN ('TX', 'AK', 'MI')\nORDER BY c.population_2020 DESC\nLIMIT 15;\n",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Check for counties with missing or null benchmark data in Q2 2026.",
+      "code": "SELECT \n    COUNT(*) AS total_counties,\n    COUNT(cq.fips) AS counties_with_fixed_data,\n    COUNT(CASE WHEN cq.share_tests_100_20 IS NULL THEN 1 END) AS null_share\nFROM counties c\nLEFT JOIN county_quarterly cq \n    ON c.fips = cq.fips \n    AND cq.quarter = '2026Q2' \n    AND cq.network = 'fixed';\n",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Check counties with null share_tests_100_20 in Q2 2026.",
+      "code": "SELECT c.state, c.county_name, c.population_2020, cq.tests, cq.share_tests_100_20\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2' \n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 IS NULL\nORDER BY c.population_2020 DESC\nLIMIT 10;\n",
+      "ok": true
+     }
+    ]
+   },
+   "best-state-share": {
+    "ran_at": "2026-12-18T09:53:51.788Z",
+    "answer": "**New Jersey** had the highest share of fixed broadband tests meeting the FCC 100/20 Mbps benchmark in Q2 2026, reaching **96.65%** across 436,662 tests.\n\n- **Connecticut** followed in second place with **95.29%** (167,530 tests), and **Florida** ranked third with **95.03%** (1,269,558 tests).\n- **Hawaii** (94.38%) and **Nevada** (94.35%) rounded out the top five states meeting the 50,000-test threshold, well above the national fixed average of 89.30%.\n\nThese figures represent test-weighted averages of tile-level measurements from active speed test takers, which can tilt toward users troubleshooting issues rather than universal household broadband availability.",
+    "pass": true,
+    "expected": "New Jersey",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "gemini-flash-latest",
+     "model_version": "gemini-3.8-flash",
+     "steps": 3,
+     "llm_calls": 4,
+     "input_tokens": 8756,
+     "output_tokens": 1657,
+     "seconds": 89.1
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Calculate test-weighted share of tests meeting FCC 100/20 by state for fixed broadband in Q2 2026",
+      "code": "SELECT \n    c.state,\n    SUM(cq.tests) AS total_tests,\n    ROUND(SUM(cq.share_tests_100_20 * cq.tests) / SUM(cq.tests) * 100, 2) AS pct_100_20\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2' \n  AND cq.network = 'fixed'\nGROUP BY c.state\nHAVING SUM(cq.tests) >= 50000\nORDER BY pct_100_20 DESC\nLIMIT 10;",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Check for any missing values or nuances in New Jersey fixed tests in Q2 2026",
+      "code": "SELECT \n    c.state,\n    COUNT(*) AS county_count,\n    COUNT(cq.share_tests_100_20) AS non_null_shares,\n    SUM(cq.tests) AS total_tests,\n    SUM(cq.share_tests_100_20 * cq.tests) / SUM(cq.tests) AS share_100_20,\n    SUM(CASE WHEN cq.share_tests_100_20 IS NULL THEN cq.tests ELSE 0 END) AS tests_with_null_share\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2' \n  AND cq.network = 'fixed'\n  AND c.state = 'NJ'\nGROUP BY c.state;",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Check national fixed share of 100/20 in Q2 2026",
+      "code": "SELECT \n    area_group,\n    tests,\n    share_tests_100_20 * 100 AS pct_100_20\nFROM area_quarterly\nWHERE quarter = '2026Q2' \n  AND network = 'fixed'\n  AND area_group = 'National';",
       "ok": true
      }
     ]
    },
    "colorado-share": {
-    "ran_at": "2026-12-15T18:58:14.042Z",
-    "answer": "In Q2 2026, 91.3% of home speed tests across all Colorado counties combined met the FCC 100/20 Mbps broadband benchmark, based on 354,748 tests across 64 counties.\n\n* Fixed broadband speeds continue to exceed the FCC standard in the vast majority of tested locations across the state.\n* The figure represents a test-weighted average across all participating Colorado counties.\n\nSpeeds reflect tests taken by users rather than every residential connection, as people are more likely to run tests when experiencing poor performance.",
+    "ran_at": "2026-12-18T09:56:21.143Z",
+    "answer": "Across all Colorado counties combined, 91.3% of home broadband speed tests met the FCC 100/20 Mbps benchmark in Q2 2026, based on 354,748 tests across 64 counties. \n\n* The figure is test-weighted by county to account for population and testing volume differences.\n* Tests measure active user connections at the moment of testing rather than all subscribed broadband lines.",
     "pass": true,
     "expected": "91.3%",
     "fell_back": true,
@@ -565,15 +610,15 @@
      "model_version": "gemini-3.5-flash-lite",
      "steps": 1,
      "llm_calls": 2,
-     "input_tokens": 2831,
-     "output_tokens": 293,
-     "seconds": 21.4
+     "input_tokens": 2832,
+     "output_tokens": 267,
+     "seconds": 13.7
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Calculate test-weighted share of home tests meeting 100/20 in Colorado for Q2 2026",
-      "code": "SELECT \n    sum(cq.share_tests_100_20 * cq.tests) / sum(cq.tests) as weighted_share_100_20,\n    sum(cq.tests) as total_tests,\n    count(DISTINCT cq.fips) as county_count\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE c.state = 'CO' \n  AND cq.quarter = '2026Q2' \n  AND cq.network = 'fixed';",
+      "purpose": "Calculate test-weighted share of tests meeting 100/20 in Colorado counties for Q2 2026",
+      "code": "SELECT \n    sum(cq.share_tests_100_20 * cq.tests) / sum(cq.tests) as weighted_share_100_20,\n    sum(cq.tests) as total_tests,\n    count(DISTINCT cq.fips) as counties_reporting\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE c.state = 'CO' \n  AND cq.quarter = '2026Q2' \n  AND cq.network = 'fixed';",
       "ok": true
      }
     ]
