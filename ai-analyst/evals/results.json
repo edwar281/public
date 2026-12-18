@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T17:51:25.236Z",
+ "updated": "2026-12-18T18:53:24.457Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -599,8 +599,8 @@
     ]
    },
    "colorado-share": {
-    "ran_at": "2026-12-18T17:51:08.651Z",
-    "answer": "Across all Colorado counties combined, 91.3% of home broadband speed tests met the FCC 100/20 benchmark in Q2 2026, based on 354,748 tests across 64 counties.\n\n* Test-weighted calculations ensure that more populous counties with higher test volumes correctly carry more weight in the state total.\n* These figures reflect actual Speedtest results from users running tests rather than advertised ISP speeds.",
+    "ran_at": "2026-12-18T18:51:42.782Z",
+    "answer": "In Q2 2026, 91.3% of home speed tests across all Colorado counties combined met the FCC 100/20 benchmark, based on 354,748 tests across 64 reporting counties.\n\n* Test-weighted pooling correctly accounts for test volume differences across counties rather than taking a simple county average.\n* Speedtest results reflect tests initiated by users, which can be influenced by connection issues or user behavior.",
     "pass": true,
     "expected": "91.3%",
     "fell_back": true,
@@ -610,15 +610,15 @@
      "model_version": "gemini-3.5-flash-lite",
      "steps": 1,
      "llm_calls": 2,
-     "input_tokens": 2830,
-     "output_tokens": 269,
-     "seconds": 16.6
+     "input_tokens": 2832,
+     "output_tokens": 271,
+     "seconds": 101.7
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Calculate test-weighted share of tests meeting 100/20 in Colorado counties for Q2 2026",
-      "code": "SELECT \n    sum(cq.share_tests_100_20 * cq.tests) / sum(cq.tests) as weighted_share_100_20,\n    sum(cq.tests) as total_tests,\n    count(DISTINCT cq.fips) as county_count\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE c.state = 'CO' \n  AND cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'",
+      "purpose": "Compute test-weighted share of tests meeting 100/20 in Colorado counties for Q2 2026",
+      "code": "SELECT \n    sum(cq.tests * cq.share_tests_100_20) / sum(cq.tests) AS weighted_share_100_20,\n    sum(cq.tests) AS total_tests,\n    count(DISTINCT cq.fips) AS counties_reporting\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE c.state = 'CO' \n  AND cq.network = 'fixed' \n  AND cq.quarter = '2026Q2';",
       "ok": true
      }
     ]
