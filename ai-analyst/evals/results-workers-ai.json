@@ -642,7 +642,7 @@
     "ran_at": "2026-12-18T15:56:36.406Z",
     "answer": "The Pearson correlation between median home latency and median home download speed in Q2 2026 is -0.25. \n* This suggests a moderate negative correlation between the two variables, indicating that counties with higher median download speeds tend to have lower median latency.\n* The correlation is not perfect, suggesting that other factors may also influence the relationship between latency and download speed.\n* The analysis is based on data from Q2 2026, and the correlation may vary across different time periods.",
     "pass": true,
-    "expected": "-0.248 and negative or inverse or -0. or −0.",
+    "expected": "-0.248 and negative or inverse or -0. or \u22120.",
     "fell_back": false,
     "failed_steps": 0,
     "trace": {
@@ -798,20 +798,6 @@
       "ok": true
      }
     ]
-   }
-  },
-  "@cf/nvidia/nemotron-3-120b-a12b": {
-   "national-fixed-latest": {
-    "ran_at": "2026-12-18T16:06:20.137Z",
-    "error": "Workers AI returned an error."
-   },
-   "rural-fixed-latest": {
-    "ran_at": "2026-12-18T16:06:25.677Z",
-    "error": "Workers AI returned an error."
-   },
-   "national-mobile-latest": {
-    "ran_at": "2026-12-18T16:06:31.064Z",
-    "error": "Workers AI returned an error."
    }
   }
  }
