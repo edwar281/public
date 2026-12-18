@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T02:51:32.156Z",
+ "updated": "2026-12-18T03:51:43.037Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -519,38 +519,44 @@
     ]
    },
    "states-left-behind": {
-    "ran_at": "2026-12-18T02:51:17.996Z",
-    "answer": "In Q2 2026, the three states with the most people living in counties where fewer than half of home speed tests met the FCC 100/20 benchmark were Texas (307,126 residents), Alaska (278,435 residents), and Michigan (239,967 residents).\n\n* Texas had 36 counties falling below the 50% benchmark threshold.\n* Alaska had 18 counties below the threshold, encompassing a large share of its total population.\n* Michigan had 13 counties falling below the threshold.\n\nPopulation counts are based on the 2020 Census data linked to each county.",
+    "ran_at": "2026-12-18T03:51:22.016Z",
+    "answer": "In Q2 2026, the three states with the largest population living in counties where fewer than half of home speed tests met the FCC 100/20 benchmark were Texas (307,126 people across 36 counties), Alaska (278,435 people across 18 counties), and Michigan (239,967 people across 13 counties).\n\n- Washington (231,358 people) and Mississippi (230,282 people) rounded out the top five.\n- In total, very few Americans lived in counties below this threshold in Q2 2026, as the vast majority of populated counties achieved higher speeds.\n- Population figures are based on the 2020 Census and reflect tests taken by users rather than every household.",
     "pass": true,
     "expected": "Texas; Alaska; Michigan",
     "fell_back": true,
-    "failed_steps": 0,
+    "failed_steps": 1,
     "trace": {
      "model": "gemini-flash-lite-latest",
      "model_version": "gemini-3.5-flash-lite",
-     "steps": 3,
-     "llm_calls": 4,
-     "input_tokens": 7134,
-     "output_tokens": 759,
-     "seconds": 14.1
+     "steps": 4,
+     "llm_calls": 5,
+     "input_tokens": 9969,
+     "output_tokens": 957,
+     "seconds": 21
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Find counties in Q2 2026 where fixed share_tests_100_20 is under 0.5, and aggregate population by state",
-      "code": "\nWITH q2_2026_counties AS (\n    SELECT \n        c.state,\n        c.fips,\n        c.county_name,\n        c.population_2020,\n        cq.share_tests_100_20\n    FROM county_quarterly cq\n    JOIN counties c ON cq.fips = c.fips\n    WHERE cq.quarter = '2026Q2'\n      AND cq.network = 'fixed'\n      AND cq.share_tests_100_20 < 0.5\n      AND c.population_2020 IS NOT NULL\n)\nSELECT \n    state,\n    SUM(population_2020) AS total_pop_below_half_benchmark,\n    COUNT(*) AS county_count\nFROM q2_2026_counties\nGROUP BY state\nORDER BY total_pop_below_half_benchmark DESC\nLIMIT 5;\n",
+      "purpose": "Find states with the most population living in counties where fewer than half of Q2 2026 fixed speed tests met the 100/20 benchmark",
+      "code": "\nWITH q2_2026_county AS (\n    SELECT \n        c.fips,\n        c.state,\n        c.county_name,\n        c.population_2020,\n        cq.share_tests_100_20\n    FROM counties c\n    JOIN county_quarterly cq ON c.fips = cq.fips\n    WHERE cq.quarter = '2026Q2' \n      AND cq.network = 'fixed'\n      AND c.population_2020 IS NOT NULL\n)\nSELECT \n    state,\n    SUM(population_2020) AS affected_population,\n    COUNT(fips) AS county_count,\n    SUM(population_2020) / (SELECT SUM(population_2020) FROM q2_2026_county) AS share_of_us_pop\nFROM q2_2026_county\nWHERE share_tests_100_20 < 0.50\nGROUP BY state\nORDER BY affected_population DESC\nLIMIT 10;\n",
       "ok": true
      },
      {
       "lang": "sql",
-      "purpose": "Double check Q2 2026 data availability and check if other quarters or fixed/mobile filter needs verification",
-      "code": "\nSELECT network, quarter, count(*) as cnt, count(distinct fips) as fips_cnt\nFROM county_quarterly\nWHERE quarter IN ('2025Q4', '2026Q1', '2026Q2')\nGROUP BY network, quarter\nORDER BY quarter DESC, network;\n",
+      "purpose": "Double check Q2 2026 data availability and totals for fixed tests",
+      "code": "\nSELECT \n    COUNT(DISTINCT fips) as counties_with_data,\n    SUM(population_2020) as total_pop\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2' AND cq.network = 'fixed';\n",
+      "ok": false
+     },
+     {
+      "lang": "sql",
+      "purpose": "Double check Q2 2026 data availability and totals for fixed tests",
+      "code": "\nSELECT \n    COUNT(DISTINCT cq.fips) as counties_with_data,\n    SUM(c.population_2020) as total_pop\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2' AND cq.network = 'fixed';\n",
       "ok": true
      },
      {
       "lang": "sql",
-      "purpose": "Check statewide population totals and the share of population living in these counties",
-      "code": "\nWITH q2_2026_counties AS (\n    SELECT \n        c.state,\n        c.fips,\n        c.population_2020,\n        cq.share_tests_100_20\n    FROM county_quarterly cq\n    JOIN counties c ON cq.fips = c.fips\n    WHERE cq.quarter = '2026Q2'\n      AND cq.network = 'fixed'\n      AND cq.share_tests_100_20 < 0.5\n      AND c.population_2020 IS NOT NULL\n)\nSELECT \n    state,\n    SUM(population_2020) AS pop_below\nFROM q2_2026_counties\nGROUP BY state\nORDER BY pop_below DESC\nLIMIT 3;\n",
+      "purpose": "Inspect the top states with affected population breakdown and totals",
+      "code": "\nWITH q2_2026_county AS (\n    SELECT \n        c.fips,\n        c.state,\n        c.population_2020,\n        cq.share_tests_100_20\n    FROM counties c\n    JOIN county_quarterly cq ON c.fips = cq.fips\n    WHERE cq.quarter = '2026Q2' \n      AND cq.network = 'fixed'\n      AND c.population_2020 IS NOT NULL\n)\nSELECT \n    state,\n    SUM(CASE WHEN share_tests_100_20 < 0.50 THEN population_2020 ELSE 0 END) AS affected_population,\n    SUM(population_2020) AS state_total_population\nFROM q2_2026_county\nGROUP BY state\nORDER BY affected_population DESC\nLIMIT 5;\n",
       "ok": true
      }
     ]
