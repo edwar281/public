@@ -1,4 +1,4 @@
-# Temporary: screenshots of the eval sections for a preview. Lives only on this branch.
+# Temporary: preview screenshots. Lives only on this branch.
 name: preview-shots
 on:
   push:
@@ -19,16 +19,31 @@ jobs:
           sleep 2
           cat > shots.mjs <<'JS'
           import { chromium } from "playwright";
+          import { writeFileSync } from "fs";
           const b = await chromium.launch();
           const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
           const base = "http://127.0.0.1:8000/";
-          const pages = [["1-home", "index.html"], ["2-projects", "projects.html"], ["3-work", "work.html"],
-            ["4-analyst", "ai-analyst/"], ["5-evals", "ai-analyst/evals/"]];
-          for (const [name, path] of pages) {
-            await p.goto(base + path, { waitUntil: "networkidle" }).catch(() => {});
-            await p.waitForTimeout(4000);
-            await p.screenshot({ path: `shots/${name}.png`, fullPage: true });
+          const ids = ["mobile-vs-fixed", "income", "helene"];
+          const log = [];
+          for (let i = 0; i < ids.length; i++) {
+            await p.goto(base + "index.html", { waitUntil: "networkidle" }).catch(() => {});
+            await p.locator("#qs button").nth(i).click();
+            await p.waitForTimeout(3500);
+            const link = p.locator("#term a.ok");
+            const href = await link.getAttribute("href");
+            const text = await link.textContent();
+            if (i === 0) await p.screenshot({ path: `shots/1-home.png`, fullPage: true });
+            await p.locator("section.tile.ai").screenshot({ path: `shots/home-box-${ids[i]}.png` });
+            await link.click();
+            await p.waitForURL("**/ai-analyst/?example=" + ids[i]);
+            const ok = await p.waitForSelector("#run .answer", { timeout: 30000 }).then(() => true, () => false);
+            await p.waitForTimeout(3000);
+            const q = await p.locator("#run h2.question").textContent().catch(() => "");
+            const pressed = await p.locator('.chip[aria-pressed="true"]').getAttribute("data-id").catch(() => "");
+            log.push(`${ids[i]}: link "${text}" -> ${href} | landed ${p.url()} | answer shown ${ok} | chip ${pressed} | question: ${q}`);
+            await p.screenshot({ path: `shots/analyst-${ids[i]}.png`, fullPage: true });
           }
+          writeFileSync("shots/checks.txt", log.join("\n") + "\n");
           await b.close();
           JS
           rm -rf shots && mkdir -p shots && node shots.mjs
