@@ -262,6 +262,8 @@ main.home { padding-block: 20px 48px; }
 .term { background: #132638; color: #cfe0ee; border-radius: 8px; padding: 12px 14px; font: 400 0.82rem/1.6 var(--f-mono); }
 .term .q { color: #f0b46a; }
 .term .ok { color: #8fd19e; }
+.term a.ok { text-decoration: underline; text-underline-offset: 3px; }
+.term a.ok:hover, .term a.ok:focus-visible { color: #b4e6bf; }
 .term .cur { display: inline-block; width: 8px; height: 1em; background: #cfe0ee; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 .qs { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -442,6 +442,13 @@ async function init() {
     if (!Object.keys(savedRuns).length) setStatus("The analyst is offline right now. Please check back soon.", true);
   }
   setBusy(false);
+  // A link such as ?example=helene (used by the home page) opens that example straight away.
+  const linked = BY_ID[new URLSearchParams(location.search).get("example")];
+  if (linked && (savedRuns[linked.id] || live)) {
+    const chip = document.querySelector(`.chip[data-id="${linked.id}"]`);
+    if (chip) chip.setAttribute("aria-pressed", "true");
+    ask({ presetId: linked.id });
+  }
 }
 
 $("#ask-form").addEventListener("submit", (ev) => {
