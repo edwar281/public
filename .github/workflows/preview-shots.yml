@@ -20,18 +20,18 @@ jobs:
           cat > shots.mjs <<'JS'
           import { chromium } from "playwright";
           const b = await chromium.launch();
-          const p = await b.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
+          const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
           const base = "http://127.0.0.1:8000/";
-          await p.goto(base + "index.html"); await p.waitForTimeout(3000);
-          await p.locator(".evals[data-evals]").screenshot({ path: "shots/1-home.png" });
-          await p.goto(base + "projects.html#ai-analyst"); await p.waitForTimeout(3000);
-          await p.locator("dl [data-evals]").screenshot({ path: "shots/2-projects.png" });
-          await p.goto(base + "ai-analyst/evals/"); await p.waitForSelector(".cards"); await p.waitForTimeout(1000);
-          await p.locator(".cards").screenshot({ path: "shots/3-evals-cards.png" });
-          await p.locator("#scorecard > section.block").first().screenshot({ path: "shots/4-evals-by-kind.png" });
+          const pages = [["1-home", "index.html"], ["2-projects", "projects.html"], ["3-work", "work.html"],
+            ["4-analyst", "ai-analyst/"], ["5-evals", "ai-analyst/evals/"]];
+          for (const [name, path] of pages) {
+            await p.goto(base + path, { waitUntil: "networkidle" }).catch(() => {});
+            await p.waitForTimeout(4000);
+            await p.screenshot({ path: `shots/${name}.png`, fullPage: true });
+          }
           await b.close();
           JS
-          mkdir -p shots && node shots.mjs
+          rm -rf shots && mkdir -p shots && node shots.mjs
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
