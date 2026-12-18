@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T16:51:45.942Z",
+ "updated": "2026-12-18T17:51:25.236Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -599,8 +599,8 @@
     ]
    },
    "colorado-share": {
-    "ran_at": "2026-12-18T16:51:16.113Z",
-    "answer": "In Q2 2026, **91.3%** of fixed broadband speed tests across Colorado counties met the FCC 100/20 benchmark, based on over 354,000 tests statewide.\n\n- Performance varied widely by area type, ranging from 95.2% in large metro counties down to 62.2% in rural counties.\n- Nonmetro towns averaged 73.6% meeting the benchmark.\n\n*Note: These figures reflect tests taken by Ookla users rather than every fixed broadband subscriber, as users tend to run tests when experiencing issues.*",
+    "ran_at": "2026-12-18T17:51:08.651Z",
+    "answer": "Across all Colorado counties combined, 91.3% of home broadband speed tests met the FCC 100/20 benchmark in Q2 2026, based on 354,748 tests across 64 counties.\n\n* Test-weighted calculations ensure that more populous counties with higher test volumes correctly carry more weight in the state total.\n* These figures reflect actual Speedtest results from users running tests rather than advertised ISP speeds.",
     "pass": true,
     "expected": "91.3%",
     "fell_back": true,
@@ -608,23 +608,17 @@
     "trace": {
      "model": "gemini-flash-lite-latest",
      "model_version": "gemini-3.5-flash-lite",
-     "steps": 2,
-     "llm_calls": 3,
-     "input_tokens": 4852,
-     "output_tokens": 717,
-     "seconds": 29.8
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2830,
+     "output_tokens": 269,
+     "seconds": 16.6
     },
     "steps": [
      {
       "lang": "sql",
-      "purpose": "Calculate the test-weighted share of fixed broadband tests meeting FCC 100/20 in Colorado for Q2 2026",
-      "code": "SELECT \n    SUM(cq.share_tests_100_20 * cq.tests) / SUM(cq.tests) AS co_share_100_20,\n    SUM(cq.tests) AS total_tests,\n    COUNT(DISTINCT cq.fips) AS counties_reporting\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE c.state = 'CO'\n  AND cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n",
-      "ok": true
-     },
-     {
-      "lang": "sql",
-      "purpose": "Check rural vs metro breakdown of FCC 100/20 share across Colorado counties in Q2 2026",
-      "code": "SELECT \n    c.area_group,\n    COUNT(DISTINCT c.fips) AS counties,\n    SUM(cq.tests) AS tests,\n    SUM(cq.share_tests_100_20 * cq.tests) / SUM(cq.tests) AS share_100_20\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE c.state = 'CO'\n  AND cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\nGROUP BY c.area_group\nORDER BY share_100_20 DESC",
+      "purpose": "Calculate test-weighted share of tests meeting 100/20 in Colorado counties for Q2 2026",
+      "code": "SELECT \n    sum(cq.share_tests_100_20 * cq.tests) / sum(cq.tests) as weighted_share_100_20,\n    sum(cq.tests) as total_tests,\n    count(DISTINCT cq.fips) as county_count\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE c.state = 'CO' \n  AND cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'",
       "ok": true
      }
     ]
