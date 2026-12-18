@@ -74,6 +74,7 @@ try {
       // A fresh page per question, so nothing carries over from the last one.
       const page = await browser.newPage();
       page.on("pageerror", (e) => console.log(`  [page error] ${e.message}`));
+      page.on("console", (m) => { if (m.type() === "warning" && m.text().startsWith("AI service:")) console.log(`  [${m.text().slice(0, 300)}]`); });
       if (arg("worker")) {
         await page.addInitScript((url) => { window.ANALYST_CONFIG = { workerUrl: url }; }, arg("worker"));
       }
