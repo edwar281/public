@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T09:56:34.888Z",
+ "updated": "2026-12-18T10:54:42.348Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -599,8 +599,8 @@
     ]
    },
    "colorado-share": {
-    "ran_at": "2026-12-18T09:56:21.143Z",
-    "answer": "Across all Colorado counties combined, 91.3% of home broadband speed tests met the FCC 100/20 Mbps benchmark in Q2 2026, based on 354,748 tests across 64 counties. \n\n* The figure is test-weighted by county to account for population and testing volume differences.\n* Tests measure active user connections at the moment of testing rather than all subscribed broadband lines.",
+    "ran_at": "2026-12-18T10:51:36.685Z",
+    "answer": "Across all Colorado counties combined, 91.3% of home speed tests met or exceeded the FCC 100/20 broadband benchmark in Q2 2026, based on 354,748 tests across 64 reporting counties.\n\n* Individual county results vary significantly, particularly between urban centers along the Front Range and more remote rural counties.\n* These figures reflect Ookla Speedtest results from users running tests rather than a census of all fixed broadband connections.",
     "pass": true,
     "expected": "91.3%",
     "fell_back": true,
@@ -610,15 +610,15 @@
      "model_version": "gemini-3.5-flash-lite",
      "steps": 1,
      "llm_calls": 2,
-     "input_tokens": 2832,
-     "output_tokens": 267,
-     "seconds": 13.7
+     "input_tokens": 2831,
+     "output_tokens": 275,
+     "seconds": 185.7
     },
     "steps": [
      {
       "lang": "sql",
       "purpose": "Calculate test-weighted share of tests meeting 100/20 in Colorado counties for Q2 2026",
-      "code": "SELECT \n    sum(cq.share_tests_100_20 * cq.tests) / sum(cq.tests) as weighted_share_100_20,\n    sum(cq.tests) as total_tests,\n    count(DISTINCT cq.fips) as counties_reporting\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE c.state = 'CO' \n  AND cq.quarter = '2026Q2' \n  AND cq.network = 'fixed';",
+      "code": "SELECT \n    sum(cq.share_tests_100_20 * cq.tests) / sum(cq.tests) as weighted_share_100_20,\n    sum(cq.tests) as total_tests,\n    count(DISTINCT cq.fips) as counties_reporting\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE c.state = 'CO' \n  AND cq.quarter = '2026Q2'\n  AND cq.network = 'fixed';",
       "ok": true
      }
     ]
