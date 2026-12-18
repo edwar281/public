@@ -204,8 +204,10 @@ jobs:
       - name: Ask the eval questions on Workers AI and grade them
         run: |
           sleep 20
-          node evals/run.mjs --models @cf/meta/llama-3.3-70b-instruct-fp8-fast --worker "${{ steps.deploy.outputs.url }}" \
-            --pause 5 --neurons 8000 --out evals/results-workers-ai.json
+          # Questions a model already answered are skipped. Keep this run's Neurons plus any already used today
+          # (the count resets at 00:00 UTC) under the free 10,000.
+          node evals/run.mjs --models @cf/meta/llama-3.3-70b-instruct-fp8-fast,@cf/nvidia/nemotron-3-120b-a12b \
+            --worker "${{ steps.deploy.outputs.url }}" --pause 5 --neurons 5000 --out evals/results-workers-ai.json
       - name: Commit the scores
         if: always()
         run: |

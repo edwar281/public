@@ -11,6 +11,8 @@
     { "match": "gemini-2.5-flash-lite", "input": 0.10, "output": 0.40 },
     { "match": "gemini-2.5-flash", "input": 0.30, "output": 2.50 },
     { "match": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "input": 0.293, "output": 2.253, "neurons_in": 26668, "neurons_out": 204805,
+      "source": "https://developers.cloudflare.com/workers-ai/platform/pricing/" },
+    { "match": "@cf/nvidia/nemotron-3-120b-a12b", "input": 0.50, "output": 1.50, "neurons_in": 45455, "neurons_out": 136364,
       "source": "https://developers.cloudflare.com/workers-ai/platform/pricing/" }
   ]
 }
