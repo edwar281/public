@@ -1,0 +1,33 @@
+# Temporary: screenshots of the eval sections for a preview. Lives only on this branch.
+name: preview-shots
+on:
+  push:
+    branches: [portfolio-preview-shots]
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          sleep 2
+          cat > shots.mjs <<'JS'
+          import { chromium } from "playwright";
+          const b = await chromium.launch();
+          const p = await b.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
+          const base = "http://127.0.0.1:8000/";
+          await p.goto(base + "index.html"); await p.waitForTimeout(3000);
+          await p.locator(".evals[data-evals]").screenshot({ path: "shots/1-home.png" });
+          await p.goto(base + "projects.html#ai-analyst"); await p.waitForTimeout(3000);
+          await p.locator("dl [data-evals]").screenshot({ path: "shots/2-projects.png" });
+          await p.goto(base + "ai-analyst/evals/"); await p.waitForSelector(".cards"); await p.waitForTimeout(1000);
+          await p.locator(".cards").screenshot({ path: "shots/3-evals-cards.png" });
+          await p.locator("#scorecard > section.block").first().screenshot({ path: "shots/4-evals-by-kind.png" });
+          await b.close();
+          JS
+          mkdir -p shots && node shots.mjs
+      - uses: actions/upload-artifact@v4
+        with: { name: shots, path: shots/ }
