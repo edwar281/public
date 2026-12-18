@@ -10,7 +10,12 @@ const el = (tag, cls, text) => {
 };
 const pct = (x) => (x === null ? "n/a" : `${Math.round(x * 100)}%`);
 const fixed = (x, d = 1) => (x === null ? "n/a" : x.toFixed(d));
-const LABELS = { "gemini-flash-latest": "Gemini Flash", "gemini-flash-lite-latest": "Gemini Flash-Lite" };
+const LABELS = {
+  "gemini-flash-lite-latest": "Gemini Flash-Lite",
+  "gemini-flash-latest": "Gemini Flash",
+  "@cf/meta/llama-3.3-70b-instruct-fp8-fast": "Llama 3.3 70B (Cloudflare Workers AI)",
+  "@cf/zai-org/glm-4.7-flash": "GLM-4.7-Flash (Cloudflare Workers AI)",
+};
 const label = (m) => LABELS[m] || m;
 
 async function load(name) {
@@ -21,7 +26,9 @@ async function load(name) {
 
 function card(s) {
   const c = el("article", "card");
-  c.append(el("h3", "", `${label(s.model)}${s.versions.length ? ` (${s.versions.join(", ")})` : ""}`));
+  // Workers AI reports the model id as its version, which the label already names.
+  const versions = s.versions.filter((v) => v !== s.model);
+  c.append(el("h3", "", `${label(s.model)}${versions.length ? ` (${versions.join(", ")})` : ""}`));
   c.append(el("div", "big", pct(s.accuracy)));
   c.append(el("p", "muted", `${s.passed} of ${s.answered} answered questions correct${s.skipped ? `, ${s.skipped} not counted yet` : ""}`));
   const stats = el("div", "stats");
@@ -133,7 +140,7 @@ async function main() {
     el("p", "muted small", "Open a result to read the answer and the SQL and Python behind it."),
     questionTable(results, questions, models, prices));
   root.append(all);
-  root.append(el("p", "muted small", `Prices from Google's Gemini API price list, checked ${prices.checked}. Results updated ${results.updated?.slice(0, 10) || "n/a"}.`));
+  root.append(el("p", "muted small", `Prices from Google's Gemini API and Cloudflare Workers AI price lists, checked ${prices.checked}. Results updated ${results.updated?.slice(0, 10) || "n/a"}.`));
 }
 
 main().catch((err) => {

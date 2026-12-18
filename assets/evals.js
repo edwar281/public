@@ -1,7 +1,12 @@
 // Fills in the Broadband Analyst eval scores from ai-analyst/evals/results.json, so they update after each run.
 // The page keeps the numbers written into its HTML if the results can't be read.
 const dir = new URL("../ai-analyst/evals/", import.meta.url);
-const LABELS = { "gemini-flash-lite-latest": "Gemini Flash-Lite", "gemini-flash-latest": "Gemini Flash" };
+const LABELS = {
+  "gemini-flash-lite-latest": "Gemini Flash-Lite",
+  "gemini-flash-latest": "Gemini Flash",
+  "@cf/meta/llama-3.3-70b-instruct-fp8-fast": "Llama 3.3 70B (Cloudflare Workers AI)",
+  "@cf/zai-org/glm-4.7-flash": "GLM-4.7-Flash (Cloudflare Workers AI)",
+};
 const label = (m) => LABELS[m] || m;
 const load = (name) => fetch(new URL(name, dir), { cache: "no-cache" }).then((r) => {
   if (!r.ok) throw new Error(`${name}: ${r.status}`);

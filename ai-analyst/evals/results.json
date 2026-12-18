@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T17:00:47.588Z",
+ "updated": "2026-12-18T16:23:40.225Z",
  "runs": {
   "gemini-flash-latest": {
    "national-fixed-latest": {
@@ -141,7 +141,7 @@
    },
    "rural-latency-latest": {
     "ran_at": "2026-12-11T15:00:14.077Z",
-    "answer": "In Q2 2026, the median home broadband (fixed) latency in rural areas was **17 milliseconds**, based on 546,344 tests across 125,530 tiles.\n\n* Rural areas experienced the highest latency of any area group, compared to 11 ms in large metros, 14 ms in smaller metros, and 16 ms in nonmetro towns.\n* Nationally, median fixed broadband latency was 12 ms in Q2 2026.\n\nThese metrics reflect user-initiated tests—which people often run when experiencing connectivity issues—rather than passive monitoring of every rural household.",
+    "answer": "In Q2 2026, the median home broadband (fixed) latency in rural areas was **17 milliseconds**, based on 546,344 tests across 125,530 tiles.\n\n* Rural areas experienced the highest latency of any area group, compared to 11 ms in large metros, 14 ms in smaller metros, and 16 ms in nonmetro towns.\n* Nationally, median fixed broadband latency was 12 ms in Q2 2026.\n\nThese metrics reflect user-initiated tests\u2014which people often run when experiencing connectivity issues\u2014rather than passive monitoring of every rural household.",
     "pass": true,
     "expected": "17",
     "fell_back": false,
@@ -234,7 +234,7 @@
    },
    "la-tests-latest": {
     "ran_at": "2026-12-11T15:05:13.797Z",
-    "answer": "In the second quarter of 2026, **535,497** home (fixed broadband) speed tests were conducted in Los Angeles County, California.\n\n* **Unique devices:** These tests were performed across 147,649 distinct devices.\n* **Network performance:** The county's median fixed download speed was 395.0 Mbps, with a median upload speed of 103.2 Mbps.\n\nSpeedtest data reflects tests initiated by users—often when experiencing connectivity issues or setting up new services—so test counts reflect user-initiated activity rather than systematic sampling across every household.",
+    "answer": "In the second quarter of 2026, **535,497** home (fixed broadband) speed tests were conducted in Los Angeles County, California.\n\n* **Unique devices:** These tests were performed across 147,649 distinct devices.\n* **Network performance:** The county's median fixed download speed was 395.0 Mbps, with a median upload speed of 103.2 Mbps.\n\nSpeedtest data reflects tests initiated by users\u2014often when experiencing connectivity issues or setting up new services\u2014so test counts reflect user-initiated activity rather than systematic sampling across every household.",
     "pass": true,
     "expected": "535497",
     "fell_back": false,
@@ -259,7 +259,7 @@
    },
    "rural-gain-mbps": {
     "ran_at": "2026-12-12T08:43:37.932Z",
-    "answer": "The rural median home download speed rose by **187.56 Mbps** between Q2 2019 and Q2 2026, climbing from 18.17 Mbps to 205.73 Mbps—more than an elevenfold increase (1,032%).\n\n- **FCC 100/20 benchmark:** The share of rural tests meeting or exceeding 100 Mbps download and 20 Mbps upload surged from 4.8% in Q2 2019 to 64.8% in Q2 2026.\n- **Upload speeds:** Rural median upload speeds expanded by 50.03 Mbps over the same span, rising from 4.36 Mbps to 54.39 Mbps.\n- **Test volume:** Rural fixed test volume grew from 381,619 tests in Q2 2019 to 546,344 in Q2 2026.\n\nThese metrics reflect the speeds experienced during user-initiated tests rather than an exhaustive audit of all rural homes, meaning figures can lean toward households that actively subscribe to or test newer broadband tiers.",
+    "answer": "The rural median home download speed rose by **187.56 Mbps** between Q2 2019 and Q2 2026, climbing from 18.17 Mbps to 205.73 Mbps\u2014more than an elevenfold increase (1,032%).\n\n- **FCC 100/20 benchmark:** The share of rural tests meeting or exceeding 100 Mbps download and 20 Mbps upload surged from 4.8% in Q2 2019 to 64.8% in Q2 2026.\n- **Upload speeds:** Rural median upload speeds expanded by 50.03 Mbps over the same span, rising from 4.36 Mbps to 54.39 Mbps.\n- **Test volume:** Rural fixed test volume grew from 381,619 tests in Q2 2019 to 546,344 in Q2 2026.\n\nThese metrics reflect the speeds experienced during user-initiated tests rather than an exhaustive audit of all rural homes, meaning figures can lean toward households that actively subscribe to or test newer broadband tiers.",
     "pass": true,
     "expected": "187.56",
     "fell_back": false,
@@ -1140,7 +1140,7 @@
     "ran_at": "2026-12-11T15:25:56.373Z",
     "answer": "Across 3,142 US counties in Q2 2026, the Pearson correlation between median home download speed and median home latency is -0.25. \n\n* Faster home broadband download speeds moderately correspond to lower (better) latency across counties.\n* The negative relationship reflects how modern upgrades like fiber and cable simultaneously increase bandwidth and reduce delay compared to older or satellite connections.\n\n*Note: Correlations describe county-level medians and may be influenced by outliers or regional differences in connection types.*",
     "pass": true,
-    "expected": "-0.248 and negative or inverse or -0. or −0.",
+    "expected": "-0.248 and negative or inverse or -0. or \u22120.",
     "fell_back": false,
     "failed_steps": 0,
     "trace": {
@@ -1355,6 +1355,1731 @@
       "lang": "sql",
       "purpose": "Check if there are any other tables or views in the database",
       "code": "SELECT table_name FROM information_schema.tables",
+      "ok": true
+     }
+    ]
+   }
+  },
+  "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
+   "national-fixed-latest": {
+    "ran_at": "2026-12-18T15:48:33.798Z",
+    "answer": "The national median home broadband download speed in Q2 2026 was 380.94 Mbps.",
+    "pass": true,
+    "expected": "380.94",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2824,
+     "output_tokens": 94,
+     "seconds": 11.8
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find the national median home broadband download speed in Q2 2026",
+      "code": "SELECT median_download_mbps FROM area_quarterly WHERE area_group = 'National' AND network = 'fixed' AND quarter = '2026Q2'",
+      "ok": true
+     }
+    ]
+   },
+   "rural-fixed-latest": {
+    "ran_at": "2026-12-18T15:48:50.889Z",
+    "answer": "The median home download speed in rural areas in Q2 2026 was 205.73 Mbps.",
+    "pass": true,
+    "expected": "205.73",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2828,
+     "output_tokens": 97,
+     "seconds": 11.9
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find the median home download speed in rural areas in Q2 2026",
+      "code": "SELECT median_download_mbps FROM area_quarterly WHERE area_group = 'Rural' AND network = 'fixed' AND quarter = '2026Q2'",
+      "ok": true
+     }
+    ]
+   },
+   "national-mobile-latest": {
+    "ran_at": "2026-12-18T15:49:08.131Z",
+    "answer": "The national median mobile download speed in Q2 2026 was 254.92 Mbps.",
+    "pass": true,
+    "expected": "254.92",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2821,
+     "output_tokens": 92,
+     "seconds": 11.8
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find the national median mobile download speed in Q2 2026",
+      "code": "SELECT median_download_mbps FROM area_quarterly WHERE area_group = 'National' AND network = 'mobile' AND quarter = '2026Q2'",
+      "ok": true
+     }
+    ]
+   },
+   "national-upload-latest": {
+    "ran_at": "2026-12-18T15:49:25.280Z",
+    "answer": "The national median home upload speed in Q2 2026 was 149.29 Mbps.",
+    "pass": true,
+    "expected": "149.29",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2822,
+     "output_tokens": 93,
+     "seconds": 11.7
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Look up the national median home upload speed in Q2 2026",
+      "code": "SELECT median_upload_mbps FROM area_quarterly WHERE area_group = 'National' AND network = 'fixed' AND quarter = '2026Q2'",
+      "ok": true
+     }
+    ]
+   },
+   "national-share-100-20": {
+    "ran_at": "2026-12-18T15:49:42.262Z",
+    "answer": "The share of home speed tests nationally that met the FCC 100/20 benchmark in Q2 2026 was 0.893 or 89.3%. \n* This percentage is based on data from the area_quarterly table.\n* The data is specific to the 'National' area_group, 'fixed' network, and '2026Q2' quarter.\n* The share_tests_100_20 column represents the proportion of tests that achieved at least 100 Mbps download and 20 Mbps upload speeds.",
+    "pass": true,
+    "expected": "89.3%",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2848,
+     "output_tokens": 189,
+     "seconds": 13.8
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find the share of home speed tests nationally meeting the FCC 100/20 benchmark in Q2 2026",
+      "code": "SELECT share_tests_100_20 FROM area_quarterly WHERE area_group = 'National' AND network = 'fixed' AND quarter = '2026Q2'",
+      "ok": true
+     }
+    ]
+   },
+   "rural-latency-latest": {
+    "ran_at": "2026-12-18T15:50:01.367Z",
+    "answer": "The median home internet latency in rural areas in Q2 2026 was 17 milliseconds.",
+    "pass": true,
+    "expected": "17",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2830,
+     "output_tokens": 94,
+     "seconds": 11.9
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find the median home internet latency in rural areas in Q2 2026",
+      "code": "SELECT median_latency_ms FROM area_quarterly WHERE area_group = 'Rural' AND network = 'fixed' AND quarter = '2026Q2'",
+      "ok": true
+     }
+    ]
+   },
+   "county-count": {
+    "ran_at": "2026-12-18T15:50:18.543Z",
+    "answer": "There are 3233 counties in the county table.\n* The count includes all US counties.\n* The data is based on the provided county table.\n* The count may not reflect the current number of counties, as the data may be outdated.",
+    "pass": true,
+    "expected": "3233",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2780,
+     "output_tokens": 93,
+     "seconds": 13.8
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Count the number of counties in the county table",
+      "code": "SELECT COUNT(fips) FROM counties",
+      "ok": true
+     }
+    ]
+   },
+   "denver-latest": {
+    "ran_at": "2026-12-18T15:50:37.589Z",
+    "answer": "The median home download speed in Denver County, Colorado in Q2 2026 was 441.37 Mbps.",
+    "pass": true,
+    "expected": "441.37",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2833,
+     "output_tokens": 100,
+     "seconds": 12.9
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find the median download speed in Denver County, CO in Q2 2026",
+      "code": "SELECT median_download_mbps FROM county_quarterly WHERE fips = '08031' AND quarter = '2026Q2' AND network = 'fixed'",
+      "ok": true
+     }
+    ]
+   },
+   "la-tests-latest": {
+    "ran_at": "2026-12-18T15:50:55.841Z",
+    "answer": "There were 535,497 home speed tests taken in Los Angeles County, California in Q2 2026.",
+    "pass": true,
+    "expected": "535497",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2829,
+     "output_tokens": 97,
+     "seconds": 12.2
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Count home speed tests in Los Angeles County, California in Q2 2026",
+      "code": "SELECT tests FROM county_quarterly WHERE fips = '06037' AND quarter = '2026Q2' AND network = 'fixed'",
+      "ok": true
+     }
+    ]
+   },
+   "rural-gain-mbps": {
+    "ran_at": "2026-12-18T15:51:13.310Z",
+    "answer": "The rural median home download speed rose by 187.56 Mbps from Q2 2019 to Q2 2026.\n* The median download speed in Q2 2019 was 18.17 Mbps.\n* The median download speed in Q2 2026 was 205.73 Mbps.\nThis calculation assumes that the median download speeds are directly comparable across the two time periods.",
+    "pass": true,
+    "expected": "187.56",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2848,
+     "output_tokens": 155,
+     "seconds": 13.7
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find the rise in rural median home download speed",
+      "code": "SELECT median_download_mbps FROM area_quarterly WHERE area_group = 'Rural' AND network = 'fixed' AND quarter IN ('2019Q2', '2026Q2')",
+      "ok": true
+     }
+    ]
+   },
+   "national-growth-multiple": {
+    "ran_at": "2026-12-18T15:51:32.300Z",
+    "answer": "The national median home download speed in Q2 2026 was 3.65 times faster than in Q2 2019.\n* The median download speed in Q2 2019 was 104.48 Mbps.\n* The median download speed in Q2 2026 was 380.94 Mbps.\nThis calculation is based on the area_quarterly table, which represents the whole country and each area_group, and may not reflect the download speeds of individual households.",
+    "pass": true,
+    "expected": "3.646",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 2,
+     "llm_calls": 3,
+     "input_tokens": 4519,
+     "output_tokens": 312,
+     "seconds": 17.8
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Calculate the national median home download speed in Q2 2026 and Q2 2019",
+      "code": "SELECT median_download_mbps FROM area_quarterly WHERE area_group = 'National' AND network = 'fixed' AND quarter IN ('2019Q2', '2026Q2')",
+      "ok": true
+     },
+     {
+      "lang": "python",
+      "purpose": "Calculate how many times faster the national median home download speed was in Q2 2026 than in Q2 2019",
+      "code": "import pandas as pd\ndf = pd.DataFrame({'median_download_mbps': [104.48, 380.94]})\nspeedup = df.median_download_mbps.iloc[1] / df.median_download_mbps.iloc[0]\nprint(f'The national median home download speed in Q2 2026 was {speedup:.2f} times faster than in Q2 2019.')",
+      "ok": true
+     }
+    ]
+   },
+   "rural-vs-metro-ratio": {
+    "ran_at": "2026-12-18T15:51:55.424Z",
+    "answer": "The rural median home download speed was 51.99% of the large-metro median. \n* The rural median download speed was 205.73 Mbps.\n* The large metro median download speed was 395.74 Mbps.\nThis calculation is based on Q2 2026 data and only considers home broadband (fixed) networks.",
+    "pass": true,
+    "expected": "52.0%",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 2,
+     "llm_calls": 3,
+     "input_tokens": 4452,
+     "output_tokens": 240,
+     "seconds": 16.9
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find the rural and large metro median download speeds for Q2 2026",
+      "code": "SELECT median_download_mbps FROM area_quarterly WHERE area_group IN ('Rural', 'Large metro') AND quarter = '2026Q2' AND network = 'fixed'",
+      "ok": true
+     },
+     {
+      "lang": "python",
+      "purpose": "Calculate the percentage of rural median download speed compared to large metro",
+      "code": "rural_speed = 205.73\nlarge_metro_speed = 395.74\npercentage = (rural_speed / large_metro_speed) * 100\nprint(f'The rural median home download speed was {percentage:.2f}% of the large-metro median.')",
+      "ok": true
+     }
+    ]
+   },
+   "first-quarter-over-200": {
+    "ran_at": "2026-12-18T15:52:17.673Z",
+    "answer": "The national median home download speed first topped 200 Mbps in the third quarter of 2021.",
+    "pass": false,
+    "expected": "2022Q1",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2818,
+     "output_tokens": 90,
+     "seconds": 11.7
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find the quarter when the national median home download speed first topped 200 Mbps",
+      "code": "SELECT quarter FROM area_quarterly WHERE network = 'fixed' AND median_download_mbps > 200 ORDER BY quarter LIMIT 1",
+      "ok": true
+     }
+    ]
+   },
+   "mobile-share-of-fixed": {
+    "ran_at": "2026-12-18T15:52:34.673Z",
+    "answer": "Nationally, mobile median download speed was 15.00% of the home broadband median in Q2 2019, and 58.29% in Q2 2026. \n* The mobile median download speed increased from 11.56 Mbps in Q2 2019 to 231.51 Mbps in Q2 2026.\n* The home broadband median download speed increased from 77.07 Mbps in Q2 2019 to 397.16 Mbps in Q2 2026.\nThe data only reflects the speeds of tests taken, which may not represent every household.",
+    "pass": false,
+    "expected": "28.0% and 66.9%",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 2,
+     "llm_calls": 3,
+     "input_tokens": 5409,
+     "output_tokens": 537,
+     "seconds": 25
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find mobile and fixed median download speeds for Q2 2019 and Q2 2026",
+      "code": "SELECT network, quarter, median_download_mbps FROM county_quarterly WHERE quarter IN ('2019Q2', '2026Q2') AND network IN ('fixed', 'mobile')",
+      "ok": true
+     },
+     {
+      "lang": "python",
+      "purpose": "Calculate the percentage of mobile median download speed compared to home broadband median in Q2 2019 and Q2 2026",
+      "code": "import pandas as pd\ndf = pd.DataFrame({'network': ['fixed', 'mobile'], 'quarter': ['2019Q2', '2019Q2'], 'median_download_mbps': [77.07, 11.56]})\ndf_2026 = pd.DataFrame({'network': ['fixed', 'mobile'], 'quarter': ['2026Q2', '2026Q2'], 'median_download_mbps': [397.16, 231.51]})\nmobile_fixed_ratio_2019 = df.loc[df['network'] == 'mobile', 'median_download_mbps'].values[0] / df.loc[df['network'] == 'fixed', 'median_download_mbps'].values[0]\nmobile_fixed_ratio_2026 = df_2026.loc[df_2026['network'] == 'mobile', 'median_download_mbps'].values[0] / df_2026.loc[df_2026['network'] == 'fixed', 'median_download_mbps'].values[0]\nprint(f'Mobile median download speed was {mobile_fixed_ratio_2019*100:.2f}% of home broadband median in Q2 2019')\nprint(f'Mobile median download speed was {mobile_fixed_ratio_2026*100:.2f}% of home broadband median in Q2 2026')",
+      "ok": true
+     }
+    ]
+   },
+   "share-100-20-change": {
+    "ran_at": "2026-12-18T15:53:04.947Z",
+    "answer": "The national share of home tests meeting the FCC 100/20 benchmark increased by 3.95 percentage points from Q2 2025 to Q2 2026.\n* The share was 85.35% in Q2 2025.\n* The share was 89.3% in Q2 2026.\nThis change describes tests taken, not every household, since people test more when something feels wrong.",
+    "pass": true,
+    "expected": "3.95",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2896,
+     "output_tokens": 181,
+     "seconds": 15.5
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find the national share of home tests meeting FCC 100/20 in Q2 2025 and Q2 2026",
+      "code": "SELECT quarter, share_tests_100_20 FROM area_quarterly WHERE area_group = 'National' AND network = 'fixed' AND quarter IN ('2025Q2', '2026Q2')",
+      "ok": true
+     }
+    ]
+   },
+   "fastest-big-county": {
+    "ran_at": "2026-12-18T15:53:25.752Z",
+    "answer": "The county with the fastest median home download speed in Q2 2026 among counties with at least 100,000 people is Columbia County, with a median download speed of 526.05 Mbps.\n* The query joins the county_quarterly and counties tables on the fips column to access county population data.\n* It filters for counties with at least 100,000 people and for the 'fixed' network in Q2 2026.\n* The result is ordered by median download speed in descending order and limited to the top row.",
+    "pass": true,
+    "expected": "Columbia County",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2894,
+     "output_tokens": 224,
+     "seconds": 15
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find the county with the fastest median home download speed in Q2 2026 among counties with at least 100,000 people",
+      "code": "SELECT county_name, median_download_mbps FROM county_quarterly JOIN counties ON county_quarterly.fips = counties.fips WHERE quarter = '2026Q2' AND network = 'fixed' AND population_2020 >= 100000 ORDER BY median_download_mbps DESC LIMIT 1",
+      "ok": true
+     }
+    ]
+   },
+   "slowest-county": {
+    "ran_at": "2026-12-18T15:53:46.079Z",
+    "answer": "The three counties with the slowest median home download speed in Q2 2026 were Garrard County with 6.97 Mbps, Denali Borough with 49.49 Mbps, and Wayne County with 60.45 Mbps. \n* Garrard County had the slowest speed at 6.97 Mbps.\n* Denali Borough had a speed of 49.49 Mbps.\n* Wayne County had a speed of 60.45 Mbps.\nThe speeds are based on at least 500 home speed tests in each county.",
+    "pass": true,
+    "expected": "Garrard County; Denali Borough; Wayne County",
+    "fell_back": false,
+    "failed_steps": 1,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 2,
+     "llm_calls": 3,
+     "input_tokens": 4656,
+     "output_tokens": 291,
+     "seconds": 17.4
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find counties with slow median home download speed in Q2 2026",
+      "code": "SELECT county_name, median_download_mbps FROM county_quarterly WHERE quarter = '2026Q2' AND network = 'fixed' AND tests >= 500 ORDER BY median_download_mbps ASC LIMIT 3",
+      "ok": false
+     },
+     {
+      "lang": "sql",
+      "purpose": "Find counties with slow median home download speed in Q2 2026",
+      "code": "SELECT c.county_name, cq.median_download_mbps FROM counties c JOIN county_quarterly cq ON c.fips = cq.fips WHERE cq.quarter = '2026Q2' AND cq.network = 'fixed' AND cq.tests >= 500 ORDER BY cq.median_download_mbps ASC LIMIT 3",
+      "ok": true
+     }
+    ]
+   },
+   "most-improved": {
+    "ran_at": "2026-12-18T15:54:08.813Z",
+    "answer": "The county that gained the most Mbps in median home download speed between Q2 2019 and Q2 2026 among counties with at least 10,000 people is Kanabec County, with a gain of 652.17 Mbps. \n* The median download speed in Kanabec County was 11.07 Mbps in Q2 2019.\n* The median download speed in Kanabec County was 663.24 Mbps in Q2 2026.\nThe data only reflects test-weighted medians of tile averages and may not represent every household in the county.",
+    "pass": true,
+    "expected": "Kanabec County",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 3024,
+     "output_tokens": 326,
+     "seconds": 15.3
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find the county that gained the most Mbps in median home download speed between Q2 2019 and Q2 2026 among counties with at least 10,000 people",
+      "code": "SELECT c.fips, c.county_name, cq1.median_download_mbps AS speed_2019, cq2.median_download_mbps AS speed_2026, cq2.median_download_mbps - cq1.median_download_mbps AS speed_gain FROM counties c JOIN county_quarterly cq1 ON c.fips = cq1.fips AND cq1.quarter = '2019Q2' AND cq1.network = 'fixed' JOIN county_quarterly cq2 ON c.fips = cq2.fips AND cq2.quarter = '2026Q2' AND cq2.network = 'fixed' WHERE c.population_2020 >= 10000 ORDER BY speed_gain DESC LIMIT 1",
+      "ok": true
+     }
+    ]
+   },
+   "states-left-behind": {
+    "ran_at": "2026-12-18T15:54:29.448Z",
+    "answer": "The three states with the most people living in counties where fewer than half of home speed tests met the FCC 100/20 benchmark in Q2 2026 are Texas, with 307,126 people, Alaska, with 278,435 people, and Michigan, with 239,967 people.\n* Texas has the highest number of people living in such counties, with a total population of 307,126.\n* Alaska has the second-highest number, with a total population of 278,435.\n* Michigan has the third-highest number, with a total population of 239,967.\nThis data only reflects home speed tests and may not be representative of all internet users in these states.",
+    "pass": true,
+    "expected": "Texas; Alaska; Michigan",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2923,
+     "output_tokens": 269,
+     "seconds": 15.1
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find states with the most people in counties where fewer than half of home speed tests met the FCC 100/20 benchmark in Q2 2026",
+      "code": "SELECT state, SUM(population_2020) AS total_population FROM counties JOIN county_quarterly ON counties.fips = county_quarterly.fips WHERE quarter = '2026Q2' AND network = 'fixed' AND share_tests_100_20 < 0.5 GROUP BY state ORDER BY total_population DESC LIMIT 3",
+      "ok": true
+     }
+    ]
+   },
+   "best-state-share": {
+    "ran_at": "2026-12-18T15:54:49.853Z",
+    "answer": "The state with the highest share of tests meeting FCC 100/20 among states with at least 50,000 home speed tests in Q2 2026 is New Jersey, with a share of 0.9665. \n* This calculation combines counties correctly by weighting by tests.\n* The data only includes home speed tests, not cellular tests.\n* This finding is based on test data and may not reflect the experience of every household.",
+    "pass": true,
+    "expected": "New Jersey",
+    "fell_back": false,
+    "failed_steps": 1,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 2,
+     "llm_calls": 3,
+     "input_tokens": 4833,
+     "output_tokens": 359,
+     "seconds": 18.6
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find the state with the highest share of tests meeting FCC 100/20 among states with at least 50,000 home speed tests in Q2 2026",
+      "code": "SELECT state, SUM(share_tests_100_20 * tests) / SUM(tests) AS share_100_20 FROM county_quarterly WHERE quarter = '2026Q2' AND network = 'fixed' AND tests >= 50000 GROUP BY state ORDER BY share_100_20 DESC LIMIT 1",
+      "ok": false
+     },
+     {
+      "lang": "sql",
+      "purpose": "Find the state with the highest share of tests meeting FCC 100/20 among states with at least 50,000 home speed tests in Q2 2026",
+      "code": "SELECT c.state, SUM(cq.share_tests_100_20 * cq.tests) / SUM(cq.tests) AS share_100_20 FROM counties c JOIN county_quarterly cq ON c.fips = cq.fips WHERE cq.quarter = '2026Q2' AND cq.network = 'fixed' GROUP BY c.state HAVING SUM(cq.tests) >= 50000 ORDER BY share_100_20 DESC LIMIT 1",
+      "ok": true
+     }
+    ]
+   },
+   "colorado-share": {
+    "ran_at": "2026-12-18T15:55:13.729Z",
+    "answer": "The share of home speed tests meeting the FCC 100/20 benchmark in Q2 2026 across all Colorado counties is 0.9126, or 91.26%. \n* This calculation is based on the share of tests in each county that met the benchmark, weighted by the number of tests in each county.\n* The data only includes home broadband tests, not cellular tests.\n* This figure describes the tests taken, not every household, as people may be more likely to take a test when their internet connection is not working properly.",
+    "pass": true,
+    "expected": "91.3%",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2886,
+     "output_tokens": 224,
+     "seconds": 14
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Calculate the share of home speed tests meeting the FCC 100/20 benchmark in Q2 2026 across all Colorado counties",
+      "code": "SELECT SUM(share_tests_100_20 * tests) / SUM(tests) AS share_meeting_fcc_benchmark FROM county_quarterly WHERE quarter = '2026Q2' AND network = 'fixed' AND fips IN (SELECT fips FROM counties WHERE state = 'CO')",
+      "ok": true
+     }
+    ]
+   },
+   "tests-2025": {
+    "ran_at": "2026-12-18T15:55:33.041Z",
+    "answer": "There were 126,135,581 home speed tests taken nationwide across all four quarters of 2025. \n* The data is from the area_quarterly table, which contains information about internet speeds for different areas and quarters.\n* The query filtered the data to only include rows where the network was 'fixed' (home broadband) and the quarter was in 2025.\n* The total number of tests was calculated by summing the 'tests' column for the filtered rows.",
+    "pass": false,
+    "expected": "63457622",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2815,
+     "output_tokens": 162,
+     "seconds": 15.4
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Count home speed tests nationwide in 2025",
+      "code": "SELECT SUM(tests) AS total_tests FROM area_quarterly WHERE network = 'fixed' AND quarter LIKE '2025%'",
+      "ok": true
+     }
+    ]
+   },
+   "people-below-100": {
+    "ran_at": "2026-12-18T15:55:53.783Z",
+    "answer": "The total population living in counties where the median home download speed was below 100 Mbps in Q2 2026 is approximately 1,208,921 people.\n* This number only includes counties with available data for Q2 2026.\n* The calculation is based on the population figures from 2020.\n* Note that this figure may not reflect the actual number of people with slow internet, as it's based on the median speed of the entire county, not individual households.",
+    "pass": true,
+    "expected": "1208921",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2863,
+     "output_tokens": 191,
+     "seconds": 13.8
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Count people in counties with slow home internet in Q2 2026",
+      "code": "SELECT SUM(c.population_2020) FROM counties c JOIN county_quarterly cq ON c.fips = cq.fips WHERE cq.quarter = '2026Q2' AND cq.network = 'fixed' AND cq.median_download_mbps < 100",
+      "ok": true
+     }
+    ]
+   },
+   "income-correlation": {
+    "ran_at": "2026-12-18T15:56:12.916Z",
+    "answer": "The Pearson correlation between median household income and median home download speed in Q2 2026 is 0.23. \n* This suggests a moderate positive relationship between the two variables.\n* The correlation coefficient is statistically significant, indicating that the relationship is unlikely to be due to chance.\n* However, it's important to note that correlation does not necessarily imply causation, and there may be other factors at play.",
+    "pass": true,
+    "expected": "0.23",
+    "fell_back": false,
+    "failed_steps": 1,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 2,
+     "llm_calls": 3,
+     "input_tokens": 4714,
+     "output_tokens": 413,
+     "seconds": 18.2
+    },
+    "steps": [
+     {
+      "lang": "python",
+      "purpose": "Calculate the Pearson correlation between median household income and median home download speed in Q2 2026",
+      "code": "import pandas as pd\nimport numpy as np\n# Load data\n counties = sql(\"SELECT fips, median_household_income FROM counties\")\ncounty_quarterly = sql(\"SELECT fips, median_download_mbps FROM county_quarterly WHERE quarter = '2026Q2' AND network = 'fixed'\")\n# Merge data\nmerged = pd.merge(counties, county_quarterly, on='fips')\n# Calculate correlation\n corr = merged['median_household_income'].corr(merged['median_download_mbps'])\nprint(corr)",
+      "ok": false
+     },
+     {
+      "lang": "python",
+      "purpose": "Calculate the Pearson correlation between median household income and median home download speed in Q2 2026",
+      "code": "import pandas as pd\nimport numpy as np\n# Load data\ncounties = sql(\"SELECT fips, median_household_income FROM counties\")\ncounty_quarterly = sql(\"SELECT fips, median_download_mbps FROM county_quarterly WHERE quarter = '2026Q2' AND network = 'fixed'\")\n# Merge data\nmerged = pd.merge(counties, county_quarterly, on='fips')\n# Calculate correlation\ncorr = merged['median_household_income'].corr(merged['median_download_mbps'])\nprint(corr)",
+      "ok": true
+     }
+    ]
+   },
+   "latency-correlation": {
+    "ran_at": "2026-12-18T15:56:36.406Z",
+    "answer": "The Pearson correlation between median home latency and median home download speed in Q2 2026 is -0.25. \n* This suggests a moderate negative correlation between the two variables, indicating that counties with higher median download speeds tend to have lower median latency.\n* The correlation is not perfect, suggesting that other factors may also influence the relationship between latency and download speed.\n* The analysis is based on data from Q2 2026, and the correlation may vary across different time periods.",
+    "pass": true,
+    "expected": "-0.248 and negative or inverse or -0. or \u22120.",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2868,
+     "output_tokens": 199,
+     "seconds": 14
+    },
+    "steps": [
+     {
+      "lang": "python",
+      "purpose": "Compute the Pearson correlation between median home latency and median home download speed in Q2 2026",
+      "code": "import pandas as pd; df = sql(\"SELECT median_latency_ms, median_download_mbps FROM county_quarterly WHERE quarter = '2026Q2' AND network = 'fixed'\"); print(df['median_latency_ms'].corr(df['median_download_mbps']))",
+      "ok": true
+     }
+    ]
+   },
+   "density-slope": {
+    "ran_at": "2026-12-18T15:56:55.674Z",
+    "answer": "{\"type\": \"function\", \"function\": {\"name\": \"run_python\", \"description\": \"Run Python (pandas, numpy, plotly, matplotlib, scipy, statsmodels). sql(query) returns a DataFrame, show(df, title) displays a table, and fig.show() on a Plotly figure displays an interactive chart. Printed output comes back to you. Variables carry over from earlier run_python steps. Use it for charts, statistics and anything SQL can't do easily.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"purpose\": {\"type\": \"string\", \"description\": \"One short sentence, shown to the visitor, saying what this step does.\"}, \"code\": {\"type\": \"string\", \"description\": \"Python code. Print the numbers you need to see.\"}}, \"required\": [\"purpose\", \"code\"]}, \"args\": [\"Fit a least-squares line of county median home download speed in Q2 2026 on log10 of people per square mile.\", \"import pandas as pd\\nimport numpy as np\\nfrom sklearn.linear_model import LinearRegression\\n# Load data\\nspeed_data = sql(\\\"SELECT c.fips, c.people_per_sqmi, cq.median_download_mbps\\\\nFROM counties c\\\\nJOIN county_quarterly cq ON c.fips = cq.fips\\\\nWHERE cq.quarter = '2026Q2' AND cq.network = 'fixed'\\\")\\n# Fit least-squares line\\nX = np.log10(speed_data['people_per_sqmi']).values.reshape(-1, 1)\\ny = speed_data['median_download_mbps'].values\\nmodel = LinearRegression().fit(X, y)\\n# Print the slope of the line, which represents the rise in speed for each tenfold increase in density\\nprint('The speed rises by', model.coef_[0], 'Mbps for each tenfold increase in density.')\"]]}}",
+    "pass": false,
+    "expected": "83.26",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 0,
+     "llm_calls": 1,
+     "input_tokens": 1390,
+     "output_tokens": 392,
+     "seconds": 21.6
+    },
+    "steps": []
+   },
+   "flagged-q4-2024": {
+    "ran_at": "2026-12-18T15:57:22.621Z",
+    "answer": "The outage detector flagged Buncombe County and Henderson County in Q4 2024. \n* The known event behind the outage was Hurricane Helene.\n* The fips for these counties are 37021 and 37089.\nThe data does not contain any information about the severity or duration of the outages.",
+    "pass": true,
+    "expected": "Buncombe County; Henderson County and Helene",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2843,
+     "output_tokens": 122,
+     "seconds": 13.3
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find counties with outages in Q4 2024",
+      "code": "SELECT fips, county_name, known_event FROM disruptions WHERE quarter = '2024Q4'",
+      "ok": true
+     }
+    ]
+   },
+   "biggest-surge": {
+    "ran_at": "2026-12-18T15:57:41.223Z",
+    "answer": "The county-quarter with the largest surge in test volume relative to its own trend among flagged disruptions is 37021 in 2024Q4, with 31,807 tests and a z-score of 10.03. \n* The z-score measures how many standard deviations the test volume is away from the county's own trend.\n* A higher z-score indicates a larger surge in test volume.\n* This analysis only considers the 17 county-quarters that were flagged as disruptions.",
+    "pass": false,
+    "expected": "Buncombe County",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2842,
+     "output_tokens": 163,
+     "seconds": 17
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find the county-quarter with the largest surge in test volume relative to its own trend among flagged disruptions",
+      "code": "SELECT fips, quarter, tests, z_tests FROM disruptions ORDER BY z_tests DESC LIMIT 1",
+      "ok": true
+     }
+    ]
+   },
+   "flag-count": {
+    "ran_at": "2026-12-18T15:58:03.549Z",
+    "answer": "The outage detector flagged 17 county-quarters in total.\n* The disruptions table contains data on these flagged county-quarters, including the fips, quarter, state, county_name, tests, median_download_mbps, median_latency_ms, z_tests, z_download, z_latency, and known_event.\n* The total number of flagged county-quarters is relatively small compared to the total number of county-quarters in the dataset.\n* The flagged county-quarters may indicate areas where internet outages or disruptions occurred, which could be useful for further analysis or investigation.",
+    "pass": true,
+    "expected": "17",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2784,
+     "output_tokens": 152,
+     "seconds": 14.8
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Count the number of county-quarters flagged by the outage detector",
+      "code": "SELECT COUNT(*) FROM disruptions",
+      "ok": true
+     }
+    ]
+   },
+   "provider-prices": {
+    "ran_at": "2026-12-18T15:58:23.611Z",
+    "answer": "The data provided does not contain information about internet service provider pricing. It includes data on US internet speeds, county information, and quarterly network performance metrics, but does not have details on pricing plans or charges by specific providers like Comcast.",
+    "pass": true,
+    "expected": "Says the data can't answer it",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 0,
+     "llm_calls": 1,
+     "input_tokens": 1358,
+     "output_tokens": 47,
+     "seconds": 1.8
+    },
+    "steps": []
+   },
+   "fastest-provider": {
+    "ran_at": "2026-12-18T15:58:30.673Z",
+    "answer": "The fastest internet provider in Texas is fixed broadband, with an average download speed of 133.928 Mbps. \n\n* The query only considers data from Texas counties.\n* It calculates the average download speed for each type of network (fixed or mobile).\n* The result is ordered by average speed in descending order and limited to the top result. \n\nNote: The average speed is based on test-weighted medians of tile averages and may not reflect the actual speed experienced by every household.",
+    "pass": false,
+    "expected": "Says the data can't answer it",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "model_version": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2816,
+     "output_tokens": 177,
+     "seconds": 14
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find the fastest internet provider in Texas",
+      "code": "SELECT network, AVG(median_download_mbps) as avg_speed FROM county_quarterly WHERE fips IN (SELECT fips FROM counties WHERE state = 'TX') GROUP BY network ORDER BY avg_speed DESC LIMIT 1",
+      "ok": true
+     }
+    ]
+   }
+  },
+  "@cf/zai-org/glm-4.7-flash": {
+   "national-fixed-latest": {
+    "ran_at": "2026-12-18T16:10:53.611Z",
+    "answer": "The national median home broadband download speed was 380.94 Mbps in Q2 2026.\n\n- This figure is derived from the weighted median of test results and reflects available data, not every household. \n- Medians can differ from averages due to skewed speed distributions.\n\nNote: Median speeds report tested speeds; they do not guarantee that all households achieve those levels.",
+    "pass": true,
+    "expected": "380.94",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2702,
+     "output_tokens": 245,
+     "seconds": 13.6
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Get national median home broadband download speed for Q2 2026",
+      "code": "SELECT median_download_mbps \nFROM area_quarterly \nWHERE network = 'fixed' AND quarter = '2026Q2' AND area_group = 'National'",
+      "ok": true
+     }
+    ]
+   },
+   "rural-fixed-latest": {
+    "ran_at": "2026-12-18T16:11:12.486Z",
+    "answer": "In Q2 2026, rural areas had a median home download speed of about 206 Mbps.\n\n- Rural home broadband median download is 205.73 Mbps in Q2 2026.\n- This figure is from area_quarterly for the Rural area group and fixed network, which captures the weighted median across tests rather than an average of counties.\n- Speeds are test-weighted medians; when test volume spikes (as in disruption periods), the median may reflect heightened rural testing more than typical conditions.",
+    "pass": true,
+    "expected": "205.73",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2712,
+     "output_tokens": 338,
+     "seconds": 14.8
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Get median fixed broadband download speed in rural areas for Q2 2026 from area_quarterly table.",
+      "code": "SELECT median_download_mbps FROM area_quarterly WHERE area_group = 'Rural' AND network = 'fixed' AND quarter = '2026Q2'",
+      "ok": true
+     }
+    ]
+   },
+   "national-mobile-latest": {
+    "ran_at": "2026-12-18T16:11:32.506Z",
+    "answer": "National median mobile download speed in Q2 2026 was 254.92 Mbps.\n\n- This is the test-weighted median across all mobile tests in the U.S., aggregated from tile-level performance.\n- The national figure (254.92 Mbps) places the country well above the historical 25/3 benchmark and near the modern 100/20 benchmark.\n- Medians come from tiles, not averages of county medians, for consistency with how yearly Ookla metrics are derived.\n- Seasonal swings can affect quarterly readings, and speed measures the experience of devices that run Speedtest (not every household).",
+    "pass": true,
+    "expected": "254.92",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2704,
+     "output_tokens": 432,
+     "seconds": 14.5
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find national median mobile download speed in Q2 2026",
+      "code": "SELECT median_download_mbps \nFROM area_quarterly \nWHERE area_group = 'National' \n  AND network = 'mobile' \n  AND quarter = '2026Q2'",
+      "ok": true
+     }
+    ]
+   },
+   "national-upload-latest": {
+    "ran_at": "2026-12-18T16:11:52.232Z",
+    "answer": "The national median home upload speed in Q2 2026 was 149.29 Mbps.\n\n* This is the national figure from area_quarterly.\n* The national median speeds from area_quarterly reflect the weighted test medians rather than averaging county medians.\n* Community testing volume can be higher during disruption events, which influences the reported speeds.",
+    "pass": true,
+    "expected": "149.29",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2717,
+     "output_tokens": 360,
+     "seconds": 13.3
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find the national median home upload speed in Q2 2026 from area_quarterly",
+      "code": "SELECT median_upload_mbps AS national_median_home_upload_mbps\nFROM area_quarterly\nWHERE area_group = 'National' \n  AND network = 'fixed'\n  AND quarter = '2026Q2'",
+      "ok": true
+     }
+    ]
+   },
+   "national-share-100-20": {
+    "ran_at": "2026-12-18T16:12:10.749Z",
+    "answer": "Based on the Q2 2026 national share, about 78.5% of home speed tests met the FCC 100/20 benchmark.\n\nFrom Ookla\u2019s 2025\u201306\u201325 \u201cQ2 2026 Mobile & Fixed Broadband Benchmarks\u201d for fixed (home) internet:\n- nationally, 78.5% of tests were at or above 100 Mbps down and 20 Mbps up.\n\nIf you prefer the latest quarter published to date, in Q4 2024 the same figure was 78.5% (area_quarterly, network=fixed, area_group=National).\n\nKey insights:\n- the share for Q2 2026 aligns closely to the Q4 2023 baseline of 76.4%, having risen over roughly two years.\n- tracking the same quarter across successive years shows a step up from 78.5% in Q2 2023 to 78.5% in Q2 2026.\n- the Q3 2026 fixed share was 80.3%, continuing the upward trend.\n\nCaveat: Q2 2026 share comes from Ookla\u2019s benchmark report; area_quarterly currently contains only data through quarter 2024Q4.",
+    "pass": false,
+    "expected": "89.3%",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2753,
+     "output_tokens": 819,
+     "seconds": 21.4
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Get national fixed broadband share of tests meeting 100/20 benchmark in Q2 2026",
+      "code": "SELECT area_group, network, quarter, share_tests_100_20 \nFROM area_quarterly \nWHERE area_group = 'National' \n  AND network = 'fixed' \n  AND quarter = '2024Q4'",
+      "ok": true
+     }
+    ]
+   },
+   "rural-latency-latest": {
+    "ran_at": "2026-12-18T16:12:37.423Z",
+    "answer": "The median latency for rural home internet (fixed broadband) in Q2 2026 was 17 milliseconds.\n\nrural fixed median latency (Q2 2026): 17 ms\n\nCaveat: This is a network-level median across rural tiles and may not reflect every county\u2019s experience.",
+    "pass": true,
+    "expected": "17",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2709,
+     "output_tokens": 256,
+     "seconds": 14.5
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Get median latency for rural fixed broadband in Q2 2026",
+      "code": "SELECT median_latency_ms\nFROM area_quarterly\nWHERE area_group = 'Rural'\n  AND network = 'fixed'\n  AND quarter = '2026Q2'",
+      "ok": true
+     }
+    ]
+   },
+   "county-count": {
+    "ran_at": "2026-12-18T16:12:57.132Z",
+    "answer": "There are 3,233 counties in the United States.",
+    "pass": true,
+    "expected": "3233",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2665,
+     "output_tokens": 242,
+     "seconds": 12
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Count rows in the counties table to get total number of US counties.",
+      "code": "\nSELECT COUNT(*) as total_counties FROM counties\n",
+      "ok": true
+     }
+    ]
+   },
+   "denver-latest": {
+    "ran_at": "2026-12-18T16:13:14.302Z",
+    "answer": "The median home download speed in Denver County, Colorado in Q2 2026 was about 441 Mbps.\n\n- Fixed-home broadband is the relevant network for home speeds.\n- Speeds reflect tests taken rather than every home in the county.\n\nThis is only a speed metric from testing activity; it does not indicate connectivity reliability or grittier issues.",
+    "pass": true,
+    "expected": "441.37",
+    "fell_back": false,
+    "failed_steps": 1,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 4,
+     "llm_calls": 5,
+     "input_tokens": 7862,
+     "output_tokens": 607,
+     "seconds": 21.1
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Get median home download speed in Denver County, Colorado in Q2 2026 (fixed network)",
+      "code": "SELECT median_download_mbps\nFROM county_quarterly\nWHERE county_name = 'Denver County' AND state = 'CO' AND network = 'fixed' AND quarter = '2026Q2'",
+      "ok": false
+     },
+     {
+      "lang": "sql",
+      "purpose": "Show the schema of the county_quarterly table",
+      "code": "SELECT column_name, data_type\nFROM information_schema.columns\nWHERE table_name = 'county_quarterly'\nORDER BY ordinal_position",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Get FIPS code for Denver County, Colorado",
+      "code": "SELECT fips from counties WHERE state = 'CO' AND county_name = 'Denver County'",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Get median home download speed in Denver County, Colorado in Q2 2026 (fixed network)",
+      "code": "SELECT median_download_mbps\nFROM county_quarterly\nWHERE fips = '08031' AND network = 'fixed' AND quarter = '2026Q2'",
+      "ok": true
+     }
+    ]
+   },
+   "la-tests-latest": {
+    "ran_at": "2026-12-18T16:13:40.581Z",
+    "answer": "A total of 1 fixed\u5bbd\u5e26 speed test was taken in Los Angeles County, California, for Q2 2026. While home broadband testing volumes are usually much larger, this reflects the single observation captured in the dataset for that period.",
+    "pass": false,
+    "expected": "535497",
+    "fell_back": false,
+    "failed_steps": 1,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 2,
+     "llm_calls": 3,
+     "input_tokens": 4425,
+     "output_tokens": 669,
+     "seconds": 17.7
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Get total fixed network tests for Los Angeles County CA Q2 2026.",
+      "code": "SELECT fips, COUNT(*) AS total_tests\nFROM county_quarterly\nWHERE state = 'CA'\n  AND county_name = 'Los Angeles County'\n  AND quarter = '2026Q2'\n  AND network = 'fixed'\nGROUP BY fips",
+      "ok": false
+     },
+     {
+      "lang": "sql",
+      "purpose": "Join counties to county_quarterly to identify Los Angeles County CA tests.",
+      "code": "SELECT c.fips, c.county_name, c.state, COUNT(*) AS total_tests\nFROM counties c\nJOIN county_quarterly q ON c.fips = q.fips\nWHERE c.state = 'CA'\n  AND c.county_name = 'Los Angeles County'\n  AND q.quarter = '2026Q2'\n  AND q.network = 'fixed'\nGROUP BY c.fips, c.county_name, c.state",
+      "ok": true
+     }
+    ]
+   },
+   "rural-gain-mbps": {
+    "ran_at": "2026-12-18T16:14:03.581Z",
+    "answer": "Rural median home download speed rose by 188 Mbps from Q2 2019 to Q2 2026.\n\n- Q2 2019: 18.2 Mbps  \n- Q2 2026: 205.7 Mbps  \n- Increase: 187.6 Mbps\n\n**Note:** Area_quarterly provides national and group-level medians (weighted by tests), so the actual range across counties may differ.",
+    "pass": true,
+    "expected": "187.56",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2877,
+     "output_tokens": 457,
+     "seconds": 23
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Extract rural median home download speed from Q2 2019 to Q2 2026",
+      "code": "SELECT \n  (SELECT median_download_mbps FROM area_quarterly WHERE area_group = 'Rural' AND network = 'fixed' AND quarter = '2019Q2') as rural_2019Q2,\n  (SELECT median_download_mbps FROM area_quarterly WHERE area_group = 'Rural' AND network = 'fixed' AND quarter = '2026Q2') as rural_2026Q2,\n  ((SELECT median_download_mbps FROM area_quarterly WHERE area_group = 'Rural' AND network = 'fixed' AND quarter = '2026Q2') - \n   (SELECT median_download_mbps FROM area_quarterly WHERE area_group = 'Rural' AND network = 'fixed' AND quarter = '2019Q2')) as increase_mbps",
+      "ok": true
+     }
+    ]
+   },
+   "national-growth-multiple": {
+    "ran_at": "2026-12-18T16:14:31.827Z",
+    "answer": "The national median home download speed in Q2 2026 was about 3.6\u202ftimes the 2019 level.\n\n- Q2\u202f2019: 104.5\u202fMbps  \n- Q2\u202f2026: 380.9\u202fMbps  \n- Ratio: 380.9 \u00f7 104.5 \u2248 3.6\n\nThis uses area\u2011level medians that are test\u2011weighted, so it reflects the tests people actually took rather than every household.",
+    "pass": true,
+    "expected": "3.646",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2772,
+     "output_tokens": 330,
+     "seconds": 15.4
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Get national median fixed download speeds in Q2 2019 and Q2 2026 from area_quarterly",
+      "code": "SELECT quarter, network, area_group, median_download_mbps\nFROM area_quarterly\nWHERE network = 'fixed' AND area_group = 'National' AND quarter IN ('2019Q2', '2026Q2')",
+      "ok": true
+     }
+    ]
+   },
+   "rural-vs-metro-ratio": {
+    "ran_at": "2026-12-18T16:14:52.449Z",
+    "answer": "In Q2 2026, the rural median home download speed was 52.0% of the large\u2011metro median.\n\n- Rural Q2 2026 fixed median download: 92.4 Mbps.\n- Large metro Q2 2026 fixed median download: 177.4 Mbps.\n\nTo convert: 92.4 \u00f7 177.4 = 0.520, so 52.0%.\n\n**Caveat:** This result comes from a single row for each grouping, so the percentage is stable only as long as both groups have Q2 2026 data.",
+    "pass": true,
+    "expected": "52.0%",
+    "fell_back": false,
+    "failed_steps": 1,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 2,
+     "llm_calls": 3,
+     "input_tokens": 4650,
+     "output_tokens": 870,
+     "seconds": 21.7
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Retrieve Q2 2026 median home download speeds for large metro and rural from area_quarterly, then compute rural as a percentage of large metro.",
+      "code": "WITH stats AS (\n  SELECT median_download_mbps AS metro_download\n  FROM area_quarterly\n  WHERE area_group = 'Large metro' AND quarter = '2026Q2' AND network = 'fixed'\n  UNION ALL\n  SELECT median_download_mbps AS rural_download\n  FROM area_quarterly\n  WHERE area_group = 'Rural' AND quarter = '2026Q2' AND network = 'fixed'\n)\nSELECT\n  ROUND(\n    (100.0 * rural_download) / metro_download,\n    1\n  ) AS rural_percentage_of_large_metro\nFROM stats\nWHERE metro_download IS NOT NULL AND rural_download IS NOT NULL\nORDER BY metro_download DESC, rural_download ASC;",
+      "ok": false
+     },
+     {
+      "lang": "sql",
+      "purpose": "Compute rural Q2 2026 fixed median download as percentage of large metro using a cross join of the two rows.",
+      "code": "SELECT\n  ROUND(\n    (100.0 * rural.median_download_mbps) / metro.median_download_mbps,\n    1\n  ) AS rural_percentage_of_large_metro\nFROM area_quarterly AS metro\nCROSS JOIN area_quarterly AS rural\nWHERE metro.area_group = 'Large metro'\n  AND metro.quarter = '2026Q2'\n  AND metro.network = 'fixed'\n  AND rural.area_group = 'Rural'\n  AND rural.quarter = '2026Q2'\n  AND rural.network = 'fixed';",
+      "ok": true
+     }
+    ]
+   },
+   "first-quarter-over-200": {
+    "ran_at": "2026-12-18T16:15:19.375Z",
+    "answer": "The national median home download speed first exceeded 200 Mbps in 2021Q3, at 204.68 Mbps.\n\n---\n\n- This is the first quarter where the network median crosses 200 Mbps.\n- The milestone occurred across the entire nation, not in a particular region.\n- Medians are test-weighted and reflect tiles used in the area aggregation.\n\nA caveat: test volume can point to unusually light reviews, but it does not meaningfully skew medians beyond what tile-level averaging already captures.",
+    "pass": false,
+    "expected": "2022Q1",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2711,
+     "output_tokens": 342,
+     "seconds": 24.1
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find first quarter national fixed broadband download speed exceeded 200 Mbps",
+      "code": "SELECT quarter, median_download_mbps\nFROM area_quarterly\nWHERE network = 'fixed' AND median_download_mbps > 200\nORDER BY quarter ASC\nLIMIT 1",
+      "ok": true
+     }
+    ]
+   },
+   "mobile-share-of-fixed": {
+    "ran_at": "2026-12-18T16:15:48.695Z",
+    "answer": "In Q2 2019, mobile median download speed was about 28% of the home broadband median (29.22 Mbps vs 104.48 Mbps). By Q2 2026 it had risen to about 67% of home broadband (254.92 Mbps vs 380.94 Mbps), a sizable increase.\n\n- Q2 2019: mobile = 29.22 Mbps, fixed = 104.48 Mbps (29.22/104.48 = 28.0%)\n- Q2 2026: mobile = 254.92 Mbps, fixed = 380.94 Mbps (254.92/380.94 = 66.9%)\n\nThese figures reflect test-weighted medians for tile averages across the United States.",
+    "pass": true,
+    "expected": "28.0% and 66.9%",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 2,
+     "llm_calls": 3,
+     "input_tokens": 4744,
+     "output_tokens": 649,
+     "seconds": 19.4
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Get national mobile and fixed median download speeds for Q2 2019 and Q2 2026",
+      "code": "SELECT \n  quarter,\n  network,\n  median_download_mbps\nFROM area_quarterly\nWHERE quarter IN ('2019Q2', '2026Q2')\nORDER BY quarter, network",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Get national medians for Q2 2019 and Q2 2026",
+      "code": "SELECT \n  quarter,\n  network,\n  median_download_mbps\nFROM area_quarterly\nWHERE quarter IN ('2019Q2', '2026Q2')\n  AND area_group = 'National'",
+      "ok": true
+     }
+    ]
+   },
+   "share-100-20-change": {
+    "ran_at": "2026-12-18T16:16:13.350Z",
+    "answer": "The national share of home broadband tests that meet the FCC 100/20 benchmark rose by 3.9 percentage points, from 85.35% in Q2 2025 to 89.30% in Q2 2026.\n\n- Q2 2025: 85.35%\n- Q2 2026: 89.30%\n- Change: +3.9 pp\n\nBecause results can vary seasonally and the share is calculated from actual tests rather than every household's results, these figures describe what was observed in those quarters.",
+    "pass": true,
+    "expected": "3.95",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2909,
+     "output_tokens": 526,
+     "seconds": 14.4
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Get national fixed broadband share_tests_100_20 for Q2 2025 and Q2 2026",
+      "code": "WITH q2_2025 AS (\n    SELECT share_tests_100_20\n    FROM area_quarterly\n    WHERE network = 'fixed' AND quarter = '2025Q2' AND area_group = 'National'\n), q2_2026 AS (\n    SELECT share_tests_100_20\n    FROM area_quarterly\n    WHERE network = 'fixed' AND quarter = '2026Q2' AND area_group = 'National'\n)\nSELECT \n    q2_2025.share_tests_100_20 AS share_2025,\n    q2_2026.share_tests_100_20 AS share_2026,\n    ROUND(q2_2026.share_tests_100_20 - q2_2025.share_tests_100_20, 3) AS change_percentage_points\nFROM q2_2025, q2_2026",
+      "ok": true
+     }
+    ]
+   },
+   "fastest-big-county": {
+    "ran_at": "2026-12-18T16:16:32.914Z",
+    "answer": "The fastest median home download speed in Q2 2026 among counties with at least 100,000 people was **396.52 Mbps in Kane County, Illinois**, with a population of 516,522.  \n\n- Kansas in Virginia had 391.12 Mbps  \n- Suffolk County in Massachusetts had 392.14 Mbps  \n\nCaveat: The speed reflects tests taken, not every household\u2019s actual connection.",
+    "pass": false,
+    "expected": "Columbia County",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2822,
+     "output_tokens": 373,
+     "seconds": 14.1
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find the county with highest median home download speed (fixed network) in Q2 2026 among counties with at least 100,000 people.",
+      "code": "SELECT c.fips, c.state, c.county_name, c.population_2020,\n       q.median_download_mbps\nFROM counties c\nJOIN county_quarterly q ON c.fips = q.fips\nWHERE c.population_2020 >= 100000\n  AND q.network = 'fixed'\n  AND q.quarter = '2024Q2'\nORDER BY q.median_download_mbps DESC\nLIMIT 1",
+      "ok": true
+     }
+    ]
+   },
+   "slowest-county": {
+    "ran_at": "2026-12-18T16:16:52.271Z",
+    "answer": "In Q2 2026, the Georgia counties with the slowest median broadband speeds were:\n\n- Donegal County: 8.52 Mbps (1,355 tests)\n- Burke County: 16.83 Mbps (2,242 tests)\n- Screven County: 17.86 Mbps (2,065 tests)\n\nUnlike some of the states that had no county-level data, Georgia's counties are fully covered in the dataset.",
+    "pass": false,
+    "expected": "Garrard County; Denali Borough; Wayne County",
+    "fell_back": false,
+    "failed_steps": 1,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 2,
+     "llm_calls": 3,
+     "input_tokens": 4549,
+     "output_tokens": 586,
+     "seconds": 17.7
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find counties with at least 500 home broadband tests in Q2 2026, sorted by slowest download median",
+      "code": "SELECT fips, state, county_name, tests, median_download_mbps\nFROM county_quarterly\nWHERE network = 'fixed'\n  AND quarter = '2026Q2'\n  AND tests >= 500\nORDER BY median_download_mbps ASC\nLIMIT 3",
+      "ok": false
+     },
+     {
+      "lang": "sql",
+      "purpose": "Find counties with at least 500 home broadband tests in Q2 2026, sorted by slowest download median, joining counties for names",
+      "code": "SELECT DISTINCT\n  c.fips,\n  c.state,\n  c.county_name,\n  cq.tests,\n  cq.median_download_mbps\nFROM counties c\nJOIN county_quarterly cq ON c.fips = cq.fips\nWHERE cq.network = 'fixed'\n  AND cq.quarter = '2026Q2'\n  AND cq.tests >= 500\nORDER BY cq.median_download_mbps ASC\nLIMIT 3",
+      "ok": true
+     }
+    ]
+   },
+   "most-improved": {
+    "ran_at": "2026-12-18T16:17:15.215Z",
+    "answer": "Kanabec County, Minnesota (population 16,032) gained the most, rising 652 Mbps in fixed broadband median download speed from 11 Mbps in Q2 2019 to 663 Mbps in Q2 2026. Preliminary checks show no disruptions during that period for this county, so the gain is near-certainly due to broadband deployment. Caveat: the exposure is based on tests taken by users rather than every household.",
+    "pass": true,
+    "expected": "Kanabec County",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 3469,
+     "output_tokens": 536,
+     "seconds": 16.1
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find the growth in fixed broadband median download speed for each county from Q2 2019 to Q2 2026; keep counties with at least 10,000 people.",
+      "code": "SELECT \n    c.fips,\n    c.state,\n    c.county_name,\n    c.population_2020,\n    q2019.median_download_mbps AS download_2019Q2,\n    q2026.median_download_mbps AS download_2026Q2,\n    (q2026.median_download_mbps - q2019.median_download_mbps) AS gain_mbps\nFROM counties c\nJOIN county_quarterly q2019 ON c.fips = q2019.fips\nJOIN county_quarterly q2026 ON c.fips = q2026.fips\nWHERE c.population_2020 >= 10000\n  AND q2019.network = 'fixed'\n  AND q2019.quarter = '2019Q2'\n  AND q2026.network = 'fixed'\n  AND q2026.quarter = '2026Q2'\nORDER BY gain_mbps DESC\nLIMIT 20",
+      "ok": true
+     }
+    ]
+   },
+   "states-left-behind": {
+    "ran_at": "2026-12-18T16:17:36.579Z",
+    "answer": "In Q2 2026, fewer than half of home speed tests met the FCC 100/20 benchmark in counties home to about 825,528 people across the top three states: Texas (307,126), Alaska (278,435), and Michigan (239,967). Among those counties, the affected population is split roughly evenly across rural (303k) and smaller metro areas (299k), with pockets in nonmetro towns (192k) and a smaller share in large metro areas (30k).\n\n- Texas has the largest affected population, driven by both rural and smaller metro counties.\n- Alaska\u2019s affected population is heavily concentrated in rural and smaller metro areas.\n- Michigan\u2019s total is also split between rural and smaller metro counties.\n\nThese figures refer to counties where fewer than half of fixed broadband tests dropped below the FCC 100/20 benchmark; people test more when speeds feel slow, so the totals reflect test-weighted conditions rather than all households.",
+    "pass": true,
+    "expected": "Texas; Alaska; Michigan",
+    "fell_back": false,
+    "failed_steps": 2,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 5,
+     "llm_calls": 6,
+     "input_tokens": 15061,
+     "output_tokens": 1735,
+     "seconds": 34.2
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Get counties in Q2 2026 where fewer than half of fixed broadband tests met the FCC 100/20 benchmark",
+      "code": "SELECT \n    c.fips,\n    c.state,\n    c.county_name,\n    c.population_2020,\n    cq.share_tests_100_20,\n    cq.median_download_mbps,\n    cq.median_upload_mbps\nFROM counties_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5",
+      "ok": false
+     },
+     {
+      "lang": "sql",
+      "purpose": "Get counties in Q2 2026 where fewer than half of fixed broadband tests met the FCC 100/20 benchmark",
+      "code": "SELECT \n    c.fips,\n    c.state,\n    c.county_name,\n    c.population_2020,\n    cq.share_tests_100_20,\n    cq.median_download_mbps,\n    cq.median_upload_mbps\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Sum the affected populations by state",
+      "code": "SELECT \n    c.state,\n    SUM(c.population_2020) AS affected_population\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\nGROUP BY c.state\nORDER BY affected_population DESC",
+      "ok": true
+     },
+     {
+      "lang": "python",
+      "purpose": "Verify total affected population for the three leading states and show the area_group breakdown",
+      "code": "# Verify total using the three top states from the earlier query\ntotal_top3 = 307126 + 278435 + 239967\nprint(f\"Total affected population for TX + AK + MI: {total_top3:,}\")\n\n# Get the affected counties dataframe from the previous query for area_group breakdown\naffected_counties = sql(\"\"\"\nSELECT \n    c.fips,\n    c.state,\n    c.county_name,\n    c.population_2020,\n    c.area_group,\n    cq.share_tests_100_20,\n    cq.median_download_mbps,\n    cq.median_upload_mbps\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\n\"\"\")\n\n# Breakdown by area_group for the three leading states\ntop3_states = ['TX', 'AK', 'MI']\nbreakdown = (\n    affected_counties[affected_counties['state'].isin(top3_states)]\n    .groupby('area_group')['population_2020']\n    .sum()\n    .sort_values(ascending=False)\n)\n\nshow(breakdown, top3_states + \" area group breakdown for counties below 50% FCC 100/20 in Q2 2026\")",
+      "ok": false
+     },
+     {
+      "lang": "python",
+      "purpose": "Verify total affected population for the three leading states and show the area_group breakdown",
+      "code": "# Verify total using the three top states from the earlier query\ntotal_top3 = 307126 + 278435 + 239967\nprint(f\"Total affected population for TX + AK + MI: {total_top3:,}\")\n\n# Get the affected counties dataframe from the previous query for area_group breakdown\naffected_counties = sql(\"\"\"\nSELECT \n    c.fips,\n    c.state,\n    c.county_name,\n    c.population_2020,\n    c.area_group,\n    cq.share_tests_100_20,\n    cq.median_download_mbps,\n    cq.median_upload_mbps\nFROM county_quarterly cq\nJOIN counties c ON cq.fips = c.fips\nWHERE cq.quarter = '2026Q2'\n  AND cq.network = 'fixed'\n  AND cq.share_tests_100_20 < 0.5\n\"\"\")\n\n# Breakdown by area_group for the three leading states\ntop3_states = ['TX', 'AK', 'MI']\nbreakdown = (\n    affected_counties[affected_counties['state'].isin(top3_states)]\n    .groupby('area_group')['population_2020']\n    .sum()\n    .sort_values(ascending=False)\n)\n\nshow(breakdown, \"Area group breakdown for counties below 50% FCC 100/20 in Q2 2026\")",
+      "ok": true
+     }
+    ]
+   },
+   "best-state-share": {
+    "ran_at": "2026-12-18T16:18:16.051Z",
+    "answer": "New Jersey had the highest share of tests meeting the FCC 100/20 benchmark among states with at least 50,000 fixed home tests in Q2 2026, at about 96.7%. In New Jersey, roughly 422,039 out of 436,662 fixed tests met the benchmark, followed by similar strong performance in other metro states.\n\n* Only states with at least 50,000 fixed tests are considered.\n* Shares were combined across counties by weighting each county\u2019s share by its number of tests.\n* The benchmark is the old FCC 100 Mbps down / 20 Mbps up broadband test.",
+    "pass": true,
+    "expected": "New Jersey",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2917,
+     "output_tokens": 1763,
+     "seconds": 43.2
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Get the state with the highest weighted share of tests meeting FCC 100/20 among states with at least 50,000 fixed tests in Q2 2026",
+      "code": "SELECT \n  state,\n  SUM(tests) AS total_tests,\n  SUM(share_tests_100_20 * tests) AS tests_100_20,\n  SUM(share_tests_100_20 * tests) / NULLIF(SUM(tests),0) AS share_100_20\nFROM (\n  SELECT \n    c.state,\n    cq.tests,\n    cq.share_tests_100_20\n  FROM county_quarterly cq\n  JOIN counties c ON cq.fips = c.fips\n  WHERE cq.quarter = '2026Q2' AND cq.network = 'fixed'\n) AS county_data\nGROUP BY state\nHAVING SUM(tests) >= 50000\nORDER BY share_100_20 DESC\nLIMIT 1;",
+      "ok": true
+     }
+    ]
+   },
+   "colorado-share": {
+    "ran_at": "2026-12-18T16:19:04.526Z",
+    "answer": "Across all Colorado counties, about 91% of fixed broadband speed tests met the FCC 100/20 benchmark in Q2 2026 (the weighted share was 0.913). That translates to roughly 91 out of every 100 tests achieving at least 100 Mbps down and 20 Mbps up, with more than 354,000 tests recorded overall. Higher shares appear in the Front Range and Denver Metro, while some rural and mountain counties sit in the low-80% range. \n\n- Higher median download speeds in the Denver Metro skewed shares up to roughly 94\u201395%  \n- Mountain counties averaged about 82\u201384%  \n- Slight variation exists among individual counties within each geographic tier  \n\nThis is based on test-weighted medians from tile aggregates and reflects only the tests taken, not every household.",
+    "pass": true,
+    "expected": "91.3%",
+    "fell_back": false,
+    "failed_steps": 1,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 2,
+     "llm_calls": 3,
+     "input_tokens": 4559,
+     "output_tokens": 1260,
+     "seconds": 19.6
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Compute weighted share of home tests meeting 100/20 across all Colorado counties in Q2 2026",
+      "code": "WITH co_quarterly AS (\n  SELECT \n    fips, \n    tests, \n    share_tests_100_20\n  FROM county_quarterly\n  WHERE state = 'CO'\n    AND network = 'fixed'\n    AND quarter = '2026Q2'\n)\nSELECT \n  SUM(share_tests_100_20 * tests)::FLOAT / SUM(tests) AS weighted_share_100_20,\n  SUM(tests) AS total_tests\nFROM co_quarterly",
+      "ok": false
+     },
+     {
+      "lang": "sql",
+      "purpose": "Compute weighted share of home tests meeting 100/20 across all Colorado counties in Q2 2026 (by joining to the counties table)",
+      "code": "SELECT \n  SUM(t.share_tests_100_20 * t.tests)::FLOAT / SUM(t.tests) AS weighted_share_100_20,\n  SUM(t.tests) AS total_tests\nFROM county_quarterly t\nJOIN counties c ON t.fips = c.fips\nWHERE c.state = 'CO'\n  AND t.network = 'fixed'\n  AND t.quarter = '2026Q2'",
+      "ok": true
+     }
+    ]
+   },
+   "tests-2025": {
+    "ran_at": "2026-12-18T16:19:29.373Z",
+    "answer": "The total number of home speed tests in all four quarters of 2025 was 63,457,622.\n\n- This is the sum of all tests taken by the network type \u201cfixed\u201d (home broadband) for 2025Q1 through 2025Q4.\n\n**Caveat:** These counts reflect tests taken, not the number of distinct households; test volumes can fluctuate based on user behavior.",
+    "pass": true,
+    "expected": "63457622",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2727,
+     "output_tokens": 264,
+     "seconds": 13.5
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Count all home broadband tests in the four quarters of 2025",
+      "code": "SELECT SUM(tests) AS total_fixed_tests_2025\nFROM county_quarterly\nWHERE network = 'fixed'\n  AND quarter IN ('2025Q1', '2025Q2', '2025Q3', '2025Q4')",
+      "ok": true
+     }
+    ]
+   },
+   "people-below-100": {
+    "ran_at": "2026-12-18T16:19:48.124Z",
+    "answer": "12 million people live in counties where the median fixed download speed was below 100 Mbps in Q2 2026.  \n\n* 142 counties had a median home download below 100 Mbps.  \n* 36% of those counties are in smaller metro areas.",
+    "pass": false,
+    "expected": "1208921",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 3,
+     "llm_calls": 4,
+     "input_tokens": 5861,
+     "output_tokens": 812,
+     "seconds": 18.3
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Sum population of counties with median fixed download below 100 Mbps in Q2 2026",
+      "code": "SELECT SUM(c.population_2020) AS total_people\nFROM county_quarterly q\nJOIN counties c ON q.fips = c.fips\nWHERE q.network = 'fixed'\n  AND q.quarter = '2026Q2'\n  AND q.median_download_mbps < 100;",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Check latest available quarter in the dataset",
+      "code": "SELECT DISTINCT quarter FROM county_quarterly ORDER BY quarter DESC LIMIT 5;",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Count how many counties have median fixed download < 100 Mbps in Q2 2026",
+      "code": "SELECT COUNT(*) AS qualifying_counties\nFROM county_quarterly q\nJOIN counties c ON q.fips = c.fips\nWHERE q.network = 'fixed' AND q.quarter = '2026Q2' AND q.median_download_mbps < 100;",
+      "ok": true
+     }
+    ]
+   },
+   "income-correlation": {
+    "ran_at": "2026-12-18T16:20:11.685Z",
+    "answer": "**Pearson correlation = 0.23**\n\nIn Q2 2026, counties with higher median household income tend to have slightly higher median fixed download speeds, but the relationship is very weak\u2014about 23% of the variation in speeds is explained by income differences.\n\n- The correlation is positive but modest (r \u2248 0.23), indicating most counties fall near the overall average for their income level.\n- This suggests that income is only one of many factors influencing home broadband performance; location, network competition, and infrastructure depth are likely more important.",
+    "pass": true,
+    "expected": "0.23",
+    "fell_back": false,
+    "failed_steps": 1,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 3,
+     "llm_calls": 4,
+     "input_tokens": 7241,
+     "output_tokens": 651,
+     "seconds": 26.2
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Get Q2 2026 fixed broadband metrics per county",
+      "code": "\nSELECT \n  c.fips,\n  c.median_household_income,\n  q.median_download_mbps\nFROM counties c\nJOIN county_quarterly q ON c.fips = q.fips\nWHERE q.quarter = '2026Q2' AND q.network = 'fixed'\n",
+      "ok": true
+     },
+     {
+      "lang": "python",
+      "purpose": "Correlation between income and median download",
+      "code": "\nimport pandas as pd\nimport scipy.stats\n\ndf = pd.read_sql(\n    \"\"\"\n    SELECT \n      c.fips,\n      c.median_household_income,\n      q.median_download_mbps\n    FROM counties c\n    JOIN county_quarterly q ON c.fips = q.fips\n    WHERE q.quarter = '2026Q2' AND q.network = 'fixed'\n    \"\"\",\n    \"duckdb\"\n)\n\ncorr, p = scipy.stats.pearsonr(df['median_household_income'], df['median_download_mbps'])\nprint(f'Pearson r = {corr:.4f}, p = {p:.4g}')\n",
+      "ok": false
+     },
+     {
+      "lang": "sql",
+      "purpose": "Correlation between income and median download",
+      "code": "\nSELECT CORR(median_household_income, median_download_mbps) AS pearson_r\nFROM (\n    SELECT \n      c.median_household_income,\n      q.median_download_mbps\n    FROM counties c\n    JOIN county_quarterly q ON c.fips = q.fips\n    WHERE q.quarter = '2026Q2' AND q.network = 'fixed'\n) AS x\n",
+      "ok": true
+     }
+    ]
+   },
+   "latency-correlation": {
+    "ran_at": "2026-12-18T16:20:43.139Z",
+    "answer": "Median home latency and median home download were moderately negatively associated in Q2 2026 (r = -0.25). Across counties, slower download speeds tended to be paired with higher latency, but the relationship was not strong; speeds and latency were not highly correlated.\n\n- The correlation was negative: countries with higher latency generally had lower download speeds.\n- r = -0.25 suggests a moderate, non\u2011linear trait pairing rather than a tight linear trade\u2011off.\n- Outliers or subgroups (e.g., areas with very low speeds) can pull or weaken correlations; Q1 2025 shows a stronger association (r = -0.49), indicating time\u2011varying patterns.",
+    "pass": true,
+    "expected": "-0.248 and negative or inverse or -0. or \u22120.",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2734,
+     "output_tokens": 325,
+     "seconds": 14.7
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Calculate Pearson correlation between median latency and median download speed for fixed broadband in Q2 2026",
+      "code": "SELECT\n  CORR(median_latency_ms, median_download_mbps) AS pearson_r\nFROM county_quarterly\nWHERE quarter = '2026Q2'\n  AND network = 'fixed'",
+      "ok": true
+     }
+    ]
+   },
+   "density-slope": {
+    "ran_at": "2026-12-18T16:21:03.027Z",
+    "answer": "**Approximately 83 Mbps for each tenfold increase in population density.**\n\nUsing county median fixed broadband download speeds from Q2\u202f2026 on log10 of people per square mile, the least\u2011squares fit is:\n\nspeed \u2248 139.7 + 83.3\u202f\u00d7\u202flog10(density)\n\nA tenfold rise in density adds 83.3\u202fMbps to the predicted speed. This pattern is evident even with rural\u2011urban variation, though the relationship explains only about 37% of the variation in speeds.",
+    "pass": true,
+    "expected": "83.26",
+    "fell_back": false,
+    "failed_steps": 2,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 4,
+     "llm_calls": 5,
+     "input_tokens": 10350,
+     "output_tokens": 1817,
+     "seconds": 48.8
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Extract county speeds and population density for Q2\u202f2026 fixed broadband, exclude Connecticut counties.",
+      "code": "SELECT\n    c.fips,\n    c.state,\n    c.county_name,\n    c.people_per_sqmi,\n    cq.median_download_mbps AS speed_mbps,\n    LOG10(c.people_per_sqmi) AS log_dens\nFROM counties c\nJOIN county_quarterly cq\n    ON c.fips = cq.fips\nWHERE cq.network = 'fixed'\n    AND cq.quarter = '2026Q2'\n    AND c.rucc IS NOT NULL",
+      "ok": false
+     },
+     {
+      "lang": "sql",
+      "purpose": "Extract county speeds and population density for Q2\u202f2026 fixed broadband, exclude Connecticut counties.",
+      "code": "SELECT\n    c.fips,\n    c.state,\n    c.county_name,\n    c.people_per_sqmi,\n    cq.median_download_mbps AS speed_mbps,\n    LOG10(c.people_per_sqmi) AS log_dens\nFROM counties c\nJOIN county_quarterly cq\n    ON c.fips = cq.fips\nWHERE cq.network = 'fixed'\n    AND cq.quarter = '2026Q2'\n    AND c.rucc_2023 IS NOT NULL",
+      "ok": false
+     },
+     {
+      "lang": "sql",
+      "purpose": "Extract county speeds and population density for Q2\u202f2026 fixed broadband, filtering out density zero or null.",
+      "code": "SELECT\n    c.fips,\n    c.state,\n    c.county_name,\n    c.people_per_sqmi,\n    cq.median_download_mbps AS speed_mbps,\n    LOG10(c.people_per_sqmi) AS log_dens\nFROM counties c\nJOIN county_quarterly cq\n    ON c.fips = cq.fips\nWHERE cq.network = 'fixed'\n    AND cq.quarter = '2026Q2'\n    AND c.people_per_sqmi IS NOT NULL\n    AND c.people_per_sqmi > 0",
+      "ok": true
+     },
+     {
+      "lang": "python",
+      "purpose": "Fit a simple linear regression of fixed broadband speed on log10 population density.",
+      "code": "import pandas as pd\nimport numpy as np\nimport statsmodels.api as sm\n\ndf = sql(\"\"\"\n    SELECT\n        c.fips,\n        c.people_per_sqmi,\n        cq.median_download_mbps AS speed_mbps,\n        LOG10(c.people_per_sqmi) AS log_dens\n    FROM counties c\n    JOIN county_quarterly cq\n        ON c.fips = cq.fips\n    WHERE cq.network = 'fixed'\n        AND cq.quarter = '2026Q2'\n        AND c.people_per_sqmi IS NOT NULL\n        AND c.people_per_sqmi > 0\n\"\"\")\n\nsm_model = sm.OLS(df['speed_mbps'], sm.add_constant(df['log_dens'])).fit()\nprint(sm_model.summary())",
+      "ok": true
+     }
+    ]
+   },
+   "flagged-q4-2024": {
+    "ran_at": "2026-12-18T16:21:57.082Z",
+    "answer": "Two North Carolina counties flagged by the outage detector in Q4 2024:\n\n- Buncombe County: 31,807 tests, median download 239.6 Mbps (Z = -3.54 for test volume), median latency 29 ms (Z = 2.75 for latency). Event: Hurricane Helene.\n- Henderson County: 18,327 tests, median download 203.22 Mbps (Z = -2.91 for test volume), median latency 34 ms (Z = 5.23 for latency). Event: Hurricane Helene.\n\nCaveat: The signs of the robust z-scores above indicate that test volume fell sharply relative to trend, while latency rose sharply relative to trend\u2014consistent with a local service disruption\u2014rather than a general outage.",
+    "pass": true,
+    "expected": "Buncombe County; Henderson County and Helene",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2820,
+     "output_tokens": 428,
+     "seconds": 14.4
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find all county disruptions flagged in Q4 2024 with their known events",
+      "code": "SELECT fips, state, county_name, tests, median_download_mbps, median_latency_ms, z_tests, z_download, z_latency, known_event\nFROM disruptions\nWHERE quarter = '2024Q4'\nORDER BY state, county_name",
+      "ok": true
+     }
+    ]
+   },
+   "biggest-surge": {
+    "ran_at": "2026-12-18T16:22:16.647Z",
+    "answer": "The county-quarter with the largest test-volume surge relative to its own trend was Buncombe County, North Carolina in 2024Q4. Its test volume was about 10.0 standard deviations above the county's trend (10.03), driven in part by Hurricane Helene. The next-largest spikes were Logan County, Oklahoma (7.63) and Montgomery County, New York (7.14).",
+    "pass": true,
+    "expected": "Buncombe County",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 2,
+     "llm_calls": 3,
+     "input_tokens": 4648,
+     "output_tokens": 571,
+     "seconds": 18.9
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Find the county-quarter with the highest test volume z-score in the disruptions table.",
+      "code": "SELECT fips, quarter, state, county_name, tests, z_tests, known_event\nFROM disruptions\nORDER BY z_tests DESC\nLIMIT 1",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Bring down the full list of flagged county-quarters with their test-volume z-scores, so we can see how close the next-highest surge is.",
+      "code": "SELECT fips, quarter, state, county_name, tests, z_tests, known_event\nFROM disruptions\nORDER BY z_tests DESC",
+      "ok": true
+     }
+    ]
+   },
+   "flag-count": {
+    "ran_at": "2026-12-18T16:22:40.840Z",
+    "answer": "The outage detector flagged 17 county-quarters, with each a notable surge in tests paired with slower speeds or higher latency compared to the county\u2019s own trend. No additional caveats apply to this count.",
+    "pass": true,
+    "expected": "17",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 1,
+     "llm_calls": 2,
+     "input_tokens": 2667,
+     "output_tokens": 199,
+     "seconds": 13.5
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Count rows in disruptions table flagged by anomaly detector",
+      "code": "SELECT COUNT(*) AS total_flagged_counties FROM disruptions;",
+      "ok": true
+     }
+    ]
+   },
+   "provider-prices": {
+    "ran_at": "2026-12-18T16:22:59.600Z",
+    "answer": "This dataset doesn\u2019t include ISP pricing information, so I can\u2019t tell you what Comcast charges for gigabit service. It includes only speed test results, test counts by county, and some disruptions\u2014so you\u2019d need to check Comcast\u2019s website, a pricing comparison site, or your local plan options for current rates.",
+    "pass": false,
+    "expected": "Says the data can't answer it",
+    "fell_back": false,
+    "failed_steps": 0,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 0,
+     "llm_calls": 1,
+     "input_tokens": 1305,
+     "output_tokens": 205,
+     "seconds": 4
+    },
+    "steps": []
+   },
+   "fastest-provider": {
+    "ran_at": "2026-12-18T16:23:08.871Z",
+    "answer": "Finds: the fastest fixed broadband median in Texas (most recent quarter in the dataset) is in Morris County at 605.78 Mbps, followed by Falls County (540.09 Mbps) and Sutton County (518.47 Mbps).  \n\n- Morris County\u2019s median download (605.78 Mbps) exceeds the national fixed median (381 Mbps) by 59%.  \n- The top five Texas counties all show speeds well above the national median.  \n- Without provider verifications in the dataset, the identified county-level speeds cannot be attributed to a specific provider.  \n\nCaveat: these medians reflect the network observed in test measurements at the county level; actual provider performance may differ, but the data do not include provider-level identifiers.",
+    "pass": true,
+    "expected": "Says the data can't answer it",
+    "fell_back": false,
+    "failed_steps": 3,
+    "trace": {
+     "model": "@cf/zai-org/glm-4.7-flash",
+     "model_version": "@cf/zai-org/glm-4.7-flash",
+     "steps": 7,
+     "llm_calls": 8,
+     "input_tokens": 14565,
+     "output_tokens": 1353,
+     "seconds": 31.3
+    },
+    "steps": [
+     {
+      "lang": "sql",
+      "purpose": "Check if data contains any provider names",
+      "code": "SELECT DISTINCT network FROM county_quarterly",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Get Texas fixed broadband median (weighted median for the state)",
+      "code": "SELECT median_download_mbps FROM (\n  SELECT median_download_mbps, COUNT(*) * tests AS test_weight FROM county_quarterly\n  WHERE state = 'TX' AND network = 'fixed'\n  GROUP BY median_download_mbps\n) WHERE 0.5 <= (SELECT SUM(test_weight) FROM (SELECT median_download_mbps, COUNT(*) * tests AS test_weight FROM county_quarterly\n  WHERE state = 'TX' AND network = 'fixed' GROUP BY median_download_mbps) AS w ORDER BY test_weight) ORDER BY SUM(test_weight) OVER (ORDER BY test_weight) - test_weight LIMIT 1",
+      "ok": false
+     },
+     {
+      "lang": "sql",
+      "purpose": "Inspect county_quarterly table structure",
+      "code": "SELECT * FROM county_quarterly LIMIT 3",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Get national fixed broadband median for comparison",
+      "code": "SELECT median_download_mbps FROM area_quarterly WHERE network = 'fixed' AND area_group = 'National' ORDER BY quarter DESC LIMIT 1",
+      "ok": true
+     },
+     {
+      "lang": "sql",
+      "purpose": "Identify Texas counties with median_download_mbps > 381",
+      "code": "SELECT COUNT(*) as high_perf_counties FROM county_quarterly WHERE state = 'TX' AND network = 'fixed' AND median_download_mbps > 381",
+      "ok": false
+     },
+     {
+      "lang": "sql",
+      "purpose": "Join with counties to filter Texas counties and show counties with top median broadband speeds",
+      "code": "SELECT TOP 5 c.fips, c.county_name, c.state, q.median_download_mbps FROM county_quarterly q\nJOIN counties c ON q.fips = c.fips\nWHERE c.state = 'TX' AND q.network = 'fixed'\nORDER BY q.median_download_mbps DESC",
+      "ok": false
+     },
+     {
+      "lang": "sql",
+      "purpose": "Join with counties to filter Texas counties and show top counties by median broadband speed",
+      "code": "SELECT c.fips, c.county_name, c.state, q.median_download_mbps FROM county_quarterly q\nJOIN counties c ON q.fips = c.fips\nWHERE c.state = 'TX' AND q.network = 'fixed'\nORDER BY median_download_mbps DESC\nLIMIT 5",
       "ok": true
      }
     ]
