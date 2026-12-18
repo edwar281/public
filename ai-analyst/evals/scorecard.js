@@ -13,8 +13,8 @@ const fixed = (x, d = 1) => (x === null ? "n/a" : x.toFixed(d));
 const LABELS = {
   "gemini-flash-lite-latest": "Gemini Flash-Lite",
   "gemini-flash-latest": "Gemini Flash",
-  "@cf/meta/llama-3.3-70b-instruct-fp8-fast": "Llama 3.3 70B (Cloudflare Workers AI)",
-  "@cf/zai-org/glm-4.7-flash": "GLM-4.7-Flash (Cloudflare Workers AI)",
+  "@cf/meta/llama-3.3-70b-instruct-fp8-fast": "Llama 3.3 70B (Workers AI)",
+  "@cf/zai-org/glm-4.7-flash": "GLM-4.7-Flash (Workers AI)",
 };
 const label = (m) => LABELS[m] || m;
 
