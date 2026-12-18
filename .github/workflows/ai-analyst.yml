@@ -11,7 +11,7 @@ on:
       job:
         description: "record: run the six example questions live and save them. evals: ask the eval questions live, grade them and save the scores. Both need the Worker URL in config.js."
         type: choice
-        options: [record, evals]
+        options: [record, evals, workers-ai]
         default: record
       models:
         description: "evals only: models to score, comma-separated"
@@ -140,7 +140,7 @@ jobs:
           npx --yes wrangler@4.149.0 pages deploy site --project-name broadband-analyst-preview --branch ai-analyst --commit-dirty=true
 
   evals:
-    if: github.event_name == 'workflow_dispatch' && inputs.job == 'evals'
+    if: github.event_name == 'workflow_dispatch' && inputs.job == 'evals' && github.ref != 'refs/heads/workers-ai-evals'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     permissions:
@@ -169,4 +169,49 @@ jobs:
           git add evals/results.json 2>/dev/null || true
           git diff --cached --quiet && { echo "Nothing new to save."; exit 0; }
           git commit -m "Save eval results for Broadband Analyst"
+          git push
+
+  workers-ai-evals:
+    # Test branch only: deploys the separate test Worker (worker-ai-test/, "broadband-analyst-workers-ai") and asks the
+    # eval questions on Workers AI, inside the free daily Neuron allocation. The live Worker and results.json are untouched.
+    if: github.ref == 'refs/heads/workers-ai-evals' && (github.event_name == 'push' || inputs.job == 'workers-ai')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: ai-analyst
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Unit tests for the test Worker
+        run: node --test tests/worker-ai-test.test.mjs
+      - name: Deploy the test Worker
+        id: deploy
+        working-directory: ai-analyst/worker-ai-test
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@4.149.0 deploy | tee deploy.log
+          url=$(grep -oE 'https://broadband-analyst-workers-ai\.[a-z0-9-]+\.workers\.dev' deploy.log | head -1)
+          echo "url=${url:-https://broadband-analyst-workers-ai.edwar281.workers.dev}" >> "$GITHUB_OUTPUT"
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock playwright@1.65.0 && npx playwright install --with-deps chromium
+      - name: Ask the eval questions on Workers AI and grade them
+        run: |
+          sleep 20
+          node evals/run.mjs --models @cf/meta/llama-3.3-70b-instruct-fp8-fast --worker "${{ steps.deploy.outputs.url }}" \
+            --pause 5 --neurons 8000 --out evals/results-workers-ai.json
+      - name: Commit the scores
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evals/results-workers-ai.json 2>/dev/null || true
+          git diff --cached --quiet && { echo "Nothing new to save."; exit 0; }
+          git commit -m "Save Workers AI eval results"
           git push

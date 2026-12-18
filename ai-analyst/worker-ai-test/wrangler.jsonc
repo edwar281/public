@@ -1,0 +1,10 @@
+// Test-only Worker for the Workers AI evals. Deployed as its own Worker, so the live "broadband-analyst"
+// Worker (../worker) is never touched. It needs no secrets: Workers AI comes through the AI binding.
+{
+  "name": "broadband-analyst-workers-ai",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "ai": { "binding": "AI" },
+  "observability": { "enabled": true }
+}
