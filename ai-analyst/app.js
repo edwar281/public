@@ -391,7 +391,9 @@ async function ask({ question, presetId, live: forceLive = false, model }) {
       const body = el("div", "body");
       body.innerHTML = renderMarkdown(e.answer);
       box.append(body, renderTrace(e.trace, e.saved, preset && preset.id));
-      runEl.append(box);
+      // The answer sits right under the question, above the steps and code that led to it.
+      const heading = runEl.querySelector(".question");
+      if (heading) heading.after(box); else runEl.prepend(box);
       if (!e.saved) window.analyst.last = { question: q, answer: e.answer, trace: e.trace, transcript: e.transcript };
       if (preset && !e.saved) {
         recorded[preset.id] = { question: q, transcript: e.transcript, answer: e.answer, trace: e.trace,
